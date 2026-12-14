@@ -5,7 +5,7 @@
 ![PHP (runner): 8.5.0+](https://img.shields.io/badge/php%20%28runner%29-8.5.0%2B-blue.svg)
 ![PHP (target): 7.0+](https://img.shields.io/badge/php%20%28target%29-7.0%2B-8892BF.svg)
 [![Packagist](https://img.shields.io/packagist/v/phossil/phossil.svg)](https://packagist.org/packages/phossil/phossil)
-[![Github Actions](https://github.com/phossil/phossil/workflows/build/badge.svg)](https://github.com/phossil/phossil/actions)
+[![Github Actions](https://github.com/martin-juul/phossil/workflows/build/badge.svg)](https://github.com/martin-juul/phossil/actions)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/phossil/phossil/badges/quality-score.png?b=0.12.x)](https://scrutinizer-ci.com/g/phossil/phossil/?branch=0.12.x)
 [![Coverage Status](https://coveralls.io/repos/github/phossil/phossil/badge.svg?branch=0.12.x)](https://coveralls.io/github/phossil/phossil?branch=0.12.x)
 ![Psalm coverage](https://shepherd.dev/github/phossil/phossil/coverage.svg?)
@@ -154,7 +154,7 @@ Given its functionality, you might naturally think that the name stands for "Rev
 "Phossil" means nothing, though you are free to think of this tool as something reliable, religious, relishable, or whatever other phossil-s you like.
 
 Initially, the name of this tool was just "php-profiler".
-Due to a licensing problem ([#175](https://github.com/phossil/phossil/issues/175)), this perfectly good name had to be changed.
+Due to a licensing problem ([#175](https://github.com/reliforp/reli-prof/issues/175)), this perfectly good name had to be changed.
 
 So we applied a randomly chosen string manipulation function to the original name. `strrev('php-profiler')` results in `'phossil-php'`, and it can be read as "phossil for p(php)".
 
