@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArrayContextPool;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ClosureContextPool;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectContextPool;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\PhpReferenceContextPool;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ResourceContextPool;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StringContextPool;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArrayContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ClosureContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\PhpReferenceContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ResourceContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StringContextPool;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContextPool;
 
 final class ContextPools
 {

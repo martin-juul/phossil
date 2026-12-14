@@ -18,7 +18,7 @@ name: Publish Docker image
 #          republish of that release: emits the same `:<version>`,
 #          `:<major>.<minor>` (stable only), and `:latest` (stable only)
 #          tags as a real tag push, with `COMPOSER_ROOT_VERSION` set to
-#          the tag value so `reli --version` reports it correctly.
+#          the tag value so `phossil --version` reports it correctly.
 #          Use this to recover from a missed laminas/automatic-releases
 #          tag-push trigger without faking a tag delete + re-create.
 #          A SHA-pinned `:manual-sha-<short>` is also emitted for
@@ -31,14 +31,14 @@ name: Publish Docker image
 #          reproduce a specific commit's behaviour.
 #
 # Required repo secrets:
-#   DOCKERHUB_USERNAME — Docker Hub account with push access to reliforp/reli-prof
+#   DOCKERHUB_USERNAME — Docker Hub account with push access to phossil/phossil
 #   DOCKERHUB_TOKEN    — PAT scoped to that repo
 #
 # Why we inject COMPOSER_ROOT_VERSION as a build arg: `.git` is in
 # `.dockerignore` and `composer.json` has no `version` field, so without
 # external help Composer can't infer the root package version inside the
 # build and falls back to `1.0.0+no-version-set`, which makes
-# `reli --version` lie. We compute the right Composer version per trigger
+# `phossil --version` lie. We compute the right Composer version per trigger
 # (semver tag for stable / republish, `<branch>-dev` alias for floating
 # release-branch builds, `dev-manual-<sha>` for non-release dispatch) and
 # pass it through.
@@ -49,6 +49,7 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+-*'
     branches:
+      - master
       - '[0-9]+.[0-9]+.x'
   workflow_dispatch:
     inputs:
@@ -58,7 +59,7 @@ on:
 
 jobs:
   publish:
-    name: Build and push reliforp/reli-prof
+    name: Build and push phossil/phossil
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -112,7 +113,7 @@ jobs:
               # `:<version>` / `:latest` tags stale — which is exactly
               # the foot-gun that motivated this code path. Republish
               # uses the tag value verbatim as `COMPOSER_ROOT_VERSION`
-              # so `reli --version` reports the release name and the
+              # so `phossil --version` reports the release name and the
               # wrapper's baked-in image tag (`defaultImage()` in
               # PrintWrapperCommand) stays version-pinned instead of
               # falling through to `:latest`.
@@ -165,7 +166,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: reliforp/reli-prof
+          images: phossil/phossil
           # Disable the implicit `:latest` flavor; we add it explicitly
           # under the right conditions below.
           flavor: |
@@ -213,7 +214,7 @@ jobs:
         run: |
           set -euo pipefail
           expected='${{ steps.ver.outputs.composer }}'
-          image="reliforp/reli-prof:${{ steps.meta.outputs.version }}"
+          image="phossil/phossil:${{ steps.meta.outputs.version }}"
           out="$(docker run --rm --pull=always "$image" --version)"
           echo "$out"
           case "$out" in

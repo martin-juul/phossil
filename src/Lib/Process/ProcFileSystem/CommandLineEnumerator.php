@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\ProcFileSystem;
+namespace Phossil\Lib\Process\ProcFileSystem;
 
 use IteratorAggregate;
-use Reli\Lib\File\FileReaderInterface;
+use Phossil\Lib\File\FileReaderInterface;
 
 /** @implements IteratorAggregate<int, string> */
 final class CommandLineEnumerator implements IteratorAggregate

@@ -1,12 +1,12 @@
 # Trace Consistency and Sampling Bias Investigation
 
 Investigation of how the `--stop-process` (`-S`) option affects trace consistency and
-sampling distribution. Findings obtained through reli-on-reli self-profiling and
+sampling distribution. Findings obtained through phossil-on-phossil self-profiling and
 comparison with phpspy.
 
 ## Background
 
-reli's sampling profiler has two modes:
+phossil's sampling profiler has two modes:
 
 - **Without `-S`**: reads target memory via `process_vm_readv` while the target keeps running
 - **With `-S`**: pauses the target via `PTRACE_ATTACH` (`SIGSTOP`) before reading memory
@@ -31,7 +31,7 @@ single-frame samples) as expected.
 
 ### Observation
 
-When profiling inner reli with `-S` enabled, the measured user:sys ratio from
+When profiling inner phossil with `-S` enabled, the measured user:sys ratio from
 `/proc/pid/stat` and the sample distribution diverge significantly.
 
 ```
@@ -65,19 +65,19 @@ phpspy without -S:  process_vm_readv = 12%,  PHP userland = 88%
 phpspy with -S:     process_vm_readv = 92%,  PHP userland =  8%
 ```
 
-Enabling `-S` immediately shifts the distribution to match reli-on-reli results.
+Enabling `-S` immediately shifts the distribution to match phossil-on-phossil results.
 This confirms the bias is inherent to the `PTRACE_ATTACH` + `SIGSTOP` mechanism,
-not specific to reli.
+not specific to phossil.
 
-## Finding 3: Without `-S`, reli-on-reli Shows Reverse Bias
+## Finding 3: Without `-S`, phossil-on-phossil Shows Reverse Bias
 
 ### Observation
 
-Profiling inner reli without `-S` causes `process_vm_readv` to **completely
+Profiling inner phossil without `-S` causes `process_vm_readv` to **completely
 disappear** from frame 0.
 
 ```
-reli without -S:
+phossil without -S:
   process_vm_readv:   0%
   PHP userland:      61%
   broken (<unknown>/<internal>/truncated): 23%
@@ -85,8 +85,8 @@ reli without -S:
 
 ### Cause
 
-When inner reli is inside an FFI call (C code), `current_execute_data` points to
-the FFI call frame. However, outer reli's PHP-based memory reading is too slow —
+When inner phossil is inside an FFI call (C code), `current_execute_data` points to
+the FFI call frame. However, outer phossil's PHP-based memory reading is too slow —
 by the time it finishes reading, inner has already returned from FFI and
 `current_execute_data` has changed. The FFI frame is either read inconsistently
 (appearing as `<internal>` or `<unknown>`) or missed entirely.
@@ -99,8 +99,8 @@ by the time it finishes reading, inner has already returned from FFI and
                     Distribution accuracy    Stack consistency    Broken rate
 phpspy without -S        Accurate                High               ~0%
 phpspy with -S        Biased to syscalls          High               ~0%
-reli with -S          Biased to syscalls          High               ~2%
-reli without -S       Biased to userland          Low               ~23%
+phossil with -S          Biased to syscalls          High               ~2%
+phossil without -S       Biased to userland          Low               ~23%
 ```
 
 phpspy without `-S` is the only configuration that achieves both accurate
@@ -112,7 +112,7 @@ enough to snapshot the stack before the target's state changes.
 ### Throughput by Stack Depth (sleep=0, no -S)
 
 ```
-                    reli                    phpspy
+                    phossil                    phpspy
               readv/loop  loops/s     readv/loop  loops/s     ratio
 Shallow(3)          9       735            ~3    10,240       x14
 Deep(22)           37       225            ~4     6,947       x31
@@ -128,7 +128,7 @@ The throughput gap is dominated by PHP overhead between readv calls
 ```
               user/trace    sys/trace    total/trace    user:sys
 phpspy         0.19ms        0.30ms        0.50ms       0.65:1 (sys-dominated)
-reli           0.81ms        0.15ms        0.96ms       5.3:1  (user-dominated)
+phossil           0.81ms        0.15ms        0.96ms       5.3:1  (user-dominated)
 ```
 
 CPU per trace differs by ~2x. Much smaller than the throughput gap (36x).
@@ -155,7 +155,7 @@ scales roughly linearly with the number of pages crossed (page table walk cost).
 ### Current Consistency Windows
 
 ```
-reli (current):   first readv to last readv = ~3,480 us
+phossil (current):   first readv to last readv = ~3,480 us
 phpspy:           first readv to last readv = ~500 us
 single bulk readv (64KB): ~3.7 us
 single bulk readv (16KB): ~1.0 us
@@ -209,7 +209,7 @@ Measured via `inspector:memory --pretty-print` on PHP 7.4 mod_php workers:
 Shallow (3 frames):      448 bytes      262,144 bytes     ~430 ns (< 1 page)
 Deep (22 frames):      1,912 bytes      262,144 bytes     ~430 ns (< 1 page)
 Laravel (75 frames):   9,232 bytes      262,144 bytes     ~460 ns (~2 pages)
-Inner reli itself:    12,128 bytes      262,144 bytes     ~460 ns (~3 pages)
+Inner phossil itself:    12,128 bytes      262,144 bytes     ~460 ns (~3 pages)
 ```
 
 Key observations:
@@ -224,7 +224,7 @@ Key observations:
 
 - Need to locate the VM stack: read `EG(vm_stack)` to get the current stack
   segment's base address and size
-  - reli already has this infrastructure: `ZendExecutorGlobals::$vm_stack`
+  - phossil already has this infrastructure: `ZendExecutorGlobals::$vm_stack`
     → `ZendVmStack` with `$top`, `$end`, `$prev`, and `getSize()`
   - The memory profiler (`inspector:memory`) already reads and analyzes
     VM stack segments via `VmStackMemoryLocation`
@@ -312,7 +312,7 @@ Key components:
 ### Finding 5: func=NULL Frames at Stack Top
 
 Debug analysis revealed that the `<unknown>` frames (previously ~30% in
-reli-on-reli without `-S`) are caused by **partially-initialized execute_data
+phossil-on-phossil without `-S`) are caused by **partially-initialized execute_data
 frames** on the VM stack, not by heap read failures.
 
 ```
@@ -325,21 +325,21 @@ func=NULL frame and using `prev_execute_data` as the effective stack top
 eliminates `<unknown>` entirely — the prev frame is the function that was
 actually executing when the call was initiated.
 
-### Reli-on-Reli Benchmark (inner reli profiling FFI target)
+### Phossil-on-Phossil Benchmark (inner phossil profiling FFI target)
 
 ```
 Actual CPU ratio: user=81%, sys=18%
 
                        user/tr  sys/tr  total/tr  traces/s
-reli normal (before)    0.83ms   5.92ms   6.75ms       147
-reli --bulk-stack-copy  0.12ms   0.23ms   0.35ms     2,841
-reli -S                 0.22ms   0.04ms   0.26ms     3,415
-reli --bulk + -S        0.09ms   0.02ms   0.12ms     7,946
+phossil normal (before)    0.83ms   5.92ms   6.75ms       147
+phossil --bulk-stack-copy  0.12ms   0.23ms   0.35ms     2,841
+phossil -S                 0.22ms   0.04ms   0.26ms     3,415
+phossil --bulk + -S        0.09ms   0.02ms   0.12ms     7,946
 phpspy (no -S)          0.01ms   0.08ms   0.09ms     6,053
 phpspy -S               0.01ms   0.09ms   0.12ms     5,258
 ```
 
-### Optimization Progression (reli --bulk + -S, reli-on-reli)
+### Optimization Progression (phossil --bulk + -S, phossil-on-phossil)
 
 ```
                             user/tr  total/tr  traces/s  vs phpspy-S
@@ -353,12 +353,12 @@ bulk-stack-copy only         0.15ms    0.18ms    4,960      -6%
 
 ```
               user     sys      total    traces/s   strategy
-reli bulk+-S   0.09    0.02     0.12      7,946     scatter-gather + TraceCache
+phossil bulk+-S   0.09    0.02     0.12      7,946     scatter-gather + TraceCache
 phpspy -S      0.01    0.10     0.12      5,258     per-field readv (C native)
 ```
 
-reli and phpspy arrive at the same total cost (0.12ms/trace) via opposite
-strategies: reli's user cost is higher (PHP overhead) but sys cost is 5x
+phossil and phpspy arrive at the same total cost (0.12ms/trace) via opposite
+strategies: phossil's user cost is higher (PHP overhead) but sys cost is 5x
 lower (one scatter-gather readv + TraceCache eliminates most syscalls).
 phpspy's C-native user cost is negligible but it issues more readv calls
 per trace.
@@ -370,17 +370,17 @@ per trace.
 2. **TraceCache**: `zend_function` / `zend_string` are immutable during a
    request. After the first trace, heap reads drop to near zero. phpspy
    re-reads function names every trace
-3. **Fewer kernel entries**: ~5,000 syscalls/s for reli vs ~20,000 for phpspy,
+3. **Fewer kernel entries**: ~5,000 syscalls/s for phossil vs ~20,000 for phpspy,
    reducing kernel-side overhead (page table walks, context switches)
 
 ### Remaining Limitations
 
-- **Without `-S`**: reli 2,841/s vs phpspy 6,053/s. PHP-side processing
+- **Without `-S`**: phossil 2,841/s vs phpspy 6,053/s. PHP-side processing
   takes long enough that the target's state changes between reads, causing
   partial traces and wasted work. C-native phpspy completes reads before
   the target moves
-- **CPU saturation**: without `-S`, three processes (target + inner reli +
-  outer reli) compete for CPU. With `-S`, the target is paused, leaving
+- **CPU saturation**: without `-S`, three processes (target + inner phossil +
+  outer phossil) compete for CPU. With `-S`, the target is paused, leaving
   more CPU for the profiler
 - **JIT**: PHP 8.4 tracing JIT provides only ~6% improvement. The remaining
   PHP overhead (method dispatch, object creation, array operations) is not

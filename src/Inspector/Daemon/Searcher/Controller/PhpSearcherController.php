@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Controller;
+namespace Phossil\Inspector\Daemon\Searcher\Controller;
 
-use Reli\Inspector\Daemon\AutoContextRecoveringInterface;
-use Reli\Inspector\Daemon\Searcher\Protocol\Message\TargetPhpSettingsMessage;
-use Reli\Inspector\Daemon\Searcher\Protocol\Message\UpdateTargetProcessMessage;
-use Reli\Inspector\Daemon\Searcher\Protocol\PhpSearcherControllerProtocolInterface;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Daemon\AutoContextRecoveringInterface;
+use Phossil\Inspector\Daemon\Searcher\Protocol\Message\TargetPhpSettingsMessage;
+use Phossil\Inspector\Daemon\Searcher\Protocol\Message\UpdateTargetProcessMessage;
+use Phossil\Inspector\Daemon\Searcher\Protocol\PhpSearcherControllerProtocolInterface;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
 
 final class PhpSearcherController implements PhpSearcherControllerInterface
 {

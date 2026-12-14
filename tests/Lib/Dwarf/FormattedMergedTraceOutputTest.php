@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\OutputChannel\StreamOutputChannel;
-use Reli\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
-use Reli\Inspector\Output\TraceOutput\FormattedMergedTraceOutput;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\MergedCallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
-use Reli\Lib\PhpProcessReader\CallTraceReader\NativeCallFrame;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\OutputChannel\StreamOutputChannel;
+use Phossil\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
+use Phossil\Inspector\Output\TraceOutput\FormattedMergedTraceOutput;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\MergedCallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\NativeCallFrame;
 
 class FormattedMergedTraceOutputTest extends BaseTestCase
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,30 +11,30 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\PhpSpy;
+namespace Phossil\Command\PhpSpy;
 
-use Reli\Inspector\RetryingLoopProvider;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
-use Reli\Inspector\Settings\InspectorSettingsException;
-use Reli\Inspector\Settings\PhpSpySettings\PhpSpySettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderException;
-use Reli\Lib\Elf\Tls\TlsFinderException;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\PhpSpy\PhpSpyProcess;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\RetryingLoopProvider;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\InspectorSettingsException;
+use Phossil\Inspector\Settings\PhpSpySettings\PhpSpySettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderException;
+use Phossil\Lib\Elf\Tls\TlsFinderException;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\PhpSpy\PhpSpyProcess;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class PhpSpyTraceCommand extends ReliCommand
+final class PhpSpyTraceCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -63,7 +63,7 @@ final class PhpSpyTraceCommand extends ReliCommand
         $this->setName('phpspy:trace')
             ->setDescription(
                 'get call traces using phpspy as the tracer backend'
-                . ' (reli resolves EG address for ZTS support, then delegates tracing to phpspy)'
+                . ' (phossil resolves EG address for ZTS support, then delegates tracing to phpspy)'
             )
         ;
         $this->target_process_settings_from_console_input->setOptions($this);

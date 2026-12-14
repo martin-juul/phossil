@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
-use Reli\Inspector\Settings\WatchSettings\WatchSettings;
-use Reli\Inspector\Watch\Trigger\CpuUsageTrigger;
-use Reli\Inspector\Watch\Trigger\FunctionDetectionTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryGrowthRateTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryUsageTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryPeakTrigger;
-use Reli\Inspector\Watch\Trigger\RssUsageTrigger;
-use Reli\Inspector\Watch\Trigger\TraceDepthTrigger;
-use Reli\Inspector\Watch\Trigger\TriggerInterface;
-use Reli\Inspector\Watch\Trigger\VariableValueTrigger;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettings;
+use Phossil\Inspector\Watch\Trigger\CpuUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\FunctionDetectionTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryGrowthRateTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryPeakTrigger;
+use Phossil\Inspector\Watch\Trigger\RssUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\TraceDepthTrigger;
+use Phossil\Inspector\Watch\Trigger\TriggerInterface;
+use Phossil\Inspector\Watch\Trigger\VariableValueTrigger;
 
 final class TriggerFactory
 {

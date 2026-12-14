@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend;
+namespace Phossil\Lib\PhpInternals\Types\Zend;
 
 use FFI;
 use FFI\CData;
 use FFI\PhpInternals\zend_op_array;
 use PhpCast\Cast;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\Types\C\PointerArray;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\Types\C\PointerArray;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 final class ZendOpArray
 {
@@ -354,7 +354,7 @@ final class ZendOpArray
             if ($ptr === null) {
                 return 0;
             }
-            return \Reli\Lib\FFI\FFIHelper::castToLong($ptr)->cdata;
+            return \Phossil\Lib\FFI\FFIHelper::castToLong($ptr)->cdata;
         } catch (\Throwable) {
             // Field doesn't exist in PHP < 7.4
             return 0;
@@ -410,7 +410,7 @@ final class ZendOpArray
      * or if FFI returns a raw int instead of CData (which can happen for certain
      * PHP versions when reading from remotely-captured memory).
      *
-     * @template TType of \Reli\Lib\Process\Pointer\Dereferencable
+     * @template TType of \Phossil\Lib\Process\Pointer\Dereferencable
      * @param class-string<TType> $pointed_type
      * @return Pointer<TType>|null
      * @psalm-suppress ArgumentTypeCoercion
@@ -441,6 +441,6 @@ final class ZendOpArray
             return 0;
         }
         /** @var \FFI\CPointer $value */
-        return \Reli\Lib\FFI\FFIHelper::castPointerToInt($value);
+        return \Phossil\Lib\FFI\FFIHelper::castPointerToInt($value);
     }
 }

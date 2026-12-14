@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,22 +11,22 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedLargeRunSlackMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedVmStackMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackArenaHeaderMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedLargeRunSlackMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedVmStackMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackArenaHeaderMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
 
 class RegionAnalyzerTest extends BaseTestCase
 {
     /**
-     * @return list<array{0: \Reli\Lib\Process\MemoryLocation, 1: bool, 2: string}>
+     * @return list<array{0: \Phossil\Lib\Process\MemoryLocation, 1: bool, 2: string}>
      */
     public static function shouldComputeGenericChunkOverheadCases(): array
     {
@@ -92,7 +92,7 @@ class RegionAnalyzerTest extends BaseTestCase
 
     #[DataProvider('shouldComputeGenericChunkOverheadCases')]
     public function testShouldComputeGenericChunkOverhead(
-        \Reli\Lib\Process\MemoryLocation $location,
+        \Phossil\Lib\Process\MemoryLocation $location,
         bool $expected,
         string $why,
     ): void {

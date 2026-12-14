@@ -3,6 +3,7 @@ name: publish-sidecar-client
 on:
   push:
     branches:
+      - master
       - '[0-9]+.[0-9]+.x'
     paths:
       - 'src/Sidecar/Client/**'
@@ -23,7 +24,7 @@ permissions:
 
 jobs:
   publish:
-    name: Publish to reli-prof-sidecar-client mirror
+    name: Publish to phossil-sidecar-client mirror
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -49,11 +50,11 @@ jobs:
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
-          git config --global user.name "reli-prof publish bot"
-          git config --global user.email "noreply@reli-prof.dev"
+          git config --global user.name "phossil publish bot"
+          git config --global user.email "noreply@phossil.dev"
 
       - name: Clone mirror repository
-        run: git clone git@github.com:reliforp/reli-prof-sidecar-client.git mirror
+        run: git clone git@github.com:phossil/phossil-sidecar-client.git mirror
 
       - name: Sync artifact into mirror (preserve .git, .github, README.md)
         run: |

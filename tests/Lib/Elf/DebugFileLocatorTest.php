@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf;
+namespace Phossil\Lib\Elf;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class DebugFileLocatorTest extends BaseTestCase
 {
@@ -25,7 +25,7 @@ class DebugFileLocatorTest extends BaseTestCase
 
     public function testLocateNonElfFile(): void
     {
-        $tmp = tempnam('/tmp', 'reli-test-');
+        $tmp = tempnam('/tmp', 'phossil-test-');
         assert($tmp !== false);
         file_put_contents($tmp, 'not an ELF file');
         try {

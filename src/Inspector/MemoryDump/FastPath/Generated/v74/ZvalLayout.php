@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v74;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v74;
 
 final class ZvalLayout
 {

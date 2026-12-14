@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
-use Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
+use Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -40,11 +40,11 @@ use Symfony\Component\Console\Output\OutputInterface;
  *
  * Reuses the existing rmem -> SQLite ingester (parallel-shard
  * with format-direct table merge by default; opt into shared-mmap
- * + parallel CREATE INDEX with RELI_SHARED_MMAP_INGEST=1
- * RELI_PARALLEL_INDEX=1). Output is identical to the analyze
+ * + parallel CREATE INDEX with PHOSSIL_SHARED_MMAP_INGEST=1
+ * PHOSSIL_PARALLEL_INDEX=1). Output is identical to the analyze
  * command's sqlite3 format.
  */
-final class MemoryExportSqliteCommand extends ReliCommand
+final class MemoryExportSqliteCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

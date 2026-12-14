@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
 
 /**
  * Reports on ZendMM's chunk-delete heuristic state.
@@ -60,7 +60,7 @@ final class ChunkCacheHeuristicPass implements PassInterface
         $last_boundary = (int)($flat['last_chunks_delete_boundary'] ?? 0);
         $last_delete_count = (int)($flat['last_chunks_delete_count'] ?? 0);
 
-        // No chunk data (e.g. summary produced by an older Reli version).
+        // No chunk data (e.g. summary produced by an older Phossil version).
         if ($chunks_count === 0 && $peak_chunks_count === 0 && $cached_chunks_count === 0) {
             return [];
         }

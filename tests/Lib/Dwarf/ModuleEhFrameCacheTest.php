@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\BaseTestCase;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
 
 class ModuleEhFrameCacheTest extends BaseTestCase
 {
@@ -80,15 +80,15 @@ class ModuleEhFrameCacheTest extends BaseTestCase
     private function makeMemoryMapForPhpBinary(): ProcessMemoryMap
     {
         $maps_raw = file_get_contents('/proc/self/maps');
-        $parser = new \Reli\Lib\Process\MemoryMap\ProcessMemoryMapParser(
-            new \Reli\Lib\String\LineFetcher()
+        $parser = new \Phossil\Lib\Process\MemoryMap\ProcessMemoryMapParser(
+            new \Phossil\Lib\String\LineFetcher()
         );
         return $parser->parse($maps_raw);
     }
 
     public function testDiskCacheRoundtrip(): void
     {
-        $cache_dir = sys_get_temp_dir() . '/reli-test-ehframe-' . uniqid();
+        $cache_dir = sys_get_temp_dir() . '/phossil-test-ehframe-' . uniqid();
         $memoryMap = $this->makeMemoryMapForPhpBinary();
 
         try {
@@ -157,7 +157,7 @@ class ModuleEhFrameCacheTest extends BaseTestCase
 
     public function testCieSharing(): void
     {
-        $cache_dir = sys_get_temp_dir() . '/reli-test-ehframe-cie-' . uniqid();
+        $cache_dir = sys_get_temp_dir() . '/phossil-test-ehframe-cie-' . uniqid();
         $memoryMap = $this->makeMemoryMapForPhpBinary();
 
         try {

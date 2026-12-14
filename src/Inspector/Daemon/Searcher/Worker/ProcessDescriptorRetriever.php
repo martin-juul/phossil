@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Worker;
+namespace Phossil\Inspector\Daemon\Searcher\Worker;
 
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\EgActivityChecker;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\EgActivityChecker;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 /** @psalm-suppress ClassMustBeFinal */
 class ProcessDescriptorRetriever

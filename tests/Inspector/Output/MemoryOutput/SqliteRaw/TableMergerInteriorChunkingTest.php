@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\SqliteRaw;
+namespace Phossil\Inspector\Output\MemoryOutput\SqliteRaw;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 /**
  * Regression test for the 0-cell interior page bug that surfaced on

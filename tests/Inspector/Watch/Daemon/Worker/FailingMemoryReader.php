@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Worker;
+namespace Phossil\Inspector\Watch\Daemon\Worker;
 
 use FFI\CData;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 final class FailingMemoryReader implements MemoryReaderInterface
 {

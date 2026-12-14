@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Process;
+namespace Phossil\Lib\Elf\Process;
 
-use Reli\Lib\ByteStream\CDataByteReader;
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\ByteStream\CDataByteReader;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 final class LinkMapLoader
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\SqliteRaw;
+namespace Phossil\Inspector\Output\MemoryOutput\SqliteRaw;
 
 /**
  * Thrown when the format-direct merger encounters a leaf cell whose

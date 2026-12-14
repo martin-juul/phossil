@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorRegistry;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetection;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorRegistry;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetection;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector;
 
 /**
  * Periodicity detection over bin-walker output.

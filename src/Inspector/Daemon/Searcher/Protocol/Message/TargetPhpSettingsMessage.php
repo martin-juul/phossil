@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Protocol\Message;
+namespace Phossil\Inspector\Daemon\Searcher\Protocol\Message;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
 
 final class TargetPhpSettingsMessage
 {

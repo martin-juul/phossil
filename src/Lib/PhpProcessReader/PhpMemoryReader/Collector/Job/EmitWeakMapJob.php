@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\ZendWeakMap;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableOverheadMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArrayElementsContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArrayPossibleOverheadContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\InlineArrayHeaderContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\WeakMapContext;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendWeakMap;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableOverheadMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArrayElementsContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArrayPossibleOverheadContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\InlineArrayHeaderContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\WeakMapContext;
 
 /**
  * Collect WeakMap internal hash table.

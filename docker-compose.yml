@@ -1,7 +1,7 @@
 version: '3.9'
 services:
-  reli-test:
-    image: reli-dev
+  phossil-test:
+    image: phossil-dev
     build:
       context: .
       dockerfile: Dockerfile-dev
@@ -13,11 +13,11 @@ services:
     volumes:
       - .:/app
       - /var/run/docker.sock:/var/run/docker.sock
-      - /tmp/reli-test:/tmp/reli-test
-    container_name: reli-test
+      - /tmp/phossil-test:/tmp/phossil-test
+    container_name: phossil-test
     command: ["vendor/bin/phpunit" , "--colors=always", "--testdox"]
-  reli-test-with-coverage:
-    image: reli-dev
+  phossil-test-with-coverage:
+    image: phossil-dev
     build:
       context: .
       dockerfile: Dockerfile-dev
@@ -29,12 +29,12 @@ services:
     volumes:
       - .:/app
       - /var/run/docker.sock:/var/run/docker.sock
-      - /tmp/reli-test:/tmp/reli-test
+      - /tmp/phossil-test:/tmp/phossil-test
       - ./build:/app/build
-    container_name: reli-test-with-coverage
+    container_name: phossil-test-with-coverage
     command: ["vendor/bin/phpunit" , "--colors=always", "--testdox", "--coverage-clover", "build/logs/clover.xml"]
-  reli-test-parallel:
-    image: reli-dev
+  phossil-test-parallel:
+    image: phossil-dev
     build:
       context: .
       dockerfile: Dockerfile-dev
@@ -46,11 +46,11 @@ services:
     volumes:
       - .:/app
       - /var/run/docker.sock:/var/run/docker.sock
-      - /tmp/reli-test:/tmp/reli-test
-    container_name: reli-test-parallel
+      - /tmp/phossil-test:/tmp/phossil-test
+    container_name: phossil-test-parallel
     command: ["vendor/bin/paratest", "--colors", "--exclude-group", "target-version,frankenphp,mod_php"]
-  reli-test-for-ci:
-    image: reli-dev
+  phossil-test-for-ci:
+    image: phossil-dev
     build:
       context: .
       dockerfile: Dockerfile-dev
@@ -62,11 +62,11 @@ services:
     ulimits:
       core: -1
     environment:
-      - RELI_TEST_PHP_TARGETS=${RELI_TEST_PHP_TARGETS:-}
+      - PHOSSIL_TEST_PHP_TARGETS=${PHOSSIL_TEST_PHP_TARGETS:-}
     volumes:
       - .:/app
       - /var/run/docker.sock:/var/run/docker.sock
-      - /tmp/reli-test:/tmp/reli-test
+      - /tmp/phossil-test:/tmp/phossil-test
       - ./build:/app/build
-    container_name: reli-test-for-ci
+    container_name: phossil-test-for-ci
     command: ["vendor/bin/phpunit" , "--coverage-clover", "build/logs/clover.xml"]

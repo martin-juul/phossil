@@ -38,12 +38,12 @@ $ sudo gcore -o /tmp/myapp 12345
 
 # Run the memory analyzer against the core file (.rmem is the fastest
 # format and is what every analyser reads natively)
-$ php ./reli inspector:coredump /tmp/myapp.12345 --pid 12345 \
+$ php ./phossil inspector:coredump /tmp/myapp.12345 --pid 12345 \
     -f rmem -o snapshot.rmem
 
 # Feed the output into the normal analysis pipeline
-$ php ./reli inspector:memory:report snapshot.rmem
-$ php ./reli rmem:explore snapshot.rmem
+$ php ./phossil inspector:memory:report snapshot.rmem
+$ php ./phossil rmem:explore snapshot.rmem
 ```
 
 `-f sqlite3` is also supported if you want to query the same snapshot
@@ -76,7 +76,7 @@ Which downstream tool you can feed depends on the format:
 |---|---|
 | `--dependency-root, -r` | Path prefix applied to every binary / shared-library path referenced by the core. Use this when the dump was taken inside a container or chroot and the PHP binary / libs are not at the same absolute path on the analysis host. For example, `-r /proc/<pid>/root` when the target container is still alive on the same host, or `-r /var/lib/docker/.../merged` / a locally extracted image root. |
 | `--memory-limit` | Set the analyzer's own `memory_limit` (e.g. `2G`). Core files can be large; the analyzer holds data structures proportional to the live heap. |
-| `--no-cache` | Disable the binary analysis cache (`~/.cache/reli/binary-analysis/`). Useful if you are analyzing a dump whose binary differs from one the cache already knows about. |
+| `--no-cache` | Disable the binary analysis cache (`~/.cache/phossil/binary-analysis/`). Useful if you are analyzing a dump whose binary differs from one the cache already knows about. |
 
 ### Target PHP options (same as other inspector commands)
 
@@ -84,7 +84,7 @@ Which downstream tool you can feed depends on the format:
 `--zts-globals-regex`, `--php-path`, `--libpthread-path` behave the
 same way as in `inspector:trace` / `inspector:memory`. Auto-detection
 usually works; override only if the binary layout inside the core
-differs from what reli can infer.
+differs from what phossil can infer.
 
 ### Output options (same as `inspector:memory`)
 
@@ -141,7 +141,7 @@ See `man 5 core` for the full bitmask.
 ## Limitations
 
 - **ZTS PHP 8.2+ stripped binaries**: `_tsrm_ls_cache` isn't in
-  `.dynsym`, so reli falls back to a brute-force TLS scan over the
+  `.dynsym`, so phossil falls back to a brute-force TLS scan over the
   thread's TLS block. Post-mortem this needs the saved core to
   contain the TLS pages of a thread that has actually served a
   request — an idle worker whose slot is still zero will not
@@ -164,13 +164,13 @@ See `man 5 core` for the full bitmask.
 
 - [`inspector:memory`](memory-profiler.md) — the live-process
   equivalent. Output format and downstream pipeline are shared.
-- [`inspector:memory:dump`](memory-dump.md) — reli's own compact
+- [`inspector:memory:dump`](memory-dump.md) — phossil's own compact
   `.rdump` dump format for offline analysis; prefer it over
   `gcore + inspector:coredump` when the target is still alive and
-  reli can attach.
+  phossil can attach.
 - [`inspector:memory:report`](memory-report.md) — generate an
   automated analysis report from the output.
 - [`rmem:explore`](rmem-explore-and-serve.md) — interactive
   TUI over the `.rmem` output.
 - [`gcore` comparison](../internals/memory-dump-vs-gcore.md) — internals
-  note on trade-offs between reli's native dump and ELF core files.
+  note on trade-offs between phossil's native dump and ELF core files.

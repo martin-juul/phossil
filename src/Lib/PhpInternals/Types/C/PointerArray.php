@@ -1,14 +1,14 @@
 <?php
 
-namespace Reli\Lib\PhpInternals\Types\C;
+namespace Phossil\Lib\PhpInternals\Types\C;
 
 use FFI\CArray;
 use PhpCast\Cast;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\Dereferencable;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\Dereferencable;
+use Phossil\Lib\Process\Pointer\Pointer;
 use Traversable;
 
 final class PointerArray implements CDataDereferencable

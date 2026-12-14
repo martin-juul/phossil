@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\ObjectClassAnalyzer;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\ObjectClassAnalyzer;
 
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
 
 final class ObjectClassAnalyzer
 {

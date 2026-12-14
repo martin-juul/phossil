@@ -8,14 +8,14 @@ can attach three extra layers of detail to each sample:
 - **JIT-compiled function names** — resolve opcache-JIT frames to
   symbolic names
 
-All three work with every output format (`.rbt`, `template:phpspy*`,
+All three work with every output format (`.magband`, `template:phpspy*`,
 `json_lines`) and on top of `inspector:daemon` the same way.
 
 > **`template:json_lines` opcode field is a placeholder today.**
 > Each frame carries an `opline` object whose `opcode` sub-field is
 > currently always emitted as `{}` — opcode-name resolution into the
 > JSON template is not wired up yet. For opcode-aware analysis prefer
-> `.rbt` (`rbt:analyze --with-opcode` / `c` in `rbt:explore`) or
+> `.magband` (`magband:analyze --with-opcode` / `c` in `magband:explore`) or
 > `template:phpspy_with_opcode`, both of which surface the opcode
 > name (`ZEND_DO_FCALL`, `ZEND_ASSIGN`, …) directly.
 
@@ -25,15 +25,15 @@ Useful when you want to know not only which line is slow but which
 **Zend VM opcode** is being dispatched. Different output paths expose
 it differently:
 
-- **Capturing to `.rbt`**: the opcode is recorded on every PHP frame
+- **Capturing to `.magband`**: the opcode is recorded on every PHP frame
   unconditionally — no flag needed at capture time. Reveal it during
-  analysis with `./reli rbt:analyze --with-opcode < trace.rbt`, or
-  press `c` inside `rbt:explore` to toggle the opcode column.
+  analysis with `./phossil magband:analyze --with-opcode < trace.magband`, or
+  press `c` inside `magband:explore` to toggle the opcode column.
 - **phpspy text output**: opt in at capture time with
   `--output-format=template:phpspy_with_opcode`:
 
   ```bash
-  $ sudo php ./reli i:trace --output-format=template:phpspy_with_opcode -p <pid>
+  $ sudo php ./phossil i:trace --output-format=template:phpspy_with_opcode -p <pid>
   0 <VM>::ZEND_ASSIGN <VM>:-1
   1 Mandelbrot::iterate /home/sji/work/test/mandelbrot.php:33:ZEND_ASSIGN
   2 Mandelbrot::__construct /home/sji/work/test/mandelbrot.php:12:ZEND_DO_FCALL
@@ -50,7 +50,7 @@ it differently:
   itself at index 0:
 
   ```bash
-  $ sudo php ./reli i:trace --output-format=template:phpspy_with_opcode \
+  $ sudo php ./phossil i:trace --output-format=template:phpspy_with_opcode \
         -- php -r "for(;;){usleep(10000);}"
   0 usleep <internal>:-1
   1 <main> Command line code:1:ZEND_DO_ICALL
@@ -73,7 +73,7 @@ the PHP stack. Useful for diagnosing time spent inside the engine,
 extensions, or libc.
 
 ```bash
-$ sudo php ./reli i:trace --with-native-trace -p <pid>
+$ sudo php ./phossil i:trace --with-native-trace -p <pid>
 0 libc.so.6::clock_nanosleep+0x5a [native]:0
 1 libc.so.6::__nanosleep+0x17 [native]:0
 2 libc.so.6::usleep+0x4c [native]:0
@@ -97,23 +97,23 @@ VM's opcode dispatcher.
 > register state (`ptrace(PTRACE_GETREGS)`), which is only available
 > while the target is `SIGSTOP`-ped. `--with-native-trace` /
 > `--native-trace-anytime` therefore implicitly enable
-> `--stop-process` (`-S`) and reli prints
+> `--stop-process` (`-S`) and phossil prints
 > `Implicitly enabling --stop-process (-S).` on startup. There is no
 > non-stop variant; if you cannot afford the per-sample stop, leave
 > the flag off and capture PHP-only frames.
 
-Capture to `.rbt` and analyse interactively:
+Capture to `.magband` and analyse interactively:
 
 ```bash
-$ sudo php ./reli i:trace --with-native-trace -p <pid> -o trace.rbt
-$ ./reli rbt:explore trace.rbt
+$ sudo php ./phossil i:trace --with-native-trace -p <pid> -o trace.magband
+$ ./phossil magband:explore trace.magband
 # ...or convert to a flamegraph:
-$ ./reli converter:flamegraph <trace.rbt >flame_native.svg
+$ ./phossil converter:flamegraph <trace.magband >flame_native.svg
 ```
 
 ### Symbol resolution specifics
 
-- **Stripped binaries** are supported — reli uses exported symbols
+- **Stripped binaries** are supported — phossil uses exported symbols
   from `.dynsym`.
 - **Separate debug symbol packages** (`-dbgsym` / `-debuginfo`) are
   loaded when available for full symbol coverage.
@@ -132,13 +132,13 @@ $ ./reli converter:flamegraph <trace.rbt >flame_native.svg
 
 ### Native traces during interpreter init / shutdown
 
-By default, reli only collects native frames at samples where a PHP
+By default, phossil only collects native frames at samples where a PHP
 frame is also being sampled. Use `--native-trace-anytime` to collect
 native traces even when no PHP code is executing — e.g. during module
 initialisation or interpreter shutdown:
 
 ```bash
-$ sudo php ./reli i:trace --native-trace-anytime -p <pid>
+$ sudo php ./phossil i:trace --native-trace-anytime -p <pid>
 ```
 
 Useful for investigating startup performance or extension loading
@@ -161,7 +161,7 @@ through `/tmp/perf-<pid>.map`:
 
 ```bash
 $ php -d opcache.jit_debug=0x10 script.php &
-$ sudo php ./reli i:trace --with-native-trace -p $!
+$ sudo php ./phossil i:trace --with-native-trace -p $!
 0 [jit]::TRACE-2$fibonacci$4+0x141 [native]:0
 1 php8.4::zend_execute+0x141 [native]:0
 2 <main> /app/test.php:14
@@ -174,10 +174,10 @@ interface.
 
 ## See also
 
-- [rbt-analyze-and-explore.md](rbt-analyze-and-explore.md) — TUI /
+- [magband-analyze-and-explore.md](magband-analyze-and-explore.md) — TUI /
   analyser for the captured traces (including the `--with-opcode`
   flag and the `c` toggle).
-- [binary-trace-format.md](binary-trace-format.md) — `.rbt` format
+- [binary-trace-format.md](binary-trace-format.md) — `.magband` format
   specification, including how opcode / native / annotation data is
   encoded.
 - [../inspection/trace-var-command.md](../inspection/trace-var-command.md)

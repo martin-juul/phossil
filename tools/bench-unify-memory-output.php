@@ -15,15 +15,15 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
-use Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\JsonMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\ReportMemoryOutput;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
+use Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\JsonMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\ReportMemoryOutput;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
 
 $node_count = (int)($argv[1] ?? 20000);
 echo "Synthetic node count: {$node_count}\n";
@@ -72,7 +72,7 @@ function emit_tree(iterable|object $sink, int $n): void
  */
 function bench_pdo_intermediate_json(int $n, string $tmp_out): array
 {
-    $tmp_db = tempnam(sys_get_temp_dir(), 'reli_bench_pdo_') . '.sqlite3';
+    $tmp_db = tempnam(sys_get_temp_dir(), 'phossil_bench_pdo_') . '.sqlite3';
     @unlink(substr($tmp_db, 0, -9));
 
     $t0 = microtime(true);
@@ -100,7 +100,7 @@ function bench_pdo_intermediate_json(int $n, string $tmp_out): array
  */
 function bench_rmem_intermediate_json(int $n, string $tmp_out): array
 {
-    $tmp_rmem = tempnam(sys_get_temp_dir(), 'reli_bench_rmem_') . '.rmem';
+    $tmp_rmem = tempnam(sys_get_temp_dir(), 'phossil_bench_rmem_') . '.rmem';
     @unlink(substr($tmp_rmem, 0, -5));
 
     $t0 = microtime(true);
@@ -131,7 +131,7 @@ function bench_rmem_intermediate_json(int $n, string $tmp_out): array
  */
 function bench_pdo_intermediate_report(int $n, string $tmp_out): array
 {
-    $tmp_db = tempnam(sys_get_temp_dir(), 'reli_bench_pdo_') . '.sqlite3';
+    $tmp_db = tempnam(sys_get_temp_dir(), 'phossil_bench_pdo_') . '.sqlite3';
     @unlink(substr($tmp_db, 0, -9));
 
     $t0 = microtime(true);
@@ -159,7 +159,7 @@ function bench_pdo_intermediate_report(int $n, string $tmp_out): array
  */
 function bench_rmem_intermediate_report(int $n, string $tmp_out): array
 {
-    $tmp_rmem = tempnam(sys_get_temp_dir(), 'reli_bench_rmem_') . '.rmem';
+    $tmp_rmem = tempnam(sys_get_temp_dir(), 'phossil_bench_rmem_') . '.rmem';
     @unlink(substr($tmp_rmem, 0, -5));
 
     $t0 = microtime(true);
@@ -192,7 +192,7 @@ function bench_rmem_intermediate_report(int $n, string $tmp_out): array
  */
 function bench_pdo_direct_sqlite(int $n): array
 {
-    $tmp_db = tempnam(sys_get_temp_dir(), 'reli_bench_pdo_db_') . '.sqlite3';
+    $tmp_db = tempnam(sys_get_temp_dir(), 'phossil_bench_pdo_db_') . '.sqlite3';
     @unlink(substr($tmp_db, 0, -9));
 
     $t0 = microtime(true);
@@ -218,9 +218,9 @@ function bench_pdo_direct_sqlite(int $n): array
  */
 function bench_rmem_ingest_sqlite(int $n): array
 {
-    $tmp_rmem = tempnam(sys_get_temp_dir(), 'reli_bench_rmem_') . '.rmem';
+    $tmp_rmem = tempnam(sys_get_temp_dir(), 'phossil_bench_rmem_') . '.rmem';
     @unlink(substr($tmp_rmem, 0, -5));
-    $tmp_db = tempnam(sys_get_temp_dir(), 'reli_bench_ingest_') . '.sqlite3';
+    $tmp_db = tempnam(sys_get_temp_dir(), 'phossil_bench_ingest_') . '.sqlite3';
     @unlink(substr($tmp_db, 0, -9));
 
     $t0 = microtime(true);
@@ -251,8 +251,8 @@ function median_field(array $samples, string $field): float
         : ($vals[intdiv($c, 2) - 1] + $vals[intdiv($c, 2)]) / 2;
 }
 
-$tmp_json = tempnam(sys_get_temp_dir(), 'reli_bench_json_') . '.json';
-$tmp_report = tempnam(sys_get_temp_dir(), 'reli_bench_rep_') . '.txt';
+$tmp_json = tempnam(sys_get_temp_dir(), 'phossil_bench_json_') . '.json';
+$tmp_report = tempnam(sys_get_temp_dir(), 'phossil_bench_rep_') . '.txt';
 
 $runs = 5;
 

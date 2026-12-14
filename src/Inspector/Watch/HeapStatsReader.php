@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmChunk;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\RemoteProcessDereferencer;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmChunk;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\RemoteProcessDereferencer;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 /**
  * Lightweight heap statistics reader.
@@ -148,7 +148,7 @@ final class HeapStatsReader
     }
 
     /**
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      */
     private function getDereferencer(ProcessSpecifier $process_specifier, string $php_version): Dereferencer
     {

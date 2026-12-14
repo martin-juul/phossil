@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Rmem\Explore;
+namespace Phossil\Rmem\Explore;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\String\PathMap;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\String\PathMap;
 
 /**
  * Graph topology:
@@ -38,7 +38,7 @@ class RmemModelSourceLocationTest extends TestCase
     #[\Override]
     protected function setUp(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_srcloc_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_srcloc_test_');
         self::assertNotFalse($path);
         $this->rmem_path = $path . '.rmem';
 
@@ -214,7 +214,7 @@ class RmemModelSourceLocationTest extends TestCase
         // Build a small graph mimicking a ClassDefinitionContext: a
         // wrapper node with no own filename whose `class_entry`
         // tree-link points at a ClassEntryContext that does carry one.
-        $path = tempnam(sys_get_temp_dir(), 'reli_srcloc_wrap_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_srcloc_wrap_');
         $rmemPath = $path . '.rmem';
         $sink = new BinaryContextTreeSink(batch_size: 10);
         $sink->emitNode(
@@ -299,7 +299,7 @@ class RmemModelSourceLocationTest extends TestCase
     {
         // UserFunctionDefinitionContext mirrors ClassDefinitionContext
         // but with an `op_array` child carrying the filename.
-        $path = tempnam(sys_get_temp_dir(), 'reli_srcloc_func_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_srcloc_func_');
         $rmemPath = $path . '.rmem';
         $sink = new BinaryContextTreeSink(batch_size: 10);
         $sink->emitNode(
@@ -373,7 +373,7 @@ class RmemModelSourceLocationTest extends TestCase
     public function testNodeWithoutAnySourceReturnsEmpty(): void
     {
         // Create an isolated root node that has no parent with a filename.
-        $path = tempnam(sys_get_temp_dir(), 'reli_srcloc_iso_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_srcloc_iso_');
         $isoPath = $path . '.rmem';
         $sink = new BinaryContextTreeSink(batch_size: 10);
         $sink->emitNode(

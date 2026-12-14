@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
 
 final class OverviewPass implements PassInterface
 {
@@ -24,7 +24,7 @@ final class OverviewPass implements PassInterface
      * @param array<int, array<string, mixed>> $summary
      * @param array<string, array{count: int, memory_usage: int}> $location_types_summary
      *     Sum of `memory_usage` across this map is the canonical "bytes
-     *     reli attributed to PHP-level nodes via pointer-tracing": it is
+     *     phossil attributed to PHP-level nodes via pointer-tracing": it is
      *     built from the same node-set the rest of the report is rendered
      *     from, so the live and offline pipelines produce the same number
      *     for the same target. Used as the displayed Heap value so the
@@ -83,7 +83,7 @@ final class OverviewPass implements PassInterface
         //     pipelines.
         //
         // Why not the bin walker total (live_small_slot_bytes + large_run_bytes):
-        //   - The bin walker is a fallback enumeration of slots reli's
+        //   - The bin walker is a fallback enumeration of slots phossil's
         //     pointer-tracer didn't reach, not the primary "we analyzed
         //     this" signal. Promoting it to the denominator would make
         //     "% analyzed" track slot rounding rather than the depth of
@@ -188,7 +188,7 @@ final class OverviewPass implements PassInterface
         }
 
         if ($display_pct > 0 && $display_pct < 95.0) {
-            // gap = "bytes reli could not attribute": for the pointer-trace
+            // gap = "bytes phossil could not attribute": for the pointer-trace
             // path that's (memory_get_usage - attributed); for the legacy
             // summary path the historic computation was
             // heap_usage * (100 - pct) / 100, so preserve it there.

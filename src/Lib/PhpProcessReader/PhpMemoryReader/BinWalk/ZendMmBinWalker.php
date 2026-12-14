@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
 
 use FFI;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmChunk;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmPageInfoFree;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmPageInfoLarge;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmPageInfoSmall;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorRegistry;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ModuleResolverInterface;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ProcessMemoryMapModuleResolver;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\SymbolResolverInterface;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmChunk;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmPageInfoFree;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmPageInfoLarge;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmPageInfoSmall;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorRegistry;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ModuleResolverInterface;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ProcessMemoryMapModuleResolver;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\SymbolResolverInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Pointer\Dereferencer;
 
 /**
  * Enumerate every live ZendMM small-bin / large-run allocation.

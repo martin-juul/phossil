@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Rmem\Serve;
+namespace Phossil\Rmem\Serve;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
-use Reli\Rmem\Explore\RmemModel;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Rmem\Explore\RmemModel;
 
 /**
  * Budget-aware query service for rmem:serve protocol.

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Worker;
+namespace Phossil\Inspector\Daemon\Reader\Worker;
 
 use Amp\Sync\Channel;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\AttachMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\DetachWorkerMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\SetSettingsMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\PhpReaderWorkerProtocolInterface;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\AttachMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\DetachWorkerMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\SetSettingsMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\PhpReaderWorkerProtocolInterface;
 
 final class PhpReaderWorkerProtocol implements PhpReaderWorkerProtocolInterface
 {

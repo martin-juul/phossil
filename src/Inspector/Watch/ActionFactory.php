@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,22 +11,22 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\Output\TraceOutput\TraceOutput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Settings\WatchSettings\WatchSettings;
-use Reli\Inspector\Watch\Action\ActionInterface;
-use Reli\Inspector\Watch\Action\ContinuousTraceAction;
-use Reli\Inspector\Watch\Action\DaemonTraceAction;
-use Reli\Inspector\Watch\Action\ExecAction;
-use Reli\Inspector\Watch\Action\LogAction;
-use Reli\Inspector\Watch\Action\MemoryDumpAction;
-use Reli\Inspector\Watch\Action\StopTraceAction;
-use Reli\Inspector\Watch\Action\TraceAction;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\Output\TraceOutput\TraceOutput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettings;
+use Phossil\Inspector\Watch\Action\ActionInterface;
+use Phossil\Inspector\Watch\Action\ContinuousTraceAction;
+use Phossil\Inspector\Watch\Action\DaemonTraceAction;
+use Phossil\Inspector\Watch\Action\ExecAction;
+use Phossil\Inspector\Watch\Action\LogAction;
+use Phossil\Inspector\Watch\Action\MemoryDumpAction;
+use Phossil\Inspector\Watch\Action\StopTraceAction;
+use Phossil\Inspector\Watch\Action\TraceAction;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 final class ActionFactory
 {
@@ -40,9 +40,9 @@ final class ActionFactory
     /**
      * Build actions for single-process mode.
      *
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
-     * @param \Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings $target_php_settings
-     * @phpstan-param \Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings $target_php_settings
+     * @phpstan-param \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<
      *     'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'
      * > $target_php_settings
      * @return list<ActionInterface>
@@ -137,7 +137,7 @@ final class ActionFactory
      * Build on-enter lifecycle actions for single-process mode.
      *
      * @param list<string> $action_names
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      * @return list<ActionInterface>
      */
     public function buildLifecycleActions(
@@ -207,7 +207,7 @@ final class ActionFactory
     }
 
     /**
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      * @psalm-suppress InvalidArgument
      */
     private function buildAction(
@@ -253,7 +253,7 @@ final class ActionFactory
     }
 
     /**
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      * @psalm-suppress InvalidArgument
      */
     private function buildLifecycleAction(

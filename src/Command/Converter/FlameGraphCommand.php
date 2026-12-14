@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Converter;
+namespace Phossil\Command\Converter;
 
 use Noodlehaus\Config;
 use PhpCast\Cast;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
-use Reli\Converter\PhpSpyCompatibleFormatter;
-use Reli\Converter\TraceInputReader;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
+use Phossil\Converter\PhpSpyCompatibleFormatter;
+use Phossil\Converter\TraceInputReader;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class FlameGraphCommand extends ReliCommand
+final class FlameGraphCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -40,7 +40,7 @@ final class FlameGraphCommand extends ReliCommand
     public function configure(): void
     {
         $this->setName('converter:flamegraph')
-            ->setDescription('convert traces to flamegraph SVG (auto-detects rbt or phpspy input)')
+            ->setDescription('convert traces to flamegraph SVG (auto-detects magband or phpspy input)')
             ->addMemoryLimitOption()
         ;
     }

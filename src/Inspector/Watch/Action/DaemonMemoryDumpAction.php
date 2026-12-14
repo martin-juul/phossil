@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Action;
+namespace Phossil\Inspector\Watch\Action;
 
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Log\Log;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 /**
  * Memory dump action for daemon mode.

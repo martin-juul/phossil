@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Substrate;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Substrate;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class NodeLabelerTest extends BaseTestCase
 {
@@ -23,7 +23,7 @@ class NodeLabelerTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $path = tempnam(sys_get_temp_dir(), 'reli_node_labeler_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_node_labeler_test_');
         self::assertNotFalse($path);
         $this->db_path = $path . '.db';
     }

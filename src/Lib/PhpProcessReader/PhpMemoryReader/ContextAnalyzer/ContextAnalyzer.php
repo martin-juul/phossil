@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer;
 
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\SentinelContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\SentinelContext;
 
 /**
  * The analyzer used to track visited contexts via a

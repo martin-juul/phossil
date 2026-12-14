@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Protocol\Message;
+namespace Phossil\Inspector\Daemon\Reader\Protocol\Message;
 
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings;
-use Reli\Inspector\Settings\OutputSettings\OutputSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
 
 final class SetSettingsMessage
 {

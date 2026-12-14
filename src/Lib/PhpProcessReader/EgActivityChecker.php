@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader;
+namespace Phossil\Lib\PhpProcessReader;
 
-use Reli\Lib\ByteStream\CDataByteReader;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\ByteStream\CDataByteReader;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 /**
  * Cheap liveness probe for a candidate PHP process.

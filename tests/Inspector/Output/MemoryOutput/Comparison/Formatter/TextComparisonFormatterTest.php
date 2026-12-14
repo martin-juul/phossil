@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison\Formatter;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison\Formatter;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ClassDelta;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
-use Reli\Inspector\Output\MemoryOutput\Comparison\FindingsDiff;
-use Reli\Inspector\Output\MemoryOutput\Comparison\SummaryDelta;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ClassDelta;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\FindingsDiff;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\SummaryDelta;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
 
 class TextComparisonFormatterTest extends BaseTestCase
 {
@@ -30,7 +30,7 @@ class TextComparisonFormatterTest extends BaseTestCase
         $formatter = new TextComparisonFormatter();
         $output = $formatter->format($result);
 
-        $this->assertStringContainsString('reli-prof Memory Comparison Report', $output);
+        $this->assertStringContainsString('phossil Memory Comparison Report', $output);
     }
 
     public function testFormatShowsSummaryDeltas(): void
@@ -215,7 +215,7 @@ class TextComparisonFormatterTest extends BaseTestCase
         $formatter = new TextComparisonFormatter();
         $output = $formatter->format($result);
 
-        $this->assertStringContainsString('reli-prof Memory Comparison Report', $output);
+        $this->assertStringContainsString('phossil Memory Comparison Report', $output);
         $this->assertStringNotContainsString('=== Summary Delta ===', $output);
         $this->assertStringNotContainsString('=== Class Memory Changes ===', $output);
         $this->assertStringNotContainsString('=== Findings Diff ===', $output);

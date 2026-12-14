@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Formatter;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Formatter;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportResult;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\FindingClusterer;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\PathFormatter;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\UniformSiblingDetector;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportResult;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\FindingClusterer;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\PathFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\UniformSiblingDetector;
 
 final class TextReportFormatter implements ReportFormatterInterface
 {
@@ -42,7 +42,7 @@ final class TextReportFormatter implements ReportFormatterInterface
         $sep = str_repeat('=', 70);
 
         $lines[] = $sep;
-        $lines[] = ' reli-prof Memory Analysis Report';
+        $lines[] = ' phossil Memory Analysis Report';
         $lines[] = $sep;
         $lines[] = '';
 
@@ -89,7 +89,7 @@ final class TextReportFormatter implements ReportFormatterInterface
                 // user gets the leak signal up top; the bin-level table
                 // below repeats them with stride/fingerprint detail.
                 // Reachable groups stay in the table for transparency
-                // (so the user sees what reli's root walker already
+                // (so the user sees what phossil's root walker already
                 // claimed) but never go into the actionable section.
                 $bin_periodic_groups[] = $finding;
                 if ($finding->kind === 'bin_periodic_hotspot') {
@@ -291,7 +291,7 @@ final class TextReportFormatter implements ReportFormatterInterface
         // ZendMM bin histogram — per-bin live-allocation distribution
         // recovered by the bin walker. Surfaces "where on the heap is
         // mass concentrated" with bin granularity (the type breakdown
-        // above only sees what reli's root-traversal could claim).
+        // above only sees what phossil's root-traversal could claim).
         if ($bin_histogram_entries !== []) {
             $lines[] = '=== ZendMM Bin Histogram ===';
             $lines[] = '';

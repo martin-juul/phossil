@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendClosure;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ClosureContext;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendClosure;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ClosureContext;
 
 /**
  * Collect closure internal data (func + this_ptr).

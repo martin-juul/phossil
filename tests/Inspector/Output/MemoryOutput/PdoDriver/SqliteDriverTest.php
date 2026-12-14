@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\PdoDriver;
+namespace Phossil\Inspector\Output\MemoryOutput\PdoDriver;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class SqliteDriverTest extends BaseTestCase
 {
     public function testCreateConnection(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_test_') . '.db';
+        $path = tempnam(sys_get_temp_dir(), 'phossil_test_') . '.db';
         try {
             $driver = new SqliteDriver($path);
             $db = $driver->createConnection();

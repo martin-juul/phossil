@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\CallTraceReader;
+namespace Phossil\Lib\PhpProcessReader\CallTraceReader;
 
-use Reli\Lib\Process\Pointer\Dereferencable as T;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\Dereferencable as T;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 final class TraceCache
 {
-    /** @param array<string, array<int, \Reli\Lib\Process\Pointer\Dereferencable>> $cache */
+    /** @param array<string, array<int, \Phossil\Lib\Process\Pointer\Dereferencable>> $cache */
     public function __construct(
         private float $key = 0,
         private array $cache = [],
@@ -65,7 +65,7 @@ final class TraceCache
     }
 
     /**
-     * @template TCached of \Reli\Lib\Process\Pointer\Dereferencable
+     * @template TCached of \Phossil\Lib\Process\Pointer\Dereferencable
      * @param Pointer<TCached> $pointer
      * @param TCached $item
      */
@@ -75,7 +75,7 @@ final class TraceCache
     }
 
     /**
-     * @template TCached of \Reli\Lib\Process\Pointer\Dereferencable
+     * @template TCached of \Phossil\Lib\Process\Pointer\Dereferencable
      * @param Pointer<TCached> $pointer
      * @return TCached|null
      */

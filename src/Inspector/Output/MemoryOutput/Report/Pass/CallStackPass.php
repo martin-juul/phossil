@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,25 +11,25 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\NodeLabeler;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\NodeLabeler;
 
 /**
  * Surfaces the call stack(s) in Overview.
  *
  * Most snapshots have a single `call_frames` root — the program's
- * stack at the moment reli read EG(current_execute_data). When the
+ * stack at the moment phossil read EG(current_execute_data). When the
  * snapshot was captured via the sidecar on `memory_limit` and the
  * `--memory-limit-error-*` traceback hack succeeded, a second
  * `memory_limit_call_frames` root is also present, carrying the real
  * pre-fatal stack (recovered by linearly scanning the VM stack for
  * the op_array referenced by the user's file:line). In that case
- * the at-capture stack is just the shutdown handler that woke reli,
+ * the at-capture stack is just the shutdown handler that woke phossil,
  * so we surface the recovered stack as the primary one and tuck the
  * at-capture one underneath.
  *

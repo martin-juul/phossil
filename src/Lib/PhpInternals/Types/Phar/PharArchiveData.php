@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,25 +11,25 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Phar;
+namespace Phossil\Lib\PhpInternals\Types\Phar;
 
 use FFI\PhpInternals\phar_archive_data_truncated;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\Types\C\RawString;
-use Reli\Lib\PhpInternals\Types\Php\PhpStream;
-use Reli\Lib\PhpInternals\Types\Zend\InlineCDataCreatorTrait;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\Process\Pointer\PointedTypeResolver;
-use Reli\Lib\Process\Pointer\PointedTypeResolverAware;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\Types\C\RawString;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStream;
+use Phossil\Lib\PhpInternals\Types\Zend\InlineCDataCreatorTrait;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\Process\Pointer\PointedTypeResolver;
+use Phossil\Lib\Process\Pointer\PointedTypeResolverAware;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Partial view of ext/phar's internal `_phar_archive_data` struct —
  * only the prefix up to and including the inline `manifest` HashTable
  * is modeled. The real struct continues with more HashTables
  * (`virtual_dirs`, `mounted_dirs`), the phar file pointer, the
- * signature, etc., but the file-path zend_strings reli's pointer
+ * signature, etc., but the file-path zend_strings phossil's pointer
  * tracer otherwise misses live exclusively in `manifest`.
  *
  * The backing C type is the `phar_archive_data_truncated` declared in

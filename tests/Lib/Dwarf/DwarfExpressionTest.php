@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\BaseTestCase;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\BaseTestCase;
+use Phossil\Lib\FFI\FFIHelper;
 
 class DwarfExpressionTest extends BaseTestCase
 {
@@ -354,7 +354,7 @@ class DwarfExpressionTest extends BaseTestCase
     public function testDerefWithMemoryReader(): void
     {
         $memory_reader = \Mockery::mock(
-            \Reli\Lib\Process\MemoryReader\MemoryReaderInterface::class
+            \Phossil\Lib\Process\MemoryReader\MemoryReaderInterface::class
         );
         // DW_OP_constu(0x2000) DW_OP_deref → read 8 bytes from 0x2000
         $eight_bytes = FFIHelper::new('unsigned char[8]');
@@ -386,7 +386,7 @@ class DwarfExpressionTest extends BaseTestCase
     public function testDerefSize(): void
     {
         $memory_reader = \Mockery::mock(
-            \Reli\Lib\Process\MemoryReader\MemoryReaderInterface::class
+            \Phossil\Lib\Process\MemoryReader\MemoryReaderInterface::class
         );
         $four_bytes = FFIHelper::new('unsigned char[4]');
         $four_bytes[0] = 0x78;

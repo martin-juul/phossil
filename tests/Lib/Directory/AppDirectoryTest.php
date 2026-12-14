@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Directory;
+namespace Phossil\Lib\Directory;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class AppDirectoryTest extends BaseTestCase
 {
@@ -56,13 +56,13 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_CONFIG_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.config/reli', AppDirectory::getConfigDir());
+        $this->assertSame('/tmp/app-test-home/.config/phossil', AppDirectory::getConfigDir());
     }
 
     public function testGetConfigDirWithXdgEnv(): void
     {
         putenv('XDG_CONFIG_HOME=/tmp/app-xdg-config');
-        $this->assertSame('/tmp/app-xdg-config/reli', AppDirectory::getConfigDir());
+        $this->assertSame('/tmp/app-xdg-config/phossil', AppDirectory::getConfigDir());
     }
 
     // --- Cache: XDG when available, temp fallback otherwise ---
@@ -71,13 +71,13 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_CACHE_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.cache/reli', AppDirectory::getCacheDir());
+        $this->assertSame('/tmp/app-test-home/.cache/phossil', AppDirectory::getCacheDir());
     }
 
     public function testGetCacheDirWithXdgEnv(): void
     {
         putenv('XDG_CACHE_HOME=/tmp/app-xdg-cache');
-        $this->assertSame('/tmp/app-xdg-cache/reli', AppDirectory::getCacheDir());
+        $this->assertSame('/tmp/app-xdg-cache/phossil', AppDirectory::getCacheDir());
     }
 
     public function testGetCacheDirWithoutHomeReturnsAbsolutePath(): void
@@ -85,9 +85,9 @@ class AppDirectoryTest extends BaseTestCase
         putenv('HOME');
         putenv('XDG_CACHE_HOME');
         $result = AppDirectory::getCacheDir();
-        // passwd fallback or temp fallback — either way, must be absolute and contain 'reli'
+        // passwd fallback or temp fallback — either way, must be absolute and contain 'phossil'
         $this->assertStringStartsWith('/', $result);
-        $this->assertStringContainsString('reli', $result);
+        $this->assertStringContainsString('phossil', $result);
     }
 
     // --- State: XDG when available, temp fallback otherwise ---
@@ -96,7 +96,7 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_STATE_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.local/state/reli', AppDirectory::getStateDir());
+        $this->assertSame('/tmp/app-test-home/.local/state/phossil', AppDirectory::getStateDir());
     }
 
     public function testGetStateDirWithoutHomeReturnsAbsolutePath(): void
@@ -105,7 +105,7 @@ class AppDirectoryTest extends BaseTestCase
         putenv('XDG_STATE_HOME');
         $result = AppDirectory::getStateDir();
         $this->assertStringStartsWith('/', $result);
-        $this->assertStringContainsString('reli', $result);
+        $this->assertStringContainsString('phossil', $result);
     }
 
     // --- Data: XDG when available, temp fallback otherwise ---
@@ -114,7 +114,7 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_DATA_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.local/share/reli', AppDirectory::getDataDir());
+        $this->assertSame('/tmp/app-test-home/.local/share/phossil', AppDirectory::getDataDir());
     }
 
     public function testGetDataDirWithoutHomeReturnsAbsolutePath(): void
@@ -123,7 +123,7 @@ class AppDirectoryTest extends BaseTestCase
         putenv('XDG_DATA_HOME');
         $result = AppDirectory::getDataDir();
         $this->assertStringStartsWith('/', $result);
-        $this->assertStringContainsString('reli', $result);
+        $this->assertStringContainsString('phossil', $result);
     }
 
     // --- Log path ---
@@ -134,7 +134,7 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_STATE_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.local/state/reli/logs', AppDirectory::getLogDir());
+        $this->assertSame('/tmp/app-test-home/.local/state/phossil/logs', AppDirectory::getLogDir());
     }
 
     public function testGetLogDirWithoutHomeReturnsAbsolutePath(): void
@@ -152,7 +152,7 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_STATE_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.local/state/reli/watch-dumps', AppDirectory::getWatchDumpDir());
+        $this->assertSame('/tmp/app-test-home/.local/state/phossil/watch-dumps', AppDirectory::getWatchDumpDir());
     }
 
     public function testGetWatchDumpDirWithoutHomeReturnsAbsolutePath(): void
@@ -170,7 +170,7 @@ class AppDirectoryTest extends BaseTestCase
     {
         putenv('XDG_STATE_HOME');
         putenv('HOME=/tmp/app-test-home');
-        $this->assertSame('/tmp/app-test-home/.local/state/reli/logs/reli.log', AppDirectory::getLogPath());
+        $this->assertSame('/tmp/app-test-home/.local/state/phossil/logs/phossil.log', AppDirectory::getLogPath());
     }
 
     public function testGetLogPathWithoutHomeReturnsAbsolutePath(): void
@@ -179,7 +179,7 @@ class AppDirectoryTest extends BaseTestCase
         putenv('XDG_STATE_HOME');
         $result = AppDirectory::getLogPath();
         $this->assertStringStartsWith('/', $result);
-        $this->assertStringEndsWith('/logs/reli.log', $result);
+        $this->assertStringEndsWith('/logs/phossil.log', $result);
     }
 
     // --- ensureDirectoryExists delegates ---
@@ -201,13 +201,13 @@ class AppDirectoryTest extends BaseTestCase
 
     public function testLoadConfigReturnsDefaultWhenNoUserConfig(): void
     {
-        $defaultConfig = sys_get_temp_dir() . '/reli-test-config-' . uniqid();
+        $defaultConfig = sys_get_temp_dir() . '/phossil-test-config-' . uniqid();
         mkdir($defaultConfig, 0700, true);
         $defaultConfigFile = $defaultConfig . '/config.php';
         file_put_contents($defaultConfigFile, '<?php return ["log" => ["level" => "info"]];');
 
         // Point XDG config to a directory with no config.php
-        $emptyConfigDir = sys_get_temp_dir() . '/reli-test-xdg-empty-' . uniqid() . '/reli';
+        $emptyConfigDir = sys_get_temp_dir() . '/phossil-test-xdg-empty-' . uniqid() . '/phossil';
         mkdir($emptyConfigDir, 0700, true);
         putenv('XDG_CONFIG_HOME=' . dirname($emptyConfigDir));
 
@@ -223,7 +223,7 @@ class AppDirectoryTest extends BaseTestCase
 
     public function testLoadConfigMergesUserConfig(): void
     {
-        $defaultConfig = sys_get_temp_dir() . '/reli-test-config-' . uniqid();
+        $defaultConfig = sys_get_temp_dir() . '/phossil-test-config-' . uniqid();
         mkdir($defaultConfig, 0700, true);
         $defaultConfigFile = $defaultConfig . '/config.php';
         file_put_contents(
@@ -232,8 +232,8 @@ class AppDirectoryTest extends BaseTestCase
         );
 
         // Create user config that overrides log level
-        $userConfigBase = sys_get_temp_dir() . '/reli-test-xdg-user-' . uniqid();
-        $userConfigDir = $userConfigBase . '/reli';
+        $userConfigBase = sys_get_temp_dir() . '/phossil-test-xdg-user-' . uniqid();
+        $userConfigDir = $userConfigBase . '/phossil';
         mkdir($userConfigDir, 0700, true);
         file_put_contents(
             $userConfigDir . '/config.php',
@@ -257,7 +257,7 @@ class AppDirectoryTest extends BaseTestCase
 
     public function testLoadConfigWorksWithoutHome(): void
     {
-        $defaultConfig = sys_get_temp_dir() . '/reli-test-config-' . uniqid();
+        $defaultConfig = sys_get_temp_dir() . '/phossil-test-config-' . uniqid();
         mkdir($defaultConfig, 0700, true);
         $defaultConfigFile = $defaultConfig . '/config.php';
         file_put_contents($defaultConfigFile, '<?php return ["log" => ["level" => "warning"]];');

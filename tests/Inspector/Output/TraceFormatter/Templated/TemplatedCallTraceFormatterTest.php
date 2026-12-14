@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceFormatter\Templated;
+namespace Phossil\Inspector\Output\TraceFormatter\Templated;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 class TemplatedCallTraceFormatterTest extends BaseTestCase
 {

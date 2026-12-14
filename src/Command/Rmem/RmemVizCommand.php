@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Rmem\Explore\RmemModel;
-use Reli\Rmem\Live\VizHtmlBuilder;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Rmem\Explore\RmemModel;
+use Phossil\Rmem\Live\VizHtmlBuilder;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -28,7 +28,7 @@ use Symfony\Component\Console\Output\OutputInterface;
  * Emit a standalone HTML page that visualizes a .rmem snapshot in
  * multiple ways (3D force graph, circle packing, treemap, sunburst).
  */
-final class RmemVizCommand extends ReliCommand
+final class RmemVizCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -80,14 +80,14 @@ final class RmemVizCommand extends ReliCommand
                 null,
                 InputOption::VALUE_REQUIRED,
                 'hard cap on total nodes in the extracted subgraph',
-                (string)\Reli\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_NODES,
+                (string)\Phossil\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_NODES,
             )
             ->addOption(
                 'max-children',
                 null,
                 InputOption::VALUE_REQUIRED,
                 'per-parent cap on BFS child expansion (top-K by retained); prevents a huge array from drowning the budget',
-                (string)\Reli\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_CHILDREN_PER_NODE,
+                (string)\Phossil\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_CHILDREN_PER_NODE,
             )
             ->addOption(
                 'memory-limit',

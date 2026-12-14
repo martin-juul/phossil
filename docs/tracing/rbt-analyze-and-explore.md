@@ -1,16 +1,16 @@
-# Analyzing `.rbt` traces — `rbt:analyze` and `rbt:explore`
+# Analyzing `.magband` traces — `magband:analyze` and `magband:explore`
 
-Once you've captured a binary trace into a `.rbt` file, reli ships two
+Once you've captured a binary trace into a `.magband` file, phossil ships two
 commands for poking at it without leaving the terminal. For capture
 commands and options, see [capturing-traces.md](capturing-traces.md);
 for the on-disk format, see [binary-trace-format.md](binary-trace-format.md).
 
 | Command | Use it for |
 |---|---|
-| **`rbt:analyze`** | One-shot text reports: hot frames, callers/callees of a regex, the last few sample stacks. Reads from stdin so it pipes well into shell scripts and AI assistants. |
-| **`rbt:explore`** | Interactive TUI: drill into the trace with arrow keys, switch between flame / panes / tree views, set filters live. Loads the whole trace into memory once. |
+| **`magband:analyze`** | One-shot text reports: hot frames, callers/callees of a regex, the last few sample stacks. Reads from stdin so it pipes well into shell scripts and AI assistants. |
+| **`magband:explore`** | Interactive TUI: drill into the trace with arrow keys, switch between flame / panes / tree views, set filters live. Loads the whole trace into memory once. |
 
-Both commands read raw `.rbt` and `.rbt.gz` (gzip is auto-detected) and
+Both commands read raw `.magband` and `.magband.gz` (gzip is auto-detected) and
 do all of their work locally — no SQL, no temp files, no network.
 
 If you want a longer-form story about *why* these exist as a pair
@@ -21,45 +21,45 @@ If you want a longer-form story about *why* these exist as a pair
 
 ## Capturing a trace first
 
-Any of reli's `.rbt`-emitting modes produce input these commands can
+Any of phossil's `.magband`-emitting modes produce input these commands can
 read:
 
 ```bash
-# inspector:trace, single .rbt file (rbt format is auto-selected from the .rbt extension)
-sudo ./reli inspector:trace -p <pid> -o trace.rbt
+# inspector:trace, single .magband file (magband format is auto-selected from the .magband extension)
+sudo ./phossil inspector:trace -p <pid> -o trace.magband
 
-# inspector:daemon, one .rbt per worker
-sudo ./reli inspector:daemon -P "^php-fpm" --output-format=rbt -o /tmp/traces/
+# inspector:daemon, one .magband per worker
+sudo ./phossil inspector:daemon -P "^php-fpm" --output-format=magband -o /tmp/traces/
 
 # Same daemon mode, gzipping each completed segment
-sudo ./reli inspector:daemon -P "^php-fpm" --output-format=rbt --rbt-compress -o /tmp/traces/
+sudo ./phossil inspector:daemon -P "^php-fpm" --output-format=magband --magband-compress -o /tmp/traces/
 ```
 
-You can also convert from any other trace format reli understands:
+You can also convert from any other trace format phossil understands:
 
 ```bash
-./reli converter:rbt < trace.txt > trace.rbt
-./reli converter:rbt --compress < trace.txt > trace.rbt.gz
+./phossil converter:magband < trace.txt > trace.magband
+./phossil converter:magband --compress < trace.txt > trace.magband.gz
 ```
 
 If a file got truncated (writer killed mid-segment, disk full, etc.),
-recover what's still readable with `rbt:recover`:
+recover what's still readable with `magband:recover`:
 
 ```bash
-./reli rbt:recover < broken.rbt > recovered.rbt
+./phossil magband:recover < broken.magband > recovered.magband
 ```
 
 ---
 
-## `rbt:analyze` — one-shot text reports
+## `magband:analyze` — one-shot text reports
 
-`rbt:analyze` aggregates a trace into hot-frame and call-site tables.
+`magband:analyze` aggregates a trace into hot-frame and call-site tables.
 It always reads from stdin, so the standard pattern is:
 
 ```bash
-./reli rbt:analyze < trace.rbt
-./reli rbt:analyze < trace.rbt.gz       # gzip auto-detected
-zcat trace.rbt.gz | ./reli rbt:analyze  # equivalent
+./phossil magband:analyze < trace.magband
+./phossil magband:analyze < trace.magband.gz       # gzip auto-detected
+zcat trace.magband.gz | ./phossil magband:analyze  # equivalent
 ```
 
 Sample output (truncated):
@@ -92,35 +92,35 @@ separators are literal backslashes; in PCRE that's `\\`, and inside
 shell single-quotes you type two of them:
 
 ```bash
-./reli rbt:analyze --callers='Doctrine\\ORM\\EntityManager::flush' < trace.rbt
+./phossil magband:analyze --callers='Doctrine\\ORM\\EntityManager::flush' < trace.magband
 ```
 
 **See what a specific function spends its time on** — list the
 immediate callees:
 
 ```bash
-./reli rbt:analyze --callees='App\\Repository\\UserRepository::find' < trace.rbt
+./phossil magband:analyze --callees='App\\Repository\\UserRepository::find' < trace.magband
 ```
 
 **Drop framework noise** — strip frames matching a regex from each
 stack *before* counting, so the rankings reflect application code:
 
 ```bash
-./reli rbt:analyze --hide='^Symfony\\|^Laminas\\|^vendor/' < trace.rbt
+./phossil magband:analyze --hide='^Symfony\\|^Laminas\\|^vendor/' < trace.magband
 ```
 
 **Only count samples touching a region** — keep samples whose stack
 contains a matching frame and skip the rest entirely:
 
 ```bash
-./reli rbt:analyze --match='OrderController' < trace.rbt
+./phossil magband:analyze --match='OrderController' < trace.magband
 ```
 
 **Group by function name only** (collapse `file:line` so all calls to
 the same function aggregate together):
 
 ```bash
-./reli rbt:analyze --no-line < trace.rbt
+./phossil magband:analyze --no-line < trace.magband
 ```
 
 **Tail an in-progress trace** to see what the target is doing *right
@@ -129,7 +129,7 @@ in oldest-first order, with `(now)` marking the latest entry — useful
 for live tailing while a long-running script chugs along:
 
 ```bash
-./reli rbt:analyze --last=5 < trace.rbt
+./phossil magband:analyze --last=5 < trace.magband
 
 ...self/total tables...
 
@@ -154,12 +154,12 @@ usable together:
 
 ```bash
 # Cap every tail stack at 5 leaf-most frames.
-watch './reli rbt:analyze --last --last-depth=5 --top=5 < trace.rbt'
+watch './phossil magband:analyze --last --last-depth=5 --top=5 < trace.magband'
 
 # Drop the directory portion of every file path ('Worker.php:42')
 # and hard-clip each line to the terminal width so a stray 200-char
 # FQN doesn't wrap-break the layout.
-./reli rbt:analyze --last=5 --path=short --crop=auto < trace.rbt
+./phossil magband:analyze --last=5 --path=short --crop=auto < trace.magband
 ```
 
 `--path` is display-only — aggregation still keys on the full path, so
@@ -168,12 +168,12 @@ counts.
 
 By default `--crop` keeps the head of each frame and puts the
 ellipsis on the right. For deep-namespace frames like
-`Reli\Inspector\MemoryDump\FastPath\RegionByteProvider::regionBytes`
+`Phossil\Inspector\MemoryDump\FastPath\RegionByteProvider::regionBytes`
 that can hide the leaf; flip the anchor with `--crop-anchor=right`
 to keep the class/method/file instead:
 
 ```bash
-./reli rbt:analyze --last=5 --path=short --crop=auto --crop-anchor=right < trace.rbt
+./phossil magband:analyze --last=5 --path=short --crop=auto --crop-anchor=right < trace.magband
 ```
 
 Frames are cropped *before* going into the table, so Symfony's
@@ -185,11 +185,11 @@ each other. `,` separates rows, `+` joins columns within a row:
 
 ```bash
 # self/total side by side on top, the tail full-width below:
-./reli rbt:analyze --last=5 --sections='self+total,tail' < trace.rbt
+./phossil magband:analyze --last=5 --sections='self+total,tail' < trace.magband
 
 # three columns, tail at the right — trades vertical space for width:
-./reli rbt:analyze --last=5 --sections='self+total+tail' \
-  --path=short --crop=auto < trace.rbt
+./phossil magband:analyze --last=5 --sections='self+total+tail' \
+  --path=short --crop=auto < trace.magband
 ```
 
 Known section names: `self`, `total`, `callers`, `callees`, `tail`.
@@ -200,7 +200,7 @@ Sections that wouldn't have content this run (e.g. `callers` with no
 view, no top-N noise) with `--top=0`:
 
 ```bash
-./reli rbt:analyze --top=0 --callers='SomeClass::method' < trace.rbt
+./phossil magband:analyze --top=0 --callers='SomeClass::method' < trace.magband
 ```
 
 ### Option reference
@@ -220,39 +220,39 @@ view, no top-N noise) with `--top=0`:
 | `--crop-anchor=left\|right` | `left` | Which end of the frame `--crop` preserves. `left` keeps the head (namespace); `right` keeps the leaf (class + method + file). |
 | `--sections=SPEC` | `self,total,callers,callees,tail` | Layout spec. `,` stacks rows, `+` lays sections side by side. |
 
-All `*=PATTERN` flags take a raw PCRE regex without delimiters; reli
+All `*=PATTERN` flags take a raw PCRE regex without delimiters; phossil
 wraps them in `#…#` internally.
 
 ### Why text reports
 
 The text reports were built deliberately so coding agents (and
-shell-script users) can read a trace without a UI: pipe a `.rbt`
-through `rbt:analyze`, drop the result into the agent's context,
+shell-script users) can read a trace without a UI: pipe a `.magband`
+through `magband:analyze`, drop the result into the agent's context,
 ask it to find the hotspot. The output stays small even on large
 captures, and `--top`/`--match`/`--callers` give the agent a
 lightweight query language to drill in further.
 
-If you'd rather scroll a flame chart by hand, jump to `rbt:explore`
+If you'd rather scroll a flame chart by hand, jump to `magband:explore`
 below.
 
 ---
 
-## `rbt:explore` — interactive TUI
+## `magband:explore` — interactive TUI
 
-`rbt:explore` opens a full-screen explorer for a `.rbt` file. The
+`magband:explore` opens a full-screen explorer for a `.magband` file. The
 trace is loaded into memory once at startup; everything after that —
 filters, focus changes, view switches — is recomputed in-process
 without re-reading the file.
 
 ```bash
-./reli rbt:explore trace.rbt
-./reli rbt:explore trace.rbt.gz   # gzip auto-detected
+./phossil magband:explore trace.magband
+./phossil magband:explore trace.magband.gz   # gzip auto-detected
 ```
 
 Loading a trace prints how big it is and how many samples landed:
 
 ```
-loading trace.rbt ...
+loading trace.magband ...
 loaded 1,842,000 samples (184.2s sampled wall, 100-us period)
 ```
 
@@ -262,10 +262,10 @@ After that you're in a sandwich-style explorer modelled loosely on
 ### Screenshots
 
 #### Panes view
-![panes view](../images/rbt-explore-panes.png)
+![panes view](../images/magband-explore-panes.png)
 
 #### Flame view
-![flame view](../images/rbt-explore-flame.png)
+![flame view](../images/magband-explore-flame.png)
 
 #### Callers / callees tree views
 
@@ -274,15 +274,15 @@ Click either thumbnail for the full-size image.
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="../images/rbt-explore-callers-tree.png">
-        <img src="../images/rbt-explore-callers-tree.png" alt="callers tree view">
+      <a href="../images/magband-explore-callers-tree.png">
+        <img src="../images/magband-explore-callers-tree.png" alt="callers tree view">
       </a>
       <br>
       <sub><b>Callers tree</b></sub>
     </td>
     <td align="center" width="50%">
-      <a href="../images/rbt-explore-callees-tree.png">
-        <img src="../images/rbt-explore-callees-tree.png" alt="callees tree view">
+      <a href="../images/magband-explore-callees-tree.png">
+        <img src="../images/magband-explore-callees-tree.png" alt="callees tree view">
       </a>
       <br>
       <sub><b>Callees tree</b></sub>
@@ -375,7 +375,7 @@ for the in-app help overlay.
 | `/` | View filter — substring filter on the *visible* rows only (live) |
 | `m` | Match filter — sample-level regex filter (rebuilds aggregations) |
 | `n` | Toggle `no-line` mode (collapse `file:line`) |
-| `c` | Toggle the opcode column (equivalent to `--with-opcode` on `rbt:analyze`) |
+| `c` | Toggle the opcode column (equivalent to `--with-opcode` on `magband:analyze`) |
 
 #### Misc
 
@@ -401,7 +401,7 @@ defaults intact.
 ```
 
 ```bash
-./reli rbt:explore --keymap=/path/to/my-keymap.json trace.rbt
+./phossil magband:explore --keymap=/path/to/my-keymap.json trace.magband
 ```
 
 ### Rewriting recorded paths (`--path-map`)
@@ -413,7 +413,7 @@ rewrites paths before they reach the TUI labels (and the file:line
 suffixes most terminals turn into clickable links):
 
 ```bash
-./reli rbt:explore trace.rbt \
+./phossil magband:explore trace.magband \
     --path-map /var/www/html=/home/me/project \
     --path-map /var/www/html/vendor=/opt/vendor
 ```
@@ -430,7 +430,7 @@ If keys seem to do nothing, the terminal may not be in raw mode. Run
 every received byte sequence as hex until you press `q`:
 
 ```bash
-./reli rbt:explore --diagnose
+./phossil magband:explore --diagnose
 ```
 
 Use this to confirm whether bytes are reaching PHP at all and what
@@ -443,27 +443,27 @@ keys, or debugging a misbehaving terminal multiplexer.
 
 | You want to… | Reach for |
 |---|---|
-| Pipe a trace into a shell script or coding agent | `rbt:analyze` |
-| Get the top hot frames in 2 seconds | `rbt:analyze` |
-| List callers/callees of a specific function | `rbt:analyze --callers=…` |
-| Watch what an in-progress trace is doing right now | `rbt:analyze --last=N` |
-| Browse a multi-million-sample trace by hand | `rbt:explore` |
-| Compare callers vs. callees of the same focus | `rbt:explore` (panes view) |
-| See a flame chart without leaving the terminal | `rbt:explore` (`S` key) |
-| Walk an indented tree of every callee | `rbt:explore` (`>` key) |
+| Pipe a trace into a shell script or coding agent | `magband:analyze` |
+| Get the top hot frames in 2 seconds | `magband:analyze` |
+| List callers/callees of a specific function | `magband:analyze --callers=…` |
+| Watch what an in-progress trace is doing right now | `magband:analyze --last=N` |
+| Browse a multi-million-sample trace by hand | `magband:explore` |
+| Compare callers vs. callees of the same focus | `magband:explore` (panes view) |
+| See a flame chart without leaving the terminal | `magband:explore` (`S` key) |
+| Walk an indented tree of every callee | `magband:explore` (`>` key) |
 
 The two commands intentionally share none of their state — each one
-re-reads the trace — so you can run `rbt:explore` in one terminal and
-`rbt:analyze` in another against the same file, e.g. to copy a frame
+re-reads the trace — so you can run `magband:explore` in one terminal and
+`magband:analyze` in another against the same file, e.g. to copy a frame
 name out of the explorer and paste it into an `--callers=` query.
 
 ---
 
 ## See also
 
-- [capturing-traces.md](capturing-traces.md) — how to capture `.rbt`
+- [capturing-traces.md](capturing-traces.md) — how to capture `.magband`
   traces (`inspector:trace`, `inspector:daemon`, capture options)
-- [binary-trace-format.md](binary-trace-format.md) — `.rbt` format
+- [binary-trace-format.md](binary-trace-format.md) — `.magband` format
   spec, gzip / segment behaviour, recovery
 - [internals/binary-intermediate-format.md](../internals/binary-intermediate-format.md)
   — design notes on why the analyze/explore split exists

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Log\StateCollector;
+namespace Phossil\Lib\Log\StateCollector;
 
 use function getmypid;
 use function memory_get_peak_usage;

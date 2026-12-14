@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendClassConstant;
-use Reli\Lib\PhpInternals\Types\Zend\ZendClassEntry;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendConstant;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendFunction;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendClassConstant;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendClassEntry;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendConstant;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendFunction;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Lightweight pointer-following walker for dump-time metadata capture.
@@ -540,7 +540,7 @@ final class MetadataPeekWalker
     ): void {
         try {
             $pi = $dereferencer->deref(new Pointer(
-                \Reli\Lib\PhpInternals\Types\Zend\ZendPropertyInfo::class,
+                \Phossil\Lib\PhpInternals\Types\Zend\ZendPropertyInfo::class,
                 $addr,
                 $size,
             ));

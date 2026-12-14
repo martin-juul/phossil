@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceOutput;
+namespace Phossil\Inspector\Output\TraceOutput;
 
-use Reli\Inspector\Output\OutputChannel\OutputChannel;
-use Reli\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
-use Reli\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
+use Phossil\Inspector\Output\OutputChannel\OutputChannel;
+use Phossil\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
 
 final class FormattedMergedTraceOutput implements MergedTraceOutput
 {

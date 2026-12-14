@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\GetTraceSettings;
+namespace Phossil\Inspector\Settings\GetTraceSettings;
 
 use InvalidArgumentException;
 use PhpCast\NullableCast;
-use Reli\Inspector\Settings\InspectorSettingsException;
-use Reli\Inspector\Watch\VariableSpec;
+use Phossil\Inspector\Settings\InspectorSettingsException;
+use Phossil\Inspector\Watch\VariableSpec;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;

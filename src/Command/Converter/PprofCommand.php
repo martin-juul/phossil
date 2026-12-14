@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Converter;
+namespace Phossil\Command\Converter;
 
-use Reli\Converter\BinaryTrace\PprofEncoder;
-use Reli\Converter\TraceInputReader;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Converter\Magband\PprofEncoder;
+use Phossil\Converter\TraceInputReader;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class PprofCommand extends ReliCommand
+final class PprofCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -32,7 +32,7 @@ final class PprofCommand extends ReliCommand
     public function configure(): void
     {
         $this->setName('converter:pprof')
-            ->setDescription('convert traces to pprof protobuf (auto-detects rbt or phpspy input)')
+            ->setDescription('convert traces to pprof protobuf (auto-detects magband or phpspy input)')
             ->addMemoryLimitOption()
         ;
     }

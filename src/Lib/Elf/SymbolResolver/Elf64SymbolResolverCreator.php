@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\SymbolResolver;
+namespace Phossil\Lib\Elf\SymbolResolver;
 
-use Reli\Lib\ByteStream\ProcessMemoryByteReader;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\ByteStream\UnrelocatedProcessMemoryByteReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\File\FileReaderInterface;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMapInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\ByteStream\ProcessMemoryByteReader;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\ByteStream\UnrelocatedProcessMemoryByteReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\File\FileReaderInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMapInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 final class Elf64SymbolResolverCreator implements SymbolResolverCreatorInterface
 {

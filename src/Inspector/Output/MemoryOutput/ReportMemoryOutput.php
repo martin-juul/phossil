@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput;
+namespace Phossil\Inspector\Output\MemoryOutput;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Formatter\JsonReportFormatter;
-use Reli\Inspector\Output\MemoryOutput\Report\Formatter\ReportFormatterInterface;
-use Reli\Inspector\Output\MemoryOutput\Report\Formatter\TextReportFormatter;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportGenerator;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportResult;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Inspector\Output\MemoryOutput\Report\Formatter\JsonReportFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Formatter\ReportFormatterInterface;
+use Phossil\Inspector\Output\MemoryOutput\Report\Formatter\TextReportFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportGenerator;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportResult;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
 
 final class ReportMemoryOutput implements MemoryOutputInterface
 {
@@ -43,7 +43,7 @@ final class ReportMemoryOutput implements MemoryOutputInterface
         // No pre-populated rmem (typically a direct-construction
         // result with an in-memory context tree). Stream the tree
         // into a temp .rmem first, then run the same generator.
-        $tmp_base = tempnam(sys_get_temp_dir(), 'reli_report_rmem_');
+        $tmp_base = tempnam(sys_get_temp_dir(), 'phossil_report_rmem_');
         if ($tmp_base === false) {
             throw new \RuntimeException('Failed to create temporary file for report generation');
         }

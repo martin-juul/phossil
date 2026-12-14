@@ -58,8 +58,8 @@ for CI / AI-only use cases.
 ### Transport
 
 Unix domain socket (SOCK_STREAM). Path convention:
-`$XDG_RUNTIME_DIR/reli/rmem-serve/<server-id>.sock` with 0700
-directory permissions. Falls back to `/tmp/reli-rmem-<pid>.sock`
+`$XDG_RUNTIME_DIR/phossil/rmem-serve/<server-id>.sock` with 0700
+directory permissions. Falls back to `/tmp/phossil-rmem-<pid>.sock`
 when `$XDG_RUNTIME_DIR` is not set.
 
 ### Socket ownership: parent router (single socket)
@@ -355,9 +355,9 @@ For CLI:
 
 ```bash
 echo '{"action":"query.children","node_id":123}' | \
-  nc -U $XDG_RUNTIME_DIR/reli/rmem-serve/abc123.sock
+  nc -U $XDG_RUNTIME_DIR/phossil/rmem-serve/abc123.sock
 
-reli rmem:query --server=$XDG_RUNTIME_DIR/reli/rmem-serve/abc123.sock \
+phossil rmem:query --server=$XDG_RUNTIME_DIR/phossil/rmem-serve/abc123.sock \
   --node=123 --children
 ```
 
@@ -365,7 +365,7 @@ For AI assistants:
 
 ```bash
 echo '{"action":"query.sandwich","node_id":123}' | \
-  nc -U $XDG_RUNTIME_DIR/reli/rmem-serve/abc123.sock | jq .
+  nc -U $XDG_RUNTIME_DIR/phossil/rmem-serve/abc123.sock | jq .
 ```
 
 ## Memory: CoW analysis
@@ -411,7 +411,7 @@ NDA-sensitive data flows through the socket. Socket path should be
 in an owner-only directory:
 
 ```
-$XDG_RUNTIME_DIR/reli/rmem-serve/<server-id>.sock  (0700 dir)
+$XDG_RUNTIME_DIR/phossil/rmem-serve/<server-id>.sock  (0700 dir)
 ```
 
 The server generates a random server_id, returns it in `server.hello`,

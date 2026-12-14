@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\Process\ProcessSpecifier;
 use RuntimeException;
 
 class TraceVarPeekCollectorTest extends BaseTestCase

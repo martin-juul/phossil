@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObjectsStore;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ObjectsStoreMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectsStoreContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObjectsStore;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ObjectsStoreMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectsStoreContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Emit the objects_store root branch and push an iterator for buckets.

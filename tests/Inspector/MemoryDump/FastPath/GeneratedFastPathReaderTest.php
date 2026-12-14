@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath;
+namespace Phossil\Inspector\MemoryDump\FastPath;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -40,7 +40,7 @@ final class GeneratedFastPathReaderTest extends TestCase
         $versions = [];
         foreach (self::VERSIONS as $v) {
             /** @var class-string<FastPathReader> $class */
-            $class = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$v}\\FastPathReader";
+            $class = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$v}\\FastPathReader";
             if (class_exists($class)) {
                 $versions[$v] = [$v, $class];
             }
@@ -56,7 +56,7 @@ final class GeneratedFastPathReaderTest extends TestCase
      */
     private function makeReader(string $class, string $bytes, int $baseAddr = self::BASE_ADDR): FastPathReader
     {
-        $tmpFile = tempnam(sys_get_temp_dir(), 'reli_fp_test_');
+        $tmpFile = tempnam(sys_get_temp_dir(), 'phossil_fp_test_');
         $this->assertNotFalse($tmpFile);
         file_put_contents($tmpFile, $bytes);
 
@@ -540,7 +540,7 @@ final class GeneratedFastPathReaderTest extends TestCase
         $strBuf = substr_replace($strBuf, $className, 24, strlen($className));
 
         // Create a temp file with both regions written sequentially
-        $tmpFile = tempnam(sys_get_temp_dir(), 'reli_fp_ce_');
+        $tmpFile = tempnam(sys_get_temp_dir(), 'phossil_fp_ce_');
         $this->assertNotFalse($tmpFile);
         file_put_contents($tmpFile, $ceBuf . $strBuf);
 

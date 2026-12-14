@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FunctionDefinitionContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FunctionDefinitionContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Result of collectZendFunction containing the context and any

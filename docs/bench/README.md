@@ -14,7 +14,7 @@ the profiler's own startup cost in the number.
 
 This is the "what does my application's request latency look like with
 the profiler turned on?" metric. It is **not** the same as "total CPU
-across the system" — for external samplers (reli, phpspy) the sampler
+across the system" — for external samplers (phossil, phpspy) the sampler
 process has its own CPU cost on top of the target's wall time.
 
 ## Files
@@ -28,7 +28,7 @@ process has its own CPU cost on top of the target's wall time.
 | `scripts/run_with_delay.php` | Wrapper that sleeps `$BENCH_ATTACH_DELAY_MS` before requiring the inner script. Used so that external samplers have time to attach before timed code starts. |
 | `profilers/*.php` | `auto_prepend_file` wrappers that turn each in-process profiler on for the entire script run. |
 | `run.sh` | Orchestrator for in-process profilers (xdebug / xhprof / excimer / spx / datadog). Uses `php -n` plus per-profiler `-d` flags so the baseline run is genuinely unaffected by anything in `php.ini`. |
-| `run-external.sh` | Orchestrator for external samplers (phpspy / reli). |
+| `run-external.sh` | Orchestrator for external samplers (phpspy / phossil). |
 | `summarize.php` | Reads the CSV outputs, computes the median per (config, bench), and prints the result table relative to baseline. |
 | `results/raw.csv` | Per-run wall-time output from `run.sh`. |
 | `results/external.csv` | Per-run output from `run-external.sh`. |
@@ -46,7 +46,7 @@ RUNS=3 bash docs/bench/run-external.sh > docs/bench/results/external.csv 2>docs/
 # 10+ minutes per cell).
 RUNS=10 bash docs/bench/run-long.sh > docs/bench/results/long.csv 2>docs/bench/results/long.log
 
-# JIT-on suite (target opcache + tracing JIT, plus reli's own PHP
+# JIT-on suite (target opcache + tracing JIT, plus phossil's own PHP
 # 8.5 JIT for the relijit row). Two-tier: light tools at long, heavy
 # tools at short. SPX is excluded under JIT — see "Profiler / JIT
 # compatibility quirks" below.
@@ -75,15 +75,15 @@ silently produce wrong numbers without these two checks.
   sudo sh -c 'echo 0 > /proc/sys/kernel/yama/ptrace_scope'
   ```
 
-  Reverts on reboot. reli's `--cmd args` form forks the target,
-  so reli itself is unaffected — only phpspy cells fail.
+  Reverts on reboot. phossil's `--cmd args` form forks the target,
+  so phossil itself is unaffected — only phpspy cells fail.
 
 - **Sanity-check actual sample counts before trusting any cell.**
   The same silent failure mode applies to anything else that pokes
   another process's address space, and external samplers don't
   flag dropped samples in the output stream. After a run, check
-  `wc -l /tmp/bench-phpspy.out` is non-zero, or count rbt samples
-  via `php ./reli rbt:analyze < /tmp/bench-reli.rbt | grep
+  `wc -l /tmp/bench-phpspy.out` is non-zero, or count magband samples
+  via `php ./phossil magband:analyze < /tmp/bench-phossil.magband | grep
   'samples'`. The `cpu-rates.csv` and `cpu-samples.csv` outputs
   already include captured-sample counts per cell — non-zero is
   the basic gate.
@@ -119,7 +119,7 @@ answer.
 
 ## What we don't yet measure
 
-- **Profiler-side CPU.** External samplers (reli, phpspy) move work
+- **Profiler-side CPU.** External samplers (phossil, phpspy) move work
   off the target into a separate process. The numbers here only show
   the target half of that cost. A second pass that captures
   sampler-side `getrusage` would round it out.
@@ -172,10 +172,10 @@ literature cited in the comparison doc.
   measuring baseline; the current scripts load it correctly.
 - **phpspy** is built from upstream HEAD, attached at 1 ms
   sampling.
-- **reli** runs from this repo on PHP 8.5 (the runner floor in
+- **phossil** runs from this repo on PHP 8.5 (the runner floor in
   `composer.json` is `^8.4`; these benchmarks were captured on 8.5),
   attached to the PHP 8.4 target via the `-- cmd args` form so
-  reli's startup happens before the timed code begins. The 1 ms
+  phossil's startup happens before the timed code begins. The 1 ms
   sampling period is set with `--sleep-ns 1000000`.
 
 ## Profiler / JIT compatibility quirks observed

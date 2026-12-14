@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals;
+namespace Phossil\Lib\PhpInternals;
 
-use Reli\Lib\PhpInternals\Types\Zend\Bucket;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\Process\Pointer\PointedTypeResolver;
+use Phossil\Lib\PhpInternals\Types\Zend\Bucket;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\Process\Pointer\PointedTypeResolver;
 
 final class VersionedPointedTypeResolver implements PointedTypeResolver
 {

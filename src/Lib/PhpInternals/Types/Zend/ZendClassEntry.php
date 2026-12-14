@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend;
+namespace Phossil\Lib\PhpInternals\Types\Zend;
 
 use FFI\PhpInternals\zend_class_entry;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\Pointer\Dereferencable;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\FieldReader;
-use Reli\Lib\Process\Pointer\LazyDereferencable;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\PointedTypeResolver;
-use Reli\Lib\Process\Pointer\PointedTypeResolverAware;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\Pointer\Dereferencable;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\FieldReader;
+use Phossil\Lib\Process\Pointer\LazyDereferencable;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\PointedTypeResolver;
+use Phossil\Lib\Process\Pointer\PointedTypeResolverAware;
 
 final class ZendClassEntry implements LazyDereferencable, PointedTypeResolverAware
 {
@@ -290,7 +290,7 @@ final class ZendClassEntry implements LazyDereferencable, PointedTypeResolverAwa
                     );
                 } elseif (
                     !$type_reader->isPhpVersionLowerThan(
-                        \Reli\Lib\PhpInternals\ZendTypeReader::V74,
+                        \Phossil\Lib\PhpInternals\ZendTypeReader::V74,
                     )
                 ) {
                     // PHP 7.4-8.1: static_members_table__ptr is zval**
@@ -319,7 +319,7 @@ final class ZendClassEntry implements LazyDereferencable, PointedTypeResolverAwa
 
         foreach ($this->iteratePropertyInfo($dereferencer, $type_reader) as $name => $property_info) {
             $is_74_plus = !$type_reader->isPhpVersionLowerThan(
-                \Reli\Lib\PhpInternals\ZendTypeReader::V74,
+                \Phossil\Lib\PhpInternals\ZendTypeReader::V74,
             );
             if (!$property_info->isStatic($is_74_plus)) {
                 continue;

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\Result\RegionsSummary;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\Result\RegionsSummary;
+use Phossil\Lib\Process\MemoryLocation;
 
 class RegionBoundariesTest extends BaseTestCase
 {

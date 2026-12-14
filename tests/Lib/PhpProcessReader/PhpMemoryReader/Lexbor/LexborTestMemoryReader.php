@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Lexbor;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Lexbor;
 
 use FFI;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 /**
  * Test helper that lets the scanner hit specific addresses and returns

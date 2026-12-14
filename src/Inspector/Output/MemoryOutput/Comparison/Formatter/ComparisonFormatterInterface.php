@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison\Formatter;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison\Formatter;
 
-use Reli\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
 
 interface ComparisonFormatterInterface
 {

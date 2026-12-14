@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Protocol;
+namespace Phossil\Inspector\Watch\Daemon\Protocol;
 
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchAttachMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchDetachMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchSettingsMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTraceNotifyMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerExitMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerMessage;
-use Reli\Lib\Amphp\MessageProtocolInterface;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchAttachMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchDetachMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchSettingsMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTraceNotifyMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerExitMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerMessage;
+use Phossil\Lib\Amphp\MessageProtocolInterface;
 
 interface PhpWatchWorkerProtocolInterface extends MessageProtocolInterface
 {

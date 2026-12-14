@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Sidecar\Client;
+namespace Phossil\Sidecar\Client;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class SidecarClientTest extends BaseTestCase
 {
@@ -27,7 +27,7 @@ class SidecarClientTest extends BaseTestCase
 
     private function createMockServer(): string
     {
-        $this->socket_path = tempnam(sys_get_temp_dir(), 'reli_test_sock_');
+        $this->socket_path = tempnam(sys_get_temp_dir(), 'phossil_test_sock_');
         unlink($this->socket_path);
         $this->server = stream_socket_server("unix://{$this->socket_path}");
         $this->assertNotFalse($this->server);

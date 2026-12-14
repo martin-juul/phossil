@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Process;
+namespace Phossil\Lib\Elf\Process;
 
 use FFI;
 use FFI\CData;
-use Reli\BaseTestCase;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\BaseTestCase;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 class LinkMapLoaderTest extends BaseTestCase
 {

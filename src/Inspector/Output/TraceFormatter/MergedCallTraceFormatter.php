@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceFormatter;
+namespace Phossil\Inspector\Output\TraceFormatter;
 
-use Reli\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
 
 final class MergedCallTraceFormatter
 {
@@ -21,7 +21,7 @@ final class MergedCallTraceFormatter
      * @param array<string, string>|null $annotations optional per-sample
      *     key/value metadata, emitted as `# key = value` comment lines
      *     after the frame list (same convention as the phpspy template).
-     *     reli's own PhpSpyCompatibleParser treats `#`-prefixed lines as
+     *     phossil's own PhpSpyCompatibleParser treats `#`-prefixed lines as
      *     comments, so the merged output remains round-trip safe.
      */
     public function format(MergedCallTrace $trace, ?array $annotations = null): string

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison\Formatter;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison\Formatter;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
-use Reli\Inspector\Output\MemoryOutput\Comparison\FindingsDiff;
-use Reli\Inspector\Output\MemoryOutput\Comparison\SummaryDelta;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\FindingsDiff;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\SummaryDelta;
 
 class JsonComparisonFormatterTest extends BaseTestCase
 {

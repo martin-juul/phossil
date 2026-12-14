@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Settings\WatchSettings\WatchSettings;
-use Reli\Inspector\Watch\Action\LogAction;
-use Reli\Inspector\Watch\Trigger\MemoryUsageTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryPeakTrigger;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettings;
+use Phossil\Inspector\Watch\Action\LogAction;
+use Phossil\Inspector\Watch\Trigger\MemoryUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryPeakTrigger;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 /**
  * Integration test for the watch pipeline:
@@ -149,7 +149,7 @@ class WatchPipelineTest extends TestCase
         $tracker = new DiskUsageTracker(10); // 10 bytes max
 
         // Record a large file
-        $tmp = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $tmp = tempnam(sys_get_temp_dir(), 'phossil_test_');
         $this->assertNotFalse($tmp);
         file_put_contents($tmp, str_repeat('x', 100));
         $tracker->recordFile($tmp);

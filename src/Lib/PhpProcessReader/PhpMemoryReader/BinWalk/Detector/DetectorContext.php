@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
 
 /**
  * Side-channel data the bin walker shares with detectors that need
  * more than the slot's bytes.
  *
- * Built once per analyze run by {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker}
+ * Built once per analyze run by {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker}
  * from the target's process memory map (live target or embedded in the
  * rdump). Detectors that don't need it (Bucket, ZendString, Stat) ignore
  * the parameter; {@see FunctionPointerDetector} requires it.

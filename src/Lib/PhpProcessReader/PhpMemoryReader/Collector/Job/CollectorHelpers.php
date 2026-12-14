@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,32 +11,32 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendFunction;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\DynamicFuncDefsTableMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\LocalVariableNameTableMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\RuntimeCacheMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArgInfosMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendOpArrayBodyMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendOpArrayHeaderMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArgInfoContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArgInfosContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\DynamicFuncDefsContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FunctionDefinitionContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\InternalFunctionDefinitionContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\LocalVariableNameTableContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\OpArrayContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\RuntimeCacheContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StringContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendFunction;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\DynamicFuncDefsTableMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\LocalVariableNameTableMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\RuntimeCacheMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArgInfosMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendOpArrayBodyMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendOpArrayHeaderMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArgInfoContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ArgInfosContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\DynamicFuncDefsContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FunctionDefinitionContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\InternalFunctionDefinitionContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\LocalVariableNameTableContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\OpArrayContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\RuntimeCacheContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StringContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Non-recursive helper methods shared across job classes.
@@ -143,7 +143,7 @@ final class CollectorHelpers
         ZendFunction $func,
         CollectorContext $ctx,
     ): FunctionCollectionResult {
-        /** @var list<array{\Reli\Lib\Process\Pointer\Pointer, string}> */
+        /** @var list<array{\Phossil\Lib\Process\Pointer\Pointer, string}> */
         $deferred_arrays = [];
         $function_name = $func->getFullyQualifiedFunctionName(
             $ctx->dereferencer,

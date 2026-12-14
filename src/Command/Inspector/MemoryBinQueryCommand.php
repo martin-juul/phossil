@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Comparison\BinShapeCountsSnapshot;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\BinShapeCountsSnapshot;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -37,11 +37,11 @@ use Symfony\Component\Console\Output\OutputInterface;
  * than one slot.
  *
  * Sample addresses are capped per (bin, shape) at analyze time
- * (see {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker::PER_SHAPE_SAMPLE_CAP}),
+ * (see {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker::PER_SHAPE_SAMPLE_CAP}),
  * so this command never returns more than that cap regardless of how
  * many slots the bin actually held.
  */
-final class MemoryBinQueryCommand extends ReliCommand
+final class MemoryBinQueryCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

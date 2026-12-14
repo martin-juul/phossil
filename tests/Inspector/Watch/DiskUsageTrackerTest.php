@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use PHPUnit\Framework\TestCase;
 
@@ -27,7 +27,7 @@ class DiskUsageTrackerTest extends TestCase
     {
         $tracker = new DiskUsageTracker(100);
 
-        $tmpFile = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $tmpFile = tempnam(sys_get_temp_dir(), 'phossil_test_');
         $this->assertNotFalse($tmpFile);
         file_put_contents($tmpFile, str_repeat('x', 200));
 
@@ -48,7 +48,7 @@ class DiskUsageTrackerTest extends TestCase
         $tracker = new DiskUsageTracker(1024 * 1024);
         $this->assertSame(0, $tracker->getTotalBytes());
 
-        $tmpFile = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $tmpFile = tempnam(sys_get_temp_dir(), 'phossil_test_');
         $this->assertNotFalse($tmpFile);
         file_put_contents($tmpFile, str_repeat('x', 500));
 
@@ -60,7 +60,7 @@ class DiskUsageTrackerTest extends TestCase
 
     public function testScansExistingFilesOnConstruction(): void
     {
-        $dir = sys_get_temp_dir() . '/reli_disk_test_' . uniqid();
+        $dir = sys_get_temp_dir() . '/phossil_disk_test_' . uniqid();
         mkdir($dir);
 
         // Create existing dump files

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\BaseTestCase;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
 
 class NativeSymbolResolverTest extends BaseTestCase
 {
@@ -99,8 +99,8 @@ class NativeSymbolResolverTest extends BaseTestCase
     public function testResolvePhpBinary(): void
     {
         $maps_raw = file_get_contents('/proc/self/maps');
-        $parser = new \Reli\Lib\Process\MemoryMap\ProcessMemoryMapParser(
-            new \Reli\Lib\String\LineFetcher()
+        $parser = new \Phossil\Lib\Process\MemoryMap\ProcessMemoryMapParser(
+            new \Phossil\Lib\String\LineFetcher()
         );
         $map = $parser->parse($maps_raw);
 
@@ -133,14 +133,14 @@ class NativeSymbolResolverTest extends BaseTestCase
         //
         // We assert the *structural* outcome — `resolve` doesn't throw
         // when run against a real memory map — and let the lower-layer
-        // {@see \Reli\Lib\Elf\SymbolResolver\Elf64ReverseSymbolResolverTest}
+        // {@see \Phossil\Lib\Elf\SymbolResolver\Elf64ReverseSymbolResolverTest}
         // pin the dynsym-reachability invariant directly against PHP_BINARY's
         // bytes. That layer is portable across CI environments where this
         // process's `/proc/self/maps` contents and exported-symbol layout
         // can vary.
         $maps_raw = file_get_contents('/proc/self/maps');
-        $parser = new \Reli\Lib\Process\MemoryMap\ProcessMemoryMapParser(
-            new \Reli\Lib\String\LineFetcher(),
+        $parser = new \Phossil\Lib\Process\MemoryMap\ProcessMemoryMapParser(
+            new \Phossil\Lib\String\LineFetcher(),
         );
         $map = $parser->parse($maps_raw);
 
@@ -175,12 +175,12 @@ class NativeSymbolResolverTest extends BaseTestCase
     public function testDiskCacheRoundtrip(): void
     {
         $maps_raw = file_get_contents('/proc/self/maps');
-        $parser = new \Reli\Lib\Process\MemoryMap\ProcessMemoryMapParser(
-            new \Reli\Lib\String\LineFetcher()
+        $parser = new \Phossil\Lib\Process\MemoryMap\ProcessMemoryMapParser(
+            new \Phossil\Lib\String\LineFetcher()
         );
         $map = $parser->parse($maps_raw);
 
-        $cache_dir = sys_get_temp_dir() . '/reli-test-natsym-' . uniqid();
+        $cache_dir = sys_get_temp_dir() . '/phossil-test-natsym-' . uniqid();
 
         try {
             // Cold: resolve from binary, write to cache

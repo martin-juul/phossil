@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
 
 class BinPeriodicityPassTest extends BaseTestCase
 {
@@ -126,7 +126,7 @@ class BinPeriodicityPassTest extends BaseTestCase
     public function testReachableGroupDemotedToInfo(): void
     {
         // Same shape, dominates the bin, but every sample is claimed
-        // by reli's root walker — this is normal data the detectors
+        // by phossil's root walker — this is normal data the detectors
         // matched by accident. Demote out of the hotspot bucket.
         $pass = new BinPeriodicityPass([[
             'bin_walk' => json_encode([

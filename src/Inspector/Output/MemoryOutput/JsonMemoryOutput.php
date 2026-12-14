@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput;
+namespace Phossil\Inspector\Output\MemoryOutput;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
 
 final class JsonMemoryOutput implements MemoryOutputInterface
 {
@@ -41,7 +41,7 @@ final class JsonMemoryOutput implements MemoryOutputInterface
         // .rmem first, then export from there — same code path as
         // the pre-populated case, just with the rmem materialised
         // on the fly.
-        $tmp_base = tempnam(sys_get_temp_dir(), 'reli_json_rmem_');
+        $tmp_base = tempnam(sys_get_temp_dir(), 'phossil_json_rmem_');
         if ($tmp_base === false) {
             throw new \RuntimeException('Failed to create temporary file for JSON export');
         }

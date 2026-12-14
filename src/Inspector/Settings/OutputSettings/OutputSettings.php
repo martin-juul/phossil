@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\OutputSettings;
+namespace Phossil\Inspector\Settings\OutputSettings;
 
 /**
  * @immutable
@@ -19,34 +19,34 @@ namespace Reli\Inspector\Settings\OutputSettings;
 final class OutputSettings
 {
     /**
-     * @param string $rbt_timestamps 'none' or 'delta'
+     * @param string $magband_timestamps 'none' or 'delta'
      */
     public function __construct(
         public string $output_format,
         public ?string $output_path = null,
-        public string $rbt_timestamps = 'none',
-        public bool $rbt_compress = false,
+        public string $magband_timestamps = 'none',
+        public bool $magband_compress = false,
     ) {
     }
 
-    public function hasRbtTimestamps(): bool
+    public function hasMagbandTimestamps(): bool
     {
-        return $this->rbt_timestamps === 'delta';
+        return $this->magband_timestamps === 'delta';
     }
 
-    public function isBinaryTrace(): bool
+    public function isMagband(): bool
     {
-        return $this->output_format === 'rbt';
+        return $this->output_format === 'magband';
     }
 
-    public function isBinaryTraceBundled(): bool
+    public function isMagbandBundled(): bool
     {
-        return $this->output_format === 'rbt-bundled';
+        return $this->output_format === 'magband-bundled';
     }
 
     public function isTemplate(): bool
     {
-        return !$this->isBinaryTrace() && !$this->isBinaryTraceBundled();
+        return !$this->isMagband() && !$this->isMagbandBundled();
     }
 
     public function getTemplateName(): string

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Rmem\Explore\RmemModel;
-use Reli\Rmem\Serve\RmemQueryService;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Rmem\Explore\RmemModel;
+use Phossil\Rmem\Serve\RmemQueryService;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -34,7 +34,7 @@ use Symfony\Component\Console\Output\OutputInterface;
  *   --socket=PATH  connects to an existing rmem:serve or explore --serve
  *                  socket (add --control to enable ui.* tools)
  */
-final class RmemMcpCommand extends ReliCommand
+final class RmemMcpCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -42,7 +42,7 @@ final class RmemMcpCommand extends ReliCommand
         return DockerProfile::Minimal;
     }
 
-    private const SERVER_NAME = 'reli-rmem';
+    private const SERVER_NAME = 'phossil-rmem';
     private const SERVER_VERSION = '1.0.0';
     private const PROTOCOL_VERSION = '2024-11-05';
 
@@ -397,17 +397,17 @@ final class RmemMcpCommand extends ReliCommand
     private function getInstructions(): string
     {
         return <<<'INSTRUCTIONS'
-reli-prof is a PHP memory profiler. This MCP server provides tools to analyze .rmem memory snapshots.
+phossil is a PHP memory profiler. This MCP server provides tools to analyze .rmem memory snapshots.
 
 ## What is an .rmem snapshot?
 
 PHP's Zend Engine manages per-request memory through ZendMM (Zend Memory Manager), a pool allocator that tracks all PHP values — objects, arrays, strings, closures, call frames, class definitions, and more. An .rmem snapshot is a graph representation of this memory pool captured at a specific point in time.
 
-reli builds the graph by reading a running (or dumped) PHP process's memory and following pointers from several root entry points: the call stack (executing frames and their local variables), the class table (loaded class definitions), the function table, the global variable table (symbol_table), interned strings, and the object store. Each pointer target becomes a node, and the pointer itself becomes an edge. The result is a dominator tree where every allocated value is reachable from at least one root.
+phossil builds the graph by reading a running (or dumped) PHP process's memory and following pointers from several root entry points: the call stack (executing frames and their local variables), the class table (loaded class definitions), the function table, the global variable table (symbol_table), interned strings, and the object store. Each pointer target becomes a node, and the pointer itself becomes an edge. The result is a dominator tree where every allocated value is reachable from at least one root.
 
-## Node types (reli's context model)
+## Node types (phossil's context model)
 
-Each node has a **type** that describes what PHP internal structure it represents. These are reli's own names, not PHP's C struct names, but they map 1:1:
+Each node has a **type** that describes what PHP internal structure it represents. These are phossil's own names, not PHP's C struct names, but they map 1:1:
 
 | Node type | PHP internal | What it is |
 |-----------|-------------|------------|
@@ -473,7 +473,7 @@ Each node has a **type** that describes what PHP internal structure it represent
 - **retained >> shallow**: The node is a "choke point" — a small object (e.g., 56-byte array header) retaining a large subtree. Releasing or shrinking this one object frees everything below it.
 - **Same class appearing thousands of times in `rmem_class_ranking`**: Classic N+1 allocation — the application creates too many instances. Check if they can be streamed, pooled, or reduced.
 - **`ArrayPossibleOverheadContext` is large**: PHP arrays over-allocate capacity in powers of 2 (an array with 1025 elements allocates space for 2048). Additionally, arrays never shrink — if elements are `unset`, the capacity stays at the high-water mark. Look for arrays that grew large temporarily and were partially cleared.
-- **Nodes reachable only from `objects_store`**: Suspicious but not conclusive. The object store does NOT increment refcount, so compare the node's `refcount` (via `rmem_node_detail`) against the references reli found. If all refcount is accounted for by cycle members (other objects_store-only nodes pointing to each other), the object is alive solely due to a reference cycle — a candidate for PHP's cycle collector. If refcount is higher than the references reli can see, either an untracked structure holds a reference (C extension internals, etc.) or there is a refcount leak bug in the runtime/extension.
+- **Nodes reachable only from `objects_store`**: Suspicious but not conclusive. The object store does NOT increment refcount, so compare the node's `refcount` (via `rmem_node_detail`) against the references phossil found. If all refcount is accounted for by cycle members (other objects_store-only nodes pointing to each other), the object is alive solely due to a reference cycle — a candidate for PHP's cycle collector. If refcount is higher than the references phossil can see, either an untracked structure holds a reference (C extension internals, etc.) or there is a refcount leak bug in the runtime/extension.
 - **Large SCC with framework class names** (e.g., Container ↔ Service): Usually a DI container's structural cost — intentional and harmless. Focus on SCCs with application classes.
 - **`PhpReferenceContext` in the path**: PHP references (`&$var`) create an extra indirection node. If you see `PhpReferenceContext → ObjectContext`, it means the variable is a reference to the object, not a direct pointer.
 - **`static_variables` under a method's `OpArrayContext`**: These are `static $var` declarations inside a function. They persist across calls and can accumulate data.

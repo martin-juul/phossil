@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Build the standalone reliforp/reli-prof-sidecar-client package artifact.
+# Build the standalone phossil/phossil-sidecar-client package artifact.
 #
 # Pipeline:
 #   1. Copy src/Sidecar/Client/*.php (production) into build/sidecar-client/
@@ -11,7 +11,7 @@
 #
 # After this script the build/sidecar-client/ tree is the publishable
 # artifact: FFI-free, PHP 7.0+ compatible, ready to be force-pushed to
-# the read-only mirror repository (reliforp/reli-prof-sidecar-client).
+# the read-only mirror repository (phossil/phossil-sidecar-client).
 #
 # Verification on a real PHP 7.0 runtime is intentionally not part of
 # this script — that step belongs in CI where a 7.0 container is
@@ -48,12 +48,12 @@ find "$TEST_DIR" -maxdepth 1 -type f -name '*.php' -exec cp {} "$BUILD_DIR/tests
 # LNumber nodes, so a textual pass is the simpler fix than a Rector rule.
 find "$BUILD_DIR" -type f -name '*.php' -exec sed -i -E 's/\b0[oO]([0-7]+)\b/0\1/g' {} +
 
-# Replace the monorepo-internal `Reli\BaseTestCase` (extends MockeryTestCase
+# Replace the monorepo-internal `Phossil\BaseTestCase` (extends MockeryTestCase
 # and adds trace logging used only inside the parent project) with vanilla
 # `PHPUnit\Framework\TestCase` so the standalone artifact's tests run with
-# nothing more than phpunit available — no Reli internals required.
+# nothing more than phpunit available — no Phossil internals required.
 find "$BUILD_DIR/tests" -type f -name '*.php' -exec sed -i \
-    -e 's|use Reli\\BaseTestCase;|use PHPUnit\\Framework\\TestCase;|g' \
+    -e 's|use Phossil\\BaseTestCase;|use PHPUnit\\Framework\\TestCase;|g' \
     -e 's|extends BaseTestCase|extends TestCase|g' \
     -e 's|expectExceptionMessageMatches|expectExceptionMessageRegExp|g' {} +
 

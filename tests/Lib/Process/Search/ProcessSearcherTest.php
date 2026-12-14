@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Search;
+namespace Phossil\Lib\Process\Search;
 
-use Reli\BaseTestCase;
-use Reli\Lib\File\NativeFileReader;
-use Reli\Lib\Process\ProcFileSystem\ThreadEnumerator;
+use Phossil\BaseTestCase;
+use Phossil\Lib\File\NativeFileReader;
+use Phossil\Lib\Process\ProcFileSystem\ThreadEnumerator;
 
 class ProcessSearcherTest extends BaseTestCase
 {
@@ -122,7 +122,7 @@ class ProcessSearcherTest extends BaseTestCase
             [],
             $searcher->searchByRegex(
                 '/test_ProcessSearcherTest/',
-                '{^reli-thread-name-should-never-match$}'
+                '{^phossil-thread-name-should-never-match$}'
             )
         );
     }

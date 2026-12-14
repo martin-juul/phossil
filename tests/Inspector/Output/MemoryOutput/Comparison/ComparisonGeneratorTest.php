@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
-use Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
+use Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\Process\MemoryLocation;
 
 class ComparisonGeneratorTest extends BaseTestCase
 {
@@ -31,8 +31,8 @@ class ComparisonGeneratorTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->baseline_path = tempnam(sys_get_temp_dir(), 'reli_cmp_base_') . '.db';
-        $this->target_path = tempnam(sys_get_temp_dir(), 'reli_cmp_target_') . '.db';
+        $this->baseline_path = tempnam(sys_get_temp_dir(), 'phossil_cmp_base_') . '.db';
+        $this->target_path = tempnam(sys_get_temp_dir(), 'phossil_cmp_target_') . '.db';
     }
 
     protected function tearDown(): void

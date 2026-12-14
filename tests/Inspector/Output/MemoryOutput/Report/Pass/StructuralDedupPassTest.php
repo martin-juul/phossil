@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
 
 class StructuralDedupPassTest extends BaseTestCase
 {
@@ -25,7 +25,7 @@ class StructuralDedupPassTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $path = tempnam(sys_get_temp_dir(), 'reli_structural_dedup_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_structural_dedup_test_');
         self::assertNotFalse($path);
         $this->db_path = $path . '.db';
     }
@@ -42,7 +42,7 @@ class StructuralDedupPassTest extends BaseTestCase
         $db = $this->createDirectDb();
         $this->seedEmptyClassScenario($db, 'App\\Marker', 60);
 
-        $substrate = \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromDb($db, 1);
+        $substrate = \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromDb($db, 1);
         $findings = (new StructuralDedupPass($db, 1, $substrate))->analyze();
 
         $this->assertNotNull($this->findFinding(
@@ -62,7 +62,7 @@ class StructuralDedupPassTest extends BaseTestCase
         $db = $this->createDirectDb();
         $this->seedEmptyClassScenario($db, $class_name, 60);
 
-        $substrate = \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromDb($db, 1);
+        $substrate = \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromDb($db, 1);
         $findings = (new StructuralDedupPass($db, 1, $substrate))->analyze();
 
         $this->assertNull(

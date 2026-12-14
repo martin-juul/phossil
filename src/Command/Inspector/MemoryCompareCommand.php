@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,26 +11,26 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Comparison\BinaryComparisonDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ComparisonDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ComparisonGenerator;
-use Reli\Inspector\Output\MemoryOutput\Comparison\Formatter\JsonComparisonFormatter;
-use Reli\Inspector\Output\MemoryOutput\Comparison\Formatter\TextComparisonFormatter;
-use Reli\Inspector\Output\MemoryOutput\Comparison\PdoComparisonDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
-use Reli\Lib\Log\Log;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\BinaryComparisonDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ComparisonDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ComparisonGenerator;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\Formatter\JsonComparisonFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\Formatter\TextComparisonFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\PdoComparisonDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Lib\Log\Log;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class MemoryCompareCommand extends ReliCommand
+final class MemoryCompareCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

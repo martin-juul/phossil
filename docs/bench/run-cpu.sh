@@ -3,12 +3,12 @@
 #
 # The other suites all measure target wall time. This one zooms in on
 # what each profiler costs the *sampler* process, and how that cost
-# scales with target stack depth — the dimension where reli's
+# scales with target stack depth — the dimension where phossil's
 # bulk-stack-copy + cached binary analysis is supposed to pay off
 # against phpspy's per-pointer process_vm_readv calls.
 #
 # Method:
-#   - External samplers (reli, phpspy): launch via `/usr/bin/time -v`,
+#   - External samplers (phossil, phpspy): launch via `/usr/bin/time -v`,
 #     parse User+System time and max RSS for the sampler process.
 #   - In-process samplers (Excimer, Datadog): launch the target via
 #     `/usr/bin/time -v` and report the same numbers; the sampler's
@@ -27,10 +27,10 @@ PROFILERS_DIR="$(cd "$(dirname "$0")" && pwd)/profilers"
 RUNS="${RUNS:-5}"
 
 PHPSPY=/usr/local/bin/phpspy
-RELI_PHP=/usr/bin/php8.5
-RELI=/home/user/reli-prof/reli
+PHOSSIL_PHP=/usr/bin/php8.5
+PHOSSIL=/home/user/phossil/phossil
 PHPSPY_RATE_HZ=1000
-RELI_SLEEP_NS=1000000
+PHOSSIL_SLEEP_NS=1000000
 
 # Each row: depth iters work — calibrated to ~5 s baseline.
 DEPTHS=(
@@ -59,10 +59,10 @@ parse_target_wall() {
 
 echo "profiler,depth,run,target_wall,sampler_user,sampler_sys,sampler_rss_kb"
 
-# Prime reli cache so the analysis-of-binary cost is amortised.
-echo "# priming reli cache..." >&2
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 10000000 -f rbt \
-    -o /tmp/cpubench-prime.rbt \
+# Prime phossil cache so the analysis-of-binary cost is amortised.
+echo "# priming phossil cache..." >&2
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 10000000 -f magband \
+    -o /tmp/cpubench-prime.magband \
     -- /usr/bin/php8.4 -n -r 'usleep(500000);' >/dev/null 2>&1 || true
 
 for spec in "${DEPTHS[@]}"; do
@@ -117,18 +117,18 @@ for spec in "${DEPTHS[@]}"; do
         read -r u s r < <(parse_time_v /tmp/cpubench-time.txt)
         echo "phpspy-1khz,$depth,$i,$wall,$u,$s,$r"
 
-        # ---- external: reli (target launched by reli) ----
-        # `time -v` wraps reli; reli wraps the target.
+        # ---- external: phossil (target launched by phossil) ----
+        # `time -v` wraps phossil; phossil wraps the target.
         /usr/bin/time -v -o /tmp/cpubench-time.txt \
-            "$RELI_PHP" "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" \
-            -f rbt -o /tmp/cpubench-reli.rbt \
+            "$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" \
+            -f magband -o /tmp/cpubench-phossil.magband \
             -- /usr/bin/php8.4 -n "${SCRIPTS_DIR}/depth.php" "$depth" "$iters" "$work" \
             2>/tmp/cpubench-tgt.err >/dev/null
         wall=$(parse_target_wall /tmp/cpubench-tgt.err)
         read -r u s r < <(parse_time_v /tmp/cpubench-time.txt)
-        # Note: this measurement folds the target's CPU into reli's,
-        # because reli forked the target. We back this out below in
+        # Note: this measurement folds the target's CPU into phossil's,
+        # because phossil forked the target. We back this out below in
         # summarize-cpu.php using the baseline row.
-        echo "reli-1khz,$depth,$i,$wall,$u,$s,$r"
+        echo "phossil-1khz,$depth,$i,$wall,$u,$s,$r"
     done
 done

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,35 +11,35 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
 use PHPUnit\Framework\Attributes\DataProviderExternal;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\LinkMapLoader;
-use Reli\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\File\CatFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
-use Reli\Lib\PhpProcessReader\TsrmGlobalsResolver;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\PhpProcessReader\PhpSymbolReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\LinkMapLoader;
+use Phossil\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\File\CatFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
+use Phossil\Lib\PhpProcessReader\TsrmGlobalsResolver;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\PhpProcessReader\PhpSymbolReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\TargetPhpVmProvider;
 
 /**
  * End-to-end coverage for the "walker reachability" fixes: against a real PHP
@@ -94,39 +94,39 @@ class GeneratorClosureReachabilityIntegrationTest extends BaseTestCase
 
         // The marker objects below are reachable ONLY through the paths the
         // reachability fixes restore:
-        //   - ReliGenLeafMarker:    a local of the child generator's suspended
+        //   - PhossilGenLeafMarker:    a local of the child generator's suspended
         //     frame, itself reached only via the parent's `yield from` node[].
-        //   - ReliClosureMarker:    captured by a closure that is parked mid
+        //   - PhossilClosureMarker:    captured by a closure that is parked mid
         //     execution, so its frame carries ZEND_CALL_CLOSURE.
         $target_script = <<<'CODE'
             <?php
             // Untyped properties on purpose: typed properties are 7.4+ and
             // this target also runs on 7.0-7.3.
-            class ReliGenLeafMarker {
+            class PhossilGenLeafMarker {
                 public $tag = 'gen-leaf';
             }
-            class ReliClosureMarker {
+            class PhossilClosureMarker {
                 public $tag = 'closure-captured';
             }
 
-            function reli_child_gen(): \Generator {
-                $leaf = new ReliGenLeafMarker();
+            function phossil_child_gen(): \Generator {
+                $leaf = new PhossilGenLeafMarker();
                 yield 1;
                 // keep $leaf live across the suspension point
                 echo $leaf->tag;
             }
-            function reli_parent_gen(): \Generator {
-                yield from reli_child_gen();
+            function phossil_parent_gen(): \Generator {
+                yield from phossil_child_gen();
             }
 
             // Suspend the parent inside `yield from`: the child generator runs
             // to its first yield and is now referenced only via parent->node.
-            $parent = reli_parent_gen();
+            $parent = phossil_parent_gen();
             $parent->current();
 
             // Park a closure mid-execution so its frame is on the call stack
-            // with ZEND_CALL_CLOSURE set when reli attaches.
-            $closure_marker = new ReliClosureMarker();
+            // with ZEND_CALL_CLOSURE set when phossil attaches.
+            $closure_marker = new PhossilClosureMarker();
             $cl = function () use ($closure_marker) {
                 fputs(STDOUT, "ready\n");
                 fgets(STDIN);
@@ -164,7 +164,7 @@ class GeneratorClosureReachabilityIntegrationTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -230,9 +230,9 @@ class GeneratorClosureReachabilityIntegrationTest extends BaseTestCase
             new BinaryAnalysisCache(sys_get_temp_dir()),
             new ContainerAwarePathResolver(),
         );
-        $tmp_path = tempnam(sys_get_temp_dir(), 'reli_test_genclosure_') . '.sqlite3';
-        $driver = new \Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver($tmp_path);
-        $pdo_output = new \Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput($driver);
+        $tmp_path = tempnam(sys_get_temp_dir(), 'phossil_test_genclosure_') . '.sqlite3';
+        $driver = new \Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver($tmp_path);
+        $pdo_output = new \Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput($driver);
         [$sink, $run_id, $db] = $pdo_output->createStreamingSink();
 
         $memory_locations_collector->collectAll(
@@ -249,12 +249,12 @@ class GeneratorClosureReachabilityIntegrationTest extends BaseTestCase
         // --- the marker objects must be reached at all ---
         $this->assertSame(
             1,
-            $this->countClass($db, $run_id, 'ReliGenLeafMarker'),
+            $this->countClass($db, $run_id, 'PhossilGenLeafMarker'),
             'object held only by a suspended `yield from` child frame must be reached',
         );
         $this->assertSame(
             1,
-            $this->countClass($db, $run_id, 'ReliClosureMarker'),
+            $this->countClass($db, $run_id, 'PhossilClosureMarker'),
             'object captured by a parked closure frame must be reached',
         );
 

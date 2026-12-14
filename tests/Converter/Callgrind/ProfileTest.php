@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter\Callgrind;
+namespace Phossil\Converter\Callgrind;
 
-use Reli\BaseTestCase;
-use Reli\Converter\ParsedCallFrame;
-use Reli\Converter\ParsedCallTrace;
+use Phossil\BaseTestCase;
+use Phossil\Converter\ParsedCallFrame;
+use Phossil\Converter\ParsedCallTrace;
 
 class ProfileTest extends BaseTestCase
 {

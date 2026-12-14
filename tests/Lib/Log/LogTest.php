@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Log;
+namespace Phossil\Lib\Log;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Reli\BaseTestCase;
-use Reli\Lib\Log\StateCollector\StateCollector;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Log\StateCollector\StateCollector;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 

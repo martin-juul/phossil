@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Process;
+namespace Phossil\Lib\Elf\Process;
 
 use PHPUnit\Framework\TestCase;
 
@@ -21,7 +21,7 @@ class BinaryAnalysisCacheTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmpDir = sys_get_temp_dir() . '/reli-test-cache-' . getmypid() . '-' . mt_rand();
+        $this->tmpDir = sys_get_temp_dir() . '/phossil-test-cache-' . getmypid() . '-' . mt_rand();
     }
 
     protected function tearDown(): void

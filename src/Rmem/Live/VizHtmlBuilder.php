@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Rmem\Live;
+namespace Phossil\Rmem\Live;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\PathFormatter;
-use Reli\Rmem\Explore\RmemModel;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\PathFormatter;
+use Phossil\Rmem\Explore\RmemModel;
 
 /**
  * Build the standalone viz HTML (and its data payload) from an

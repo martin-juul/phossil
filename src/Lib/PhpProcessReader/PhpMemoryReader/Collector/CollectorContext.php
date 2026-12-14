@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector;
 
-use Reli\Inspector\MemoryDump\FastPath\FastPathReader;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryLimitErrorDetails;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextPools;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContext;
-use Reli\Lib\Process\Pointer\Dereferencer;
+use Phossil\Inspector\MemoryDump\FastPath\FastPathReader;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryLimitErrorDetails;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextPools;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContext;
+use Phossil\Lib\Process\Pointer\Dereferencer;
 
 final class CollectorContext
 {

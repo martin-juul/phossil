@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend\V80;
+namespace Phossil\Lib\PhpInternals\Types\Zend\V80;
 
-use Reli\Lib\PhpInternals\Types\Zend\Bucket;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray as BaseZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\Zend\Bucket;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray as BaseZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 final class ZendArray extends BaseZendArray implements CDataDereferencable
 {

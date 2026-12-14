@@ -7,7 +7,7 @@ When reading PHP process internals via FFI, `CData` objects created by
 If the parent PHP object is garbage-collected, the view becomes a dangling
 pointer — reads return garbage or cause EFAULT (errno 14).
 
-## How It Manifests in reli-prof
+## How It Manifests in phossil
 
 ### Bucket → Zval view
 

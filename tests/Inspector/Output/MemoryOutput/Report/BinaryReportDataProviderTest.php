@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report;
+namespace Phossil\Inspector\Output\MemoryOutput\Report;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader;
-use Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\CallFrameHeaderMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ObjectsStoreMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader;
+use Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\CallFrameHeaderMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ObjectsStoreMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
 
 class BinaryReportDataProviderTest extends TestCase
 {
@@ -30,7 +30,7 @@ class BinaryReportDataProviderTest extends TestCase
     #[\Override]
     protected function setUp(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_test_');
         self::assertNotFalse($path);
         $this->rmem_path = $path . '.rmem';
     }
@@ -172,7 +172,7 @@ class BinaryReportDataProviderTest extends TestCase
         // Asserts here exercise the same end-to-end shape over an .rmem
         // fixture (substrate loaded via `loadFromBinary`).
         $reader = $this->buildFixture();
-        $substrate = \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
+        $substrate = \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
 
         $object_nodes = $substrate->getNodesByLocationType('ZendObjectMemoryLocation');
         $this->assertArrayHasKey(1, $object_nodes);
@@ -220,7 +220,7 @@ class BinaryReportDataProviderTest extends TestCase
         ]);
 
         $reader = Reader::open($this->rmem_path);
-        $substrate = \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
+        $substrate = \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
 
         $this->assertSame(
             'CallFrameHeaderMemoryLocation',
@@ -265,7 +265,7 @@ class BinaryReportDataProviderTest extends TestCase
         // the substrate primitive (the BinaryReportDataProvider method
         // was deleted in #787 Stage B follow-up).
         $reader = $this->buildFixture();
-        $substrate = \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
+        $substrate = \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
         $this->assertEmpty($substrate->getNonTreeEdgeStats(20));
     }
 
@@ -317,7 +317,7 @@ class BinaryReportDataProviderTest extends TestCase
         ]);
 
         $reader = Reader::open($this->rmem_path);
-        $substrate = \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
+        $substrate = \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate::loadFromBinary($reader);
         $result = $substrate->getNonTreeEdgeStats(20);
 
         $this->assertNotEmpty($result);

@@ -1,4 +1,4 @@
-# Reli documentation
+# Phossil documentation
 
 A task-oriented index. Start here if you know what you want to do but
 don't know which command (or which doc) to reach for. Everything in
@@ -9,40 +9,40 @@ this file links out to a dedicated doc or a section of the top-level
 
 - **New here?** [getting-started.md](getting-started.md) walks you from install to your first trace in 5 minutes.
 - **Just want copy-paste commands for a common task?** [recipes.md](recipes.md) — profile a php-fpm pool, investigate memory growth, capture `memory_limit` crashes, profile FrankenPHP.
-- Docker wrapper (`reli` / `reli-view` installed via `eval "$(... docker:print-wrapper)"`) — [docker-wrapper.md](docker-wrapper.md)
+- Docker wrapper (`phossil` / `phossil-view` installed via `eval "$(... docker:print-wrapper)"`) — [docker-wrapper.md](docker-wrapper.md)
 - How it works (architecture overview) — [README § How it works](../README.md#how-it-works)
 - Supported PHP versions and platforms — [getting-started.md § Requirements](getting-started.md#requirements)
 
 ## Capture call traces (where time is spent)
 
-Reli samples the call stack on a timer, so each trace reflects what the VM is doing over wall-clock time — including I/O, lock waits, and sleeps, not just on-CPU work. Aggregated across many samples, this shows where your code spends its time.
+Phossil samples the call stack on a timer, so each trace reflects what the VM is doing over wall-clock time — including I/O, lock waits, and sleeps, not just on-CPU work. Aggregated across many samples, this shows where your code spends its time.
 
 | I want to... | Use | More |
 |---|---|---|
 | Attach to a running process | `inspector:trace -p <pid>` | [tracing/capturing-traces.md](tracing/capturing-traces.md) |
-| Capture to a compact binary file for later analysis **(recommended)** | `inspector:trace -p <pid> -o trace.rbt` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
+| Capture to a compact binary file for later analysis **(recommended)** | `inspector:trace -p <pid> -o trace.magband` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
 | Trace many processes at once (e.g. a php-fpm pool) | `inspector:daemon -P <regex>` | [tracing/capturing-traces.md](tracing/capturing-traces.md) |
 | Live `top`-style aggregation | `inspector:top -P <regex>` | [tracing/capturing-traces.md](tracing/capturing-traces.md) |
 | Include C-level frames | add `--with-native-trace` | [tracing/advanced-capture.md](tracing/advanced-capture.md) |
-| See the opcode in phpspy text output (`.rbt` records it unconditionally) | `--output-format=template:phpspy_with_opcode` | [tracing/advanced-capture.md](tracing/advanced-capture.md) |
+| See the opcode in phpspy text output (`.magband` records it unconditionally) | `--output-format=template:phpspy_with_opcode` | [tracing/advanced-capture.md](tracing/advanced-capture.md) |
 | Resolve JIT-compiled function names in native traces | `opcache.jit_debug=0x10` + `--with-native-trace` | [tracing/advanced-capture.md](tracing/advanced-capture.md) |
-| Use phpspy as the fast C backend, with reli-driven ZTS support | `phpspy:trace`, `phpspy:daemon` | [tracing/phpspy-hybrid.md](tracing/phpspy-hybrid.md) |
+| Use phpspy as the fast C backend, with phossil-driven ZTS support | `phpspy:trace`, `phpspy:daemon` | [tracing/phpspy-hybrid.md](tracing/phpspy-hybrid.md) |
 | Attach a PHP variable to every sample | `inspector:trace --trace-var=…` | [inspection/trace-var-command.md](inspection/trace-var-command.md) |
 
 ## Analyse call traces
 
 | I want to... | Use | More |
 |---|---|---|
-| Browse interactively in the terminal **(recommended)** | `rbt:explore trace.rbt` | [tracing/rbt-analyze-and-explore.md](tracing/rbt-analyze-and-explore.md) |
-| One-shot text report (hot frames, callers/callees, live tail) | `rbt:analyze < trace.rbt` | [tracing/rbt-analyze-and-explore.md](tracing/rbt-analyze-and-explore.md) |
-| Show the opcode at each frame | `rbt:analyze --with-opcode`, or press `c` in `rbt:explore` | [tracing/rbt-analyze-and-explore.md](tracing/rbt-analyze-and-explore.md) |
+| Browse interactively in the terminal **(recommended)** | `magband:explore trace.magband` | [tracing/magband-analyze-and-explore.md](tracing/magband-analyze-and-explore.md) |
+| One-shot text report (hot frames, callers/callees, live tail) | `magband:analyze < trace.magband` | [tracing/magband-analyze-and-explore.md](tracing/magband-analyze-and-explore.md) |
+| Show the opcode at each frame | `magband:analyze --with-opcode`, or press `c` in `magband:explore` | [tracing/magband-analyze-and-explore.md](tracing/magband-analyze-and-explore.md) |
 | Convert to speedscope / pprof / flamegraph / callgrind / folded | `converter:<format>` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
-| Decode `.rbt` back to phpspy text | `converter:phpspy` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
-| Recover a corrupted or truncated `.rbt` file | `rbt:recover` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
+| Decode `.magband` back to phpspy text | `converter:phpspy` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
+| Recover a corrupted or truncated `.magband` file | `magband:recover` | [tracing/binary-trace-format.md](tracing/binary-trace-format.md) |
 
 ## Capture memory graphs (where memory is used)
 
-A memory graph is reli's PHP heap reconstruction — values (objects, arrays, strings, call frames) as nodes, references as edges. Analysing a live process stops the target until the heap walk finishes; dumping the raw memory does not. **In production, dump now and analyse later.**
+A memory graph is phossil's PHP heap reconstruction — values (objects, arrays, strings, call frames) as nodes, references as edges. Analysing a live process stops the target until the heap walk finishes; dumping the raw memory does not. **In production, dump now and analyse later.**
 
 | I want to... | Use | More |
 |---|---|---|
@@ -99,5 +99,5 @@ Tip: **`-f rmem` (`.rmem`) is the fastest format** and what the analysers below 
 post-mortem investigations — FFI CData lifetime, trace consistency,
 memory analysis performance, rmem serve design, watch command
 architecture, and others. Read these when you want to understand
-*why* reli is shaped the way it is, or when hacking on the
+*why* phossil is shaped the way it is, or when hacking on the
 internals.

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\SqliteRaw;
+namespace Phossil\Inspector\Output\MemoryOutput\SqliteRaw;
 
 use FFI\CData;
-use Reli\Lib\File\LibcFileWriter;
+use Phossil\Lib\File\LibcFileWriter;
 
 /**
  * Final-pass housekeeping for a SQLite file the shared-mmap writer

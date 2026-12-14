@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderInterface;
-use Reli\Lib\File\NativeFileReader;
-use Reli\Lib\Libc\Sys\Ptrace\Ptrace;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceRequest;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapParser;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapReader;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\System\Architecture;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderInterface;
+use Phossil\Lib\File\NativeFileReader;
+use Phossil\Lib\Libc\Sys\Ptrace\Ptrace;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceRequest;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapParser;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapReader;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\System\Architecture;
 
 final class NativeTraceCollector
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Inspector\MemoryDump\FastPath\FastPathReader;
-use Reli\Inspector\MemoryDump\FastPath\ZvalType;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\PhpInternals\Types\Zend\ZendPropertyInfo;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Inspector\MemoryDump\FastPath\FastPathReader;
+use Phossil\Inspector\MemoryDump\FastPath\ZvalType;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendPropertyInfo;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Fast-path object properties iterator. Reads property zvals directly
@@ -101,7 +101,7 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
                 }
                 $queue->push(new EmitArrayJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendArray::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendArray::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_array'),
                     ),
@@ -116,7 +116,7 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
                 }
                 $queue->push(new EmitObjectJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendObject::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendObject::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_object'),
                     ),
@@ -131,7 +131,7 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
                 }
                 $queue->push(new EmitStringJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendString::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendString::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_string'),
                     ),
@@ -146,7 +146,7 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
                 }
                 $queue->push(new EmitPhpReferenceJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendReference::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendReference::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_reference'),
                     ),
@@ -161,7 +161,7 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
                 }
                 $queue->push(new EmitResourceJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendResource::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendResource::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_resource'),
                     ),
@@ -186,13 +186,13 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
             case ZvalType::IS_DOUBLE:
             case ZvalType::IS_NULL:
                 $scalar = match ($type) {
-                    ZvalType::IS_TRUE => new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(true),
-                    ZvalType::IS_FALSE => new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(false),
-                    ZvalType::IS_LONG => new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(
+                    ZvalType::IS_TRUE => new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(true),
+                    ZvalType::IS_FALSE => new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(false),
+                    ZvalType::IS_LONG => new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(
                         $this->fp->zvalValueLval($zval_addr) ?? 0
                     ),
-                    ZvalType::IS_DOUBLE => new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(0.0),
-                    ZvalType::IS_NULL => new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(null),
+                    ZvalType::IS_DOUBLE => new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(0.0),
+                    ZvalType::IS_NULL => new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext(null),
                 };
                 if ($this->properties_node_id !== null) {
                     $ctx->emitNode($scalar, $this->properties_node_id, $name);
@@ -217,14 +217,14 @@ final class ObjectPropertiesFastPathJob implements CollectorJob
         $map = [];
         try {
             $ce_pointer = new Pointer(
-                \Reli\Lib\PhpInternals\Types\Zend\ZendClassEntry::class,
+                \Phossil\Lib\PhpInternals\Types\Zend\ZendClassEntry::class,
                 $this->ce_addr,
                 $ctx->zend_type_reader->sizeOf('zend_class_entry'),
             );
             $ce = $ctx->dereferencer->deref($ce_pointer);
             [$table_offset,] = $ctx->zend_type_reader->getOffsetAndSizeOfMember('zend_object', 'properties_table');
             $is_74_plus = !$ctx->zend_type_reader->isPhpVersionLowerThan(
-                \Reli\Lib\PhpInternals\ZendTypeReader::V74,
+                \Phossil\Lib\PhpInternals\ZendTypeReader::V74,
             );
 
             foreach ($ce->properties_info->getItemIterator($ctx->dereferencer) as $name => $item) {

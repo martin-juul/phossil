@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Inspector\MemoryDump\FastPath\FastPathReader;
-use Reli\Inspector\MemoryDump\FastPath\ZvalType;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\FfiAllocationMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectHandlersMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectPropertiesContext;
-use Reli\Lib\Process\MemoryLocation;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Inspector\MemoryDump\FastPath\FastPathReader;
+use Phossil\Inspector\MemoryDump\FastPath\ZvalType;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\FfiAllocationMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectHandlersMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectPropertiesContext;
+use Phossil\Lib\Process\MemoryLocation;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Emit a ZendObject node and push child jobs for properties and special types.
@@ -195,7 +195,7 @@ final class EmitObjectJob implements CollectorJob
             $is_enum = false;
             try {
                 $ce_pointer = new Pointer(
-                    \Reli\Lib\PhpInternals\Types\Zend\ZendClassEntry::class,
+                    \Phossil\Lib\PhpInternals\Types\Zend\ZendClassEntry::class,
                     $ce_addr,
                     $ctx->zend_type_reader->sizeOf('zend_class_entry'),
                 );
@@ -206,7 +206,7 @@ final class EmitObjectJob implements CollectorJob
             if (!$is_enum) {
                 $queue->push(new EmitArrayJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendArray::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendArray::class,
                         $properties_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_array'),
                     ),
@@ -265,9 +265,9 @@ final class EmitObjectJob implements CollectorJob
             $i64size = 8;
 
             // Read flags (uint32 at std_end + 24)
-            /** @var \Reli\Lib\PhpInternals\Types\C\RawInt32 $flags_raw */
+            /** @var \Phossil\Lib\PhpInternals\Types\C\RawInt32 $flags_raw */
             $flags_raw = $deref->deref(new Pointer(
-                \Reli\Lib\PhpInternals\Types\C\RawInt32::class,
+                \Phossil\Lib\PhpInternals\Types\C\RawInt32::class,
                 $ffi_fields_base + 24,
                 4,
             ));
@@ -279,9 +279,9 @@ final class EmitObjectJob implements CollectorJob
             }
 
             // Read ptr (the actual data address, at std_end + 8)
-            /** @var \Reli\Lib\PhpInternals\Types\C\RawInt64 $ptr_raw */
+            /** @var \Phossil\Lib\PhpInternals\Types\C\RawInt64 $ptr_raw */
             $ptr_raw = $deref->deref(new Pointer(
-                \Reli\Lib\PhpInternals\Types\C\RawInt64::class,
+                \Phossil\Lib\PhpInternals\Types\C\RawInt64::class,
                 $ffi_fields_base + 8,
                 $i64size,
             ));
@@ -291,9 +291,9 @@ final class EmitObjectJob implements CollectorJob
             }
 
             // Read type pointer (std_end + 0), strip low-bit tag (ZEND_FFI_TYPE_OWNED)
-            /** @var \Reli\Lib\PhpInternals\Types\C\RawInt64 $type_raw */
+            /** @var \Phossil\Lib\PhpInternals\Types\C\RawInt64 $type_raw */
             $type_raw = $deref->deref(new Pointer(
-                \Reli\Lib\PhpInternals\Types\C\RawInt64::class,
+                \Phossil\Lib\PhpInternals\Types\C\RawInt64::class,
                 $ffi_fields_base,
                 $i64size,
             ));
@@ -303,9 +303,9 @@ final class EmitObjectJob implements CollectorJob
             }
 
             // Read type->size (size_t at offset 8 in zend_ffi_type)
-            /** @var \Reli\Lib\PhpInternals\Types\C\RawInt64 $size_raw */
+            /** @var \Phossil\Lib\PhpInternals\Types\C\RawInt64 $size_raw */
             $size_raw = $deref->deref(new Pointer(
-                \Reli\Lib\PhpInternals\Types\C\RawInt64::class,
+                \Phossil\Lib\PhpInternals\Types\C\RawInt64::class,
                 $type_ptr + 8,
                 $i64size,
             ));
@@ -324,7 +324,7 @@ final class EmitObjectJob implements CollectorJob
             );
             $ctx->memory_locations->add($location);
 
-            $ffi_context = new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FfiAllocationContext($location);
+            $ffi_context = new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FfiAllocationContext($location);
             $ctx->emitNode(
                 $ffi_context,
                 $parent_node_id,
@@ -449,7 +449,7 @@ final class EmitObjectJob implements CollectorJob
     ): void {
         if (
             $class_name === 'WeakMap'
-            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Reli\Lib\PhpInternals\ZendTypeReader::V80)
+            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Phossil\Lib\PhpInternals\ZendTypeReader::V80)
         ) {
             try {
                 $queue->push(new EmitWeakMapJob(
@@ -463,7 +463,7 @@ final class EmitObjectJob implements CollectorJob
 
         if (
             $class_name === 'WeakReference'
-            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Reli\Lib\PhpInternals\ZendTypeReader::V74)
+            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Phossil\Lib\PhpInternals\ZendTypeReader::V74)
         ) {
             try {
                 $queue->push(new EmitWeakReferenceJob(
@@ -477,7 +477,7 @@ final class EmitObjectJob implements CollectorJob
 
         if (
             $class_name === 'Fiber'
-            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Reli\Lib\PhpInternals\ZendTypeReader::V81)
+            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Phossil\Lib\PhpInternals\ZendTypeReader::V81)
         ) {
             try {
                 $queue->push(new EmitFiberJob(
@@ -526,7 +526,7 @@ final class EmitObjectJob implements CollectorJob
 
         if (
             $class_name === 'Closure'
-            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Reli\Lib\PhpInternals\ZendTypeReader::V71)
+            and !$ctx->zend_type_reader->isPhpVersionLowerThan(\Phossil\Lib\PhpInternals\ZendTypeReader::V71)
         ) {
             try {
                 $queue->push(new EmitClosureJob(
@@ -554,7 +554,7 @@ final class EmitObjectJob implements CollectorJob
         ZendObject $object,
         string $class_name,
         CollectorContext $ctx,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectContext $object_context,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectContext $object_context,
     ): void {
         if ($class_name === \PDO::class) {
             try {

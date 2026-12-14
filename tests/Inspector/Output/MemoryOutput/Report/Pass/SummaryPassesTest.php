@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
 
 class SummaryPassesTest extends BaseTestCase
 {
@@ -431,7 +431,7 @@ class SummaryPassesTest extends BaseTestCase
 
     public function testRetainedExactWhenNoCycles(): void
     {
-        $substrate = new \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate();
+        $substrate = new \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate();
         $pass = new RetainedSizeConfidencePass($substrate);
         $findings = $pass->analyze();
 
@@ -442,7 +442,7 @@ class SummaryPassesTest extends BaseTestCase
 
     public function testRetainedApproximateWhenCyclesExist(): void
     {
-        $substrate = new \Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate();
+        $substrate = new \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate();
         $substrate->scc_profiles = [
             [
                 'id' => 0,
@@ -816,7 +816,7 @@ class SummaryPassesTest extends BaseTestCase
 
     public function testChunkFragmentationPassDegradesWhenFragmentationAggregatesMissing(): void
     {
-        // Summary from an older Reli version: chunks_count present but not
+        // Summary from an older Phossil version: chunks_count present but not
         // the new fragmentation aggregates. State finding still emits with
         // zeros; no spurious pinned/high-fragmentation findings.
         $pass = new ChunkFragmentationPass([

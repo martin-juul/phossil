@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Parser;
+namespace Phossil\Lib\Elf\Parser;
 
-use Reli\BaseTestCase;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Structure\Elf64\Elf64DynamicStructure;
-use Reli\Lib\Elf\Structure\Elf64\Elf64Header;
-use Reli\Lib\Elf\Structure\Elf64\Elf64ProgramHeaderEntry;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SectionHeaderEntry;
+use Phossil\BaseTestCase;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64DynamicStructure;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64Header;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64ProgramHeaderEntry;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SectionHeaderEntry;
 
 class Elf64ParserTest extends BaseTestCase
 {

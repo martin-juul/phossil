@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\BinaryFormat;
+namespace Phossil\Inspector\Output\MemoryOutput\BinaryFormat;
 
 use FFI;
 use FFI\CData;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\File\LibcFileReader;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\File\LibcFileReader;
 
 /**
  * Reader for the .rmem binary format.

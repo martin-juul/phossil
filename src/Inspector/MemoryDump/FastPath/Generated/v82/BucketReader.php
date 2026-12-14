@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v82;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v82;
 
 /** @psalm-suppress PossiblyInvalidArrayAccess */
 function bucket_val_value_ptr(string $buf, int $off): int

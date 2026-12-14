@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Directory;
+namespace Phossil\Lib\Directory;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class XdgDirectoryTest extends BaseTestCase
 {
@@ -62,53 +62,53 @@ class XdgDirectoryTest extends BaseTestCase
     public function testGetConfigHomeWithXdgEnv(): void
     {
         putenv('XDG_CONFIG_HOME=/tmp/xdg-test-config');
-        $this->assertSame('/tmp/xdg-test-config/reli', XdgDirectory::getConfigHome());
+        $this->assertSame('/tmp/xdg-test-config/phossil', XdgDirectory::getConfigHome());
     }
 
     public function testGetConfigHomeWithoutXdgEnv(): void
     {
         putenv('XDG_CONFIG_HOME');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.config/reli', XdgDirectory::getConfigHome());
+        $this->assertSame('/tmp/xdg-test-home/.config/phossil', XdgDirectory::getConfigHome());
     }
 
     public function testGetCacheHomeWithXdgEnv(): void
     {
         putenv('XDG_CACHE_HOME=/tmp/xdg-test-cache');
-        $this->assertSame('/tmp/xdg-test-cache/reli', XdgDirectory::getCacheHome());
+        $this->assertSame('/tmp/xdg-test-cache/phossil', XdgDirectory::getCacheHome());
     }
 
     public function testGetCacheHomeWithoutXdgEnv(): void
     {
         putenv('XDG_CACHE_HOME');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.cache/reli', XdgDirectory::getCacheHome());
+        $this->assertSame('/tmp/xdg-test-home/.cache/phossil', XdgDirectory::getCacheHome());
     }
 
     public function testGetDataHomeWithXdgEnv(): void
     {
         putenv('XDG_DATA_HOME=/tmp/xdg-test-data');
-        $this->assertSame('/tmp/xdg-test-data/reli', XdgDirectory::getDataHome());
+        $this->assertSame('/tmp/xdg-test-data/phossil', XdgDirectory::getDataHome());
     }
 
     public function testGetDataHomeWithoutXdgEnv(): void
     {
         putenv('XDG_DATA_HOME');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.local/share/reli', XdgDirectory::getDataHome());
+        $this->assertSame('/tmp/xdg-test-home/.local/share/phossil', XdgDirectory::getDataHome());
     }
 
     public function testGetStateHomeWithXdgEnv(): void
     {
         putenv('XDG_STATE_HOME=/tmp/xdg-test-state');
-        $this->assertSame('/tmp/xdg-test-state/reli', XdgDirectory::getStateHome());
+        $this->assertSame('/tmp/xdg-test-state/phossil', XdgDirectory::getStateHome());
     }
 
     public function testGetStateHomeWithoutXdgEnv(): void
     {
         putenv('XDG_STATE_HOME');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.local/state/reli', XdgDirectory::getStateHome());
+        $this->assertSame('/tmp/xdg-test-home/.local/state/phossil', XdgDirectory::getStateHome());
     }
 
     public function testGetHomeFallsBackToPasswd(): void
@@ -120,7 +120,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_CONFIG_HOME');
         // passwd fallback should resolve a home directory
         $result = XdgDirectory::getConfigHome();
-        $this->assertStringEndsWith('/reli', $result);
+        $this->assertStringEndsWith('/phossil', $result);
         $this->assertStringStartsWith('/', $result);
     }
 
@@ -144,28 +144,28 @@ class XdgDirectoryTest extends BaseTestCase
     {
         putenv('XDG_CONFIG_HOME=relative/path');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.config/reli', XdgDirectory::getConfigHome());
+        $this->assertSame('/tmp/xdg-test-home/.config/phossil', XdgDirectory::getConfigHome());
     }
 
     public function testGetCacheHomeIgnoresRelativePath(): void
     {
         putenv('XDG_CACHE_HOME=relative/path');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.cache/reli', XdgDirectory::getCacheHome());
+        $this->assertSame('/tmp/xdg-test-home/.cache/phossil', XdgDirectory::getCacheHome());
     }
 
     public function testGetDataHomeIgnoresRelativePath(): void
     {
         putenv('XDG_DATA_HOME=relative/path');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.local/share/reli', XdgDirectory::getDataHome());
+        $this->assertSame('/tmp/xdg-test-home/.local/share/phossil', XdgDirectory::getDataHome());
     }
 
     public function testGetStateHomeIgnoresRelativePath(): void
     {
         putenv('XDG_STATE_HOME=relative/path');
         putenv('HOME=/tmp/xdg-test-home');
-        $this->assertSame('/tmp/xdg-test-home/.local/state/reli', XdgDirectory::getStateHome());
+        $this->assertSame('/tmp/xdg-test-home/.local/state/phossil', XdgDirectory::getStateHome());
     }
 
     // --- XDG_RUNTIME_DIR tests ---
@@ -173,7 +173,7 @@ class XdgDirectoryTest extends BaseTestCase
     public function testGetRuntimeDirWithXdgEnv(): void
     {
         putenv('XDG_RUNTIME_DIR=/run/user/1000');
-        $this->assertSame('/run/user/1000/reli', XdgDirectory::getRuntimeDir());
+        $this->assertSame('/run/user/1000/phossil', XdgDirectory::getRuntimeDir());
     }
 
     public function testGetRuntimeDirWithoutXdgEnv(): void
@@ -195,7 +195,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_CONFIG_HOME=/tmp/xdg-config');
         putenv('XDG_CONFIG_DIRS=/etc/xdg:/opt/config');
         $this->assertSame(
-            ['/tmp/xdg-config/reli', '/etc/xdg/reli', '/opt/config/reli'],
+            ['/tmp/xdg-config/phossil', '/etc/xdg/phossil', '/opt/config/phossil'],
             XdgDirectory::getConfigDirs()
         );
     }
@@ -205,7 +205,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_CONFIG_HOME=/tmp/xdg-config');
         putenv('XDG_CONFIG_DIRS');
         $this->assertSame(
-            ['/tmp/xdg-config/reli', '/etc/xdg/reli'],
+            ['/tmp/xdg-config/phossil', '/etc/xdg/phossil'],
             XdgDirectory::getConfigDirs()
         );
     }
@@ -215,7 +215,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_CONFIG_HOME=/tmp/xdg-config');
         putenv('XDG_CONFIG_DIRS=/etc/xdg:relative/path:/opt/config');
         $this->assertSame(
-            ['/tmp/xdg-config/reli', '/etc/xdg/reli', '/opt/config/reli'],
+            ['/tmp/xdg-config/phossil', '/etc/xdg/phossil', '/opt/config/phossil'],
             XdgDirectory::getConfigDirs()
         );
     }
@@ -227,7 +227,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_DATA_HOME=/tmp/xdg-data');
         putenv('XDG_DATA_DIRS=/usr/local/share:/usr/share');
         $this->assertSame(
-            ['/tmp/xdg-data/reli', '/usr/local/share/reli', '/usr/share/reli'],
+            ['/tmp/xdg-data/phossil', '/usr/local/share/phossil', '/usr/share/phossil'],
             XdgDirectory::getDataDirs()
         );
     }
@@ -237,7 +237,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_DATA_HOME=/tmp/xdg-data');
         putenv('XDG_DATA_DIRS');
         $this->assertSame(
-            ['/tmp/xdg-data/reli', '/usr/local/share/reli', '/usr/share/reli'],
+            ['/tmp/xdg-data/phossil', '/usr/local/share/phossil', '/usr/share/phossil'],
             XdgDirectory::getDataDirs()
         );
     }
@@ -247,7 +247,7 @@ class XdgDirectoryTest extends BaseTestCase
         putenv('XDG_DATA_HOME=/tmp/xdg-data');
         putenv('XDG_DATA_DIRS=/usr/share:not-absolute:/opt/data');
         $this->assertSame(
-            ['/tmp/xdg-data/reli', '/usr/share/reli', '/opt/data/reli'],
+            ['/tmp/xdg-data/phossil', '/usr/share/phossil', '/opt/data/phossil'],
             XdgDirectory::getDataDirs()
         );
     }

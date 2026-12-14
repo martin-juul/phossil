@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,61 +11,61 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
 use PhpCast\Cast;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryLimitErrorDetails;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecuteData;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmChunk;
-use Reli\Lib\PhpInternals\Types\Zend\ZendVmStack;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\BinWalkResult;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmPageInfoFree;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmPageInfoLarge;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedLargeRunSlackMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedVmStackMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackArenaHeaderMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArenaMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendMmChunkMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendMmHugeListMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\LargeRunSlackContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFramesContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\VmStackArenaContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\VmStackContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
-use Reli\Lib\Dwarf\NativeSymbolResolver;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\File\PathResolver\ProcessPathResolver;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\NativeSymbolResolverAdapter;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\SymbolResolverInterface;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Lexbor\LexborScanRangeFinder;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Lexbor\LexborStateScanner;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\LexborStateContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ModulesContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\CachingDereferencer;
-use Reli\Lib\Process\Pointer\RemoteProcessDereferencer;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryLimitErrorDetails;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecuteData;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmChunk;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendVmStack;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\BinWalkResult;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmPageInfoFree;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmPageInfoLarge;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedLargeRunSlackMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\UnusedVmStackMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackArenaHeaderMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArenaMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendMmChunkMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendMmHugeListMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\LargeRunSlackContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFramesContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\UserFunctionDefinitionContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\VmStackArenaContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\VmStackContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Lib\Dwarf\NativeSymbolResolver;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\File\PathResolver\ProcessPathResolver;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\NativeSymbolResolverAdapter;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\SymbolResolverInterface;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Lexbor\LexborScanRangeFinder;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Lexbor\LexborStateScanner;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\LexborStateContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ModulesContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\CachingDereferencer;
+use Phossil\Lib\Process\Pointer\RemoteProcessDereferencer;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 /** @psalm-import-type VersionDecided from TargetPhpSettings */
 final class MemoryLocationsCollector
@@ -134,7 +134,7 @@ final class MemoryLocationsCollector
 
     /**
      * @param TargetPhpSettings<VersionDecided> $target_php_settings
-     * @param \Reli\Inspector\MemoryDump\FastPath\FastPathReader|null $fast_path
+     * @param \Phossil\Inspector\MemoryDump\FastPath\FastPathReader|null $fast_path
      *     Optional fast-path reader for dump analysis. When provided,
      *     hot collector jobs use string-buffer reads instead of FFI.
      * @param bool $disable_bin_walk When true, skip the ZendMM bin
@@ -152,7 +152,7 @@ final class MemoryLocationsCollector
         ?MemoryLimitErrorDetails $memory_limit_error_details = null,
         ?int $bg_address = null,
         ?ContextTreeSink $sink = null,
-        ?\Reli\Inspector\MemoryDump\FastPath\FastPathReader $fast_path = null,
+        ?\Phossil\Inspector\MemoryDump\FastPath\FastPathReader $fast_path = null,
         bool $disable_bin_walk = false,
         ?int $module_registry_address = null,
         ?int $tsrm_ls_cache_address = null,
@@ -306,12 +306,12 @@ final class MemoryLocationsCollector
         // If no sink was provided, create an internal ArrayContextTreeSink
         // so the iterative code path always has a sink to emit to.
         if ($sink === null) {
-            $sink = new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ArrayContextTreeSink();
+            $sink = new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ArrayContextTreeSink();
         }
-        if ($sink instanceof \Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\PdoContextTreeSink) {
+        if ($sink instanceof \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\PdoContextTreeSink) {
             $sink->setRegionBoundaries($region_boundaries);
         }
-        if ($sink instanceof \Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink) {
+        if ($sink instanceof \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink) {
             $sink->setRegionBoundaries($region_boundaries);
         }
         $analyzer = new ContextAnalyzer();
@@ -530,7 +530,7 @@ final class MemoryLocationsCollector
         if ($module_registry_address !== null) {
             try {
                 $module_registry_pointer = new Pointer(
-                    \Reli\Lib\PhpInternals\Types\Zend\ZendArray::class,
+                    \Phossil\Lib\PhpInternals\Types\Zend\ZendArray::class,
                     $module_registry_address,
                     $zend_type_reader->sizeOf('zend_array'),
                 );
@@ -686,16 +686,16 @@ final class MemoryLocationsCollector
      * Build the symbol resolver used by FunctionPointerDetector.
      *
      * Routes through the autowired {@see ProcessPathResolver}, the same
-     * primitive {@see \Reli\Inspector\MemoryDump\DumpFileMemoryReader}
+     * primitive {@see \Phossil\Inspector\MemoryDump\DumpFileMemoryReader}
      * uses to look up paths recorded inside an rdump. Three cases shake
      * out from the same code path:
      *
      *  - Live target: the default
-     *    {@see \Reli\Lib\File\PathResolver\ContainerAwarePathResolver}
+     *    {@see \Phossil\Lib\File\PathResolver\ContainerAwarePathResolver}
      *    maps `/<path>` to `/proc/{pid}/root/<path>` (kernel-provided
      *    chroot view, follows mount namespaces correctly).
      *  - Offline rdump with `--dependency-root <dir>`:
-     *    {@see \Reli\Lib\File\PathResolver\MappedPathResolver} (set up
+     *    {@see \Phossil\Lib\File\PathResolver\MappedPathResolver} (set up
      *    by MemoryDumpReaderFactory) maps `/<path>` to `<dir>/<path>`,
      *    matching the coredump-reader convention.
      *  - Offline rdump without `--dependency-root`: same MappedPathResolver
@@ -742,7 +742,7 @@ final class MemoryLocationsCollector
      */
     private function probeProcessRoot(int $pid): string
     {
-        $sentinel = '/__reli_probe__';
+        $sentinel = '/__phossil_probe__';
         $resolved = $this->process_path_resolver->resolve($pid, $sentinel);
         if (str_ends_with($resolved, $sentinel)) {
             return substr($resolved, 0, -strlen($sentinel));
@@ -799,9 +799,9 @@ final class MemoryLocationsCollector
         TargetPhpSettings $target_php_settings,
         ZendTypeReader $zend_type_reader,
         ModulesContext $modules_context,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations $memory_locations,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations $chunk_memory_locations,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations $huge_memory_locations,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations $memory_locations,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations $chunk_memory_locations,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations $huge_memory_locations,
     ): void {
         if ($zend_type_reader->isPhpVersionLowerThan(ZendTypeReader::V85)) {
             return;

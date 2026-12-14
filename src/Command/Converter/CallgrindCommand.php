@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Converter;
+namespace Phossil\Command\Converter;
 
-use Reli\Converter\Callgrind\Profile;
-use Reli\Converter\TraceInputReader;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Converter\Callgrind\Profile;
+use Phossil\Converter\TraceInputReader;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class CallgrindCommand extends ReliCommand
+final class CallgrindCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -32,7 +32,7 @@ final class CallgrindCommand extends ReliCommand
     public function configure(): void
     {
         $this->setName('converter:callgrind')
-            ->setDescription('convert traces to the callgrind file format (auto-detects rbt or phpspy input)')
+            ->setDescription('convert traces to the callgrind file format (auto-detects magband or phpspy input)')
             ->addMemoryLimitOption()
         ;
     }

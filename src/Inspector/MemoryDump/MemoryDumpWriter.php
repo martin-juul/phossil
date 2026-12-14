@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
 
 final class MemoryDumpWriter
 {
-    private const MAGIC = "RDUMP\0\0\0";
+    private const MAGIC = "PDUMP\0\0\0";
     private const FORMAT_VERSION = 3;
 
     /**

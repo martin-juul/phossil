@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Tools\Rector;
+namespace Phossil\Tools\Rector;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr\ArrowFunction;

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpSpy;
+namespace Phossil\Lib\PhpSpy;
 
 final class PhpSpyFinder
 {
-    public const DEFAULT_INSTALL_PATH = '/.reli/bin/phpspy';
+    public const DEFAULT_INSTALL_PATH = '/.phossil/bin/phpspy';
 
     public function find(?string $explicit_path = null): string
     {
@@ -33,12 +33,12 @@ final class PhpSpyFinder
             return $env_path;
         }
 
-        // 3. ~/.reli/bin/phpspy
+        // 3. ~/.phossil/bin/phpspy
         $home = getenv('HOME');
         if ($home !== false && $home !== '') {
-            $reli_path = $home . self::DEFAULT_INSTALL_PATH;
-            if (is_executable($reli_path)) {
-                return $reli_path;
+            $phossil_path = $home . self::DEFAULT_INSTALL_PATH;
+            if (is_executable($phossil_path)) {
+                return $phossil_path;
             }
         }
 
@@ -60,7 +60,7 @@ final class PhpSpyFinder
         if ($home === false || $home === '') {
             throw new \RuntimeException('HOME environment variable is not set');
         }
-        return $home . '/.reli/bin';
+        return $home . '/.phossil/bin';
     }
 
     public static function getDefaultInstallPath(): string

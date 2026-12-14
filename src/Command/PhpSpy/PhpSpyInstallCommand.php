@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\PhpSpy;
+namespace Phossil\Command\PhpSpy;
 
-use Reli\Lib\PhpSpy\PhpSpyFinder;
-use Reli\Lib\PhpSpy\PhpSpyNotFoundException;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Lib\PhpSpy\PhpSpyFinder;
+use Phossil\Lib\PhpSpy\PhpSpyNotFoundException;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class PhpSpyInstallCommand extends ReliCommand
+final class PhpSpyInstallCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -51,7 +51,7 @@ final class PhpSpyInstallCommand extends ReliCommand
             'install-path',
             null,
             InputOption::VALUE_REQUIRED,
-            'install location (default: ~/.reli/bin/phpspy)'
+            'install location (default: ~/.phossil/bin/phpspy)'
         );
         $this->addOption(
             'phpspy-path',

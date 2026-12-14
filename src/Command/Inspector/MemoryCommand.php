@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,33 +11,33 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
-use Reli\Inspector\Output\MemoryOutput\MemoryOutputFactory;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\CollectedMemories;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\Result\RegionsSummary;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
-use Reli\ReliProfiler;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
+use Phossil\Inspector\Output\MemoryOutput\MemoryOutputFactory;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\CollectedMemories;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\Result\RegionsSummary;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\PhossilProfiler;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-use function Reli\Lib\Defer\defer;
+use function Phossil\Lib\Defer\defer;
 
-final class MemoryCommand extends ReliCommand
+final class MemoryCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -155,7 +155,7 @@ final class MemoryCommand extends ReliCommand
         // pays a one-time wall-clock cost over direct-write but cuts
         // target pause time, since SQL INSERT and CREATE INDEX run
         // after the target is resumed.
-        $tmp_base = tempnam(sys_get_temp_dir(), 'reli_mem_rmem_');
+        $tmp_base = tempnam(sys_get_temp_dir(), 'phossil_mem_rmem_');
         if ($tmp_base === false) {
             throw new \RuntimeException('Failed to create temporary file for rmem intermediate');
         }
@@ -197,18 +197,18 @@ final class MemoryCommand extends ReliCommand
      * Drive the binary streaming sink to completion. Returns the summary
      * passed to finalizeStreaming.
      *
-     * @param TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
+     * @param TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
      * @return array<int, array<string, mixed>>
      */
     private function collectBinary(
-        \Reli\Lib\Process\ProcessSpecifier $process_specifier,
+        \Phossil\Lib\Process\ProcessSpecifier $process_specifier,
         TargetPhpSettings $target_php_settings,
         int $eg_address,
         int $cg_address,
         ?int $bg_address,
-        \Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings $memory_profiler_settings,
-        \Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput $binary_output,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink $sink,
+        \Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings $memory_profiler_settings,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput $binary_output,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink $sink,
         ?int $module_registry_address = null,
         ?int $tsrm_ls_cache_address = null,
     ): array {
@@ -309,7 +309,7 @@ final class MemoryCommand extends ReliCommand
             ]
             + [
                 'php_version' => $target_php_settings->php_version,
-                'analyzer' => ReliProfiler::toolSignature(),
+                'analyzer' => PhossilProfiler::toolSignature(),
             ]
         ];
     }

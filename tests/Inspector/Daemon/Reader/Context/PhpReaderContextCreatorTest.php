@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Context;
+namespace Phossil\Inspector\Daemon\Reader\Context;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Inspector\Daemon\AutoContextRecovering;
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderControllerProtocol;
-use Reli\Inspector\Daemon\Reader\Worker\PhpReaderEntryPoint;
-use Reli\Inspector\Daemon\Reader\Worker\PhpReaderWorkerProtocol;
-use Reli\Lib\Amphp\ContextCreatorInterface;
-use Reli\Lib\Amphp\ContextInterface;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Daemon\AutoContextRecovering;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderControllerProtocol;
+use Phossil\Inspector\Daemon\Reader\Worker\PhpReaderEntryPoint;
+use Phossil\Inspector\Daemon\Reader\Worker\PhpReaderWorkerProtocol;
+use Phossil\Lib\Amphp\ContextCreatorInterface;
+use Phossil\Lib\Amphp\ContextInterface;
 
 class PhpReaderContextCreatorTest extends BaseTestCase
 {

@@ -24,7 +24,7 @@ current default and is not removed by this design — it is demoted from
 
 ## How we got here (the messy version)
 
-The current shape of memory analysis in Reli is the result of
+The current shape of memory analysis in Phossil is the result of
 several opportunistic decisions, not a single coherent design pass.
 Honesty about that path matters because the binary format proposal
 is specifically a *correction* of accumulated drift, and future
@@ -145,25 +145,25 @@ graph through a different interaction model:
      transport.
 
 2. **Interactive memory explorer** (unbuilt)
-   - Human-driven TUI. Equivalent of `rbt:explore` for memory
+   - Human-driven TUI. Equivalent of `magband:explore` for memory
      captures: open a capture, navigate classes / paths / cycles
      / SCCs / blame, jump by address, walk paths to root, switch
      view modes.
    - Needs sub-millisecond response per keystroke. The whole
      substrate must be reachable through random access without
      I/O on the cursor path.
-   - **Empirical evidence: `rbt:explore`.** The same pattern
+   - **Empirical evidence: `magband:explore`.** The same pattern
      (binary trace → mmap → in-memory walk → TUI) already exists
      for sampling profiler traces and the human UX impact is
      "tool-defining". Memory captures are a strictly more
-     interesting graph than rbt's call-stack tree, so the same
+     interesting graph than magband's call-stack tree, so the same
      pattern should produce a stronger result, not a weaker one.
 
 3. **Single-shot CLI query tool for AI / automation** (unbuilt)
-   - Equivalent of `rbt:analyze` for memory captures:
-     `reli mem:query top-classes capture.bin --top=20`,
-     `reli mem:query path-to-root capture.bin --node=12345`,
-     `reli mem:query cycles capture.bin`, etc. Each invocation
+   - Equivalent of `magband:analyze` for memory captures:
+     `phossil mem:query top-classes capture.bin --top=20`,
+     `phossil mem:query path-to-root capture.bin --node=12345`,
+     `phossil mem:query cycles capture.bin`, etc. Each invocation
      is single-shot, takes a focused set of options, dumps text.
    - Designed for AI agents (and shell automation) that prefer
      stateless CLI tools to either TUIs (no persistent state)
@@ -171,7 +171,7 @@ graph through a different interaction model:
      marshalling — too much friction per call).
    - **Empirical evidence: this entire optimisation session.**
      The session's analyze-and-report optimisation work was made
-     possible by `rbt:analyze` — every "what's hot", "what calls
+     possible by `magband:analyze` — every "what's hot", "what calls
      X", "what does Y call" was a one-line CLI invocation whose
      text output went straight into the conversation. Without
      it the AI would have been blind to the trace data. The
@@ -201,7 +201,7 @@ each surface is an independent layer on top.
 
 ### Trace data vs object-graph data: why SQL fits one and not the other
 
-The `rbt:analyze` / `rbt:explore` pair sits over a binary trace
+The `magband:analyze` / `magband:explore` pair sits over a binary trace
 format because trace data is fundamentally **time-ordered samples
 of a hierarchical call stack**. It would not be obviously wrong
 to put trace data in a SQL store — SQL handles tabular hierarchies
@@ -303,8 +303,8 @@ single primary format is what produces the cost picture below.
 
 ### Cost picture (measured 2026-04-11)
 
-Numbers from `analyze4.rbt` (1 run after dividing by 2; the trace
-accidentally captured 2 runs into the same DB) and `report12.rbt`:
+Numbers from `analyze4.magband` (1 run after dividing by 2; the trace
+accidentally captured 2 runs into the same DB) and `report12.magband`:
 
 | Phase | Wall (per run) | What dominates |
 | --- | --- | --- |
@@ -358,7 +358,7 @@ analyze ──▶ [primary intermediate (binary)] ──▶ report
 The binary format is the new primary intermediate. The SQLite output
 becomes a **secondary export target**:
 
-- Human ad-hoc inspection: `reli inspect:export-sqlite path.rmem` produces
+- Human ad-hoc inspection: `phossil inspect:export-sqlite path.rmem` produces
   a SQLite DB on demand. SQL is then available for arbitrary queries.
 - MySQL / PostgreSQL output (`PdoMemoryOutput` driver abstraction)
   remains as a separate output path. It does not move to binary, and
@@ -367,7 +367,7 @@ becomes a **secondary export target**:
 
 ### File format
 
-Working name: `*.rmem` (Reli Memory). Proposed layout:
+Working name: `*.rmem` (Phossil Memory). Proposed layout:
 
 ```
 +----------------------------------+
@@ -422,7 +422,7 @@ Design choices:
 
 - **Little-endian fixed**, with a flag bit in the header so a future
   big-endian reader can refuse cleanly. We do not bother making the
-  format byte-order independent; everywhere Reli is meaningfully used
+  format byte-order independent; everywhere Phossil is meaningfully used
   is little-endian.
 - **Fixed-width rows** wherever possible so the substrate loader can
   do `FFI::cast("Row[N]", $base + $offset)` and walk the resulting
@@ -546,7 +546,7 @@ Once Stage 2 is solid:
 
 ### Stage 4: SQLite as inspection-only export
 
-- `reli inspect:export-sqlite path.rmem` (new command). Reads the
+- `phossil inspect:export-sqlite path.rmem` (new command). Reads the
   binary format and writes a SQLite file with the schema we currently
   emit, for ad-hoc SQL inspection.
 - The existing `--format=sqlite` analyze path stays for users who

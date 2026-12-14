@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,30 +11,30 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader;
+namespace Phossil\Lib\PhpProcessReader;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\CDataByteReader;
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\File\FileReaderInterface;
-use Reli\Lib\File\PathResolver\ProcessPathResolver;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\RemoteProcessDereferencer;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\CDataByteReader;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\File\FileReaderInterface;
+use Phossil\Lib\File\PathResolver\ProcessPathResolver;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\RemoteProcessDereferencer;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class PhpTsrmLsCacheFinder
 {

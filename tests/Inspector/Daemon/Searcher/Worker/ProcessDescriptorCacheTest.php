@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Worker;
+namespace Phossil\Inspector\Daemon\Searcher\Worker;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Lib\PhpInternals\ZendTypeReader;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
 
 class ProcessDescriptorCacheTest extends BaseTestCase
 {

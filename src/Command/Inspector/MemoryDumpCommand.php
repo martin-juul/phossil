@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,27 +11,27 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\Settings\MemoryDumpSettings\MemoryDumpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\Settings\MemoryDumpSettings\MemoryDumpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-use function Reli\Lib\Defer\defer;
+use function Phossil\Lib\Defer\defer;
 
-final class MemoryDumpCommand extends ReliCommand
+final class MemoryDumpCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

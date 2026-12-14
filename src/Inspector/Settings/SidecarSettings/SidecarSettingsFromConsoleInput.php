@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\SidecarSettings;
+namespace Phossil\Inspector\Settings\SidecarSettings;
 
 use PhpCast\NullableCast;
-use Reli\Sidecar\Client\SocketPathResolver;
-use Reli\Inspector\Watch\HeapStats;
+use Phossil\Sidecar\Client\SocketPathResolver;
+use Phossil\Inspector\Watch\HeapStats;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -31,7 +31,7 @@ final class SidecarSettingsFromConsoleInput
                 's',
                 InputOption::VALUE_REQUIRED,
                 'Unix domain socket path'
-                . ' (default: $XDG_RUNTIME_DIR/reli/sidecar.sock)',
+                . ' (default: $XDG_RUNTIME_DIR/phossil/sidecar.sock)',
             )
             ->addOption(
                 'output-dir',

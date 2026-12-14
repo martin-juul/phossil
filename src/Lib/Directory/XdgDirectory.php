@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Directory;
+namespace Phossil\Lib\Directory;
 
-use Reli\ReliProfiler;
+use Phossil\PhossilProfiler;
 
 final class XdgDirectory
 {
@@ -26,9 +26,9 @@ final class XdgDirectory
     {
         $xdgConfigHome = self::getAbsoluteEnv('XDG_CONFIG_HOME');
         if ($xdgConfigHome !== null) {
-            return $xdgConfigHome . '/' . ReliProfiler::TOOL_NAME;
+            return $xdgConfigHome . '/' . PhossilProfiler::TOOL_NAME;
         }
-        return self::getHome() . '/.config/' . ReliProfiler::TOOL_NAME;
+        return self::getHome() . '/.config/' . PhossilProfiler::TOOL_NAME;
     }
 
     /** @throws HomeNotFoundException */
@@ -36,9 +36,9 @@ final class XdgDirectory
     {
         $xdgCacheHome = self::getAbsoluteEnv('XDG_CACHE_HOME');
         if ($xdgCacheHome !== null) {
-            return $xdgCacheHome . '/' . ReliProfiler::TOOL_NAME;
+            return $xdgCacheHome . '/' . PhossilProfiler::TOOL_NAME;
         }
-        return self::getHome() . '/.cache/' . ReliProfiler::TOOL_NAME;
+        return self::getHome() . '/.cache/' . PhossilProfiler::TOOL_NAME;
     }
 
     /** @throws HomeNotFoundException */
@@ -46,9 +46,9 @@ final class XdgDirectory
     {
         $xdgDataHome = self::getAbsoluteEnv('XDG_DATA_HOME');
         if ($xdgDataHome !== null) {
-            return $xdgDataHome . '/' . ReliProfiler::TOOL_NAME;
+            return $xdgDataHome . '/' . PhossilProfiler::TOOL_NAME;
         }
-        return self::getHome() . '/.local/share/' . ReliProfiler::TOOL_NAME;
+        return self::getHome() . '/.local/share/' . PhossilProfiler::TOOL_NAME;
     }
 
     /** @throws HomeNotFoundException */
@@ -56,16 +56,16 @@ final class XdgDirectory
     {
         $xdgStateHome = self::getAbsoluteEnv('XDG_STATE_HOME');
         if ($xdgStateHome !== null) {
-            return $xdgStateHome . '/' . ReliProfiler::TOOL_NAME;
+            return $xdgStateHome . '/' . PhossilProfiler::TOOL_NAME;
         }
-        return self::getHome() . '/.local/state/' . ReliProfiler::TOOL_NAME;
+        return self::getHome() . '/.local/state/' . PhossilProfiler::TOOL_NAME;
     }
 
     public static function getRuntimeDir(): ?string
     {
         $xdgRuntimeDir = self::getAbsoluteEnv('XDG_RUNTIME_DIR');
         if ($xdgRuntimeDir !== null) {
-            return $xdgRuntimeDir . '/' . ReliProfiler::TOOL_NAME;
+            return $xdgRuntimeDir . '/' . PhossilProfiler::TOOL_NAME;
         }
         return null;
     }
@@ -83,7 +83,7 @@ final class XdgDirectory
         }
         foreach (explode(':', $xdgConfigDirs) as $dir) {
             if (self::isAbsolutePath($dir)) {
-                $dirs[] = $dir . '/' . ReliProfiler::TOOL_NAME;
+                $dirs[] = $dir . '/' . PhossilProfiler::TOOL_NAME;
             }
         }
         return $dirs;
@@ -102,7 +102,7 @@ final class XdgDirectory
         }
         foreach (explode(':', $xdgDataDirs) as $dir) {
             if (self::isAbsolutePath($dir)) {
-                $dirs[] = $dir . '/' . ReliProfiler::TOOL_NAME;
+                $dirs[] = $dir . '/' . PhossilProfiler::TOOL_NAME;
             }
         }
         return $dirs;

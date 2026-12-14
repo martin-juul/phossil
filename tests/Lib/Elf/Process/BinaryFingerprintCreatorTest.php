@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Process;
+namespace Phossil\Lib\Elf\Process;
 
 use FFI;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\Lib\FFI\FFIHelper;
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMapInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMapInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 class BinaryFingerprintCreatorTest extends BaseTestCase
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendFileHandle;
-use Reli\Lib\PhpInternals\Types\Zend\ZendLlist;
-use Reli\Lib\PhpInternals\Types\Zend\ZendLlistElement;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MallocBufferMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StandardModuleContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendFileHandle;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendLlist;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendLlistElement;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MallocBufferMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StandardModuleContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Attribute the source buffers of currently-open compiled files.
@@ -70,7 +70,7 @@ final class EmitOpenFilesJob implements CollectorJob
         try {
             $this->walk($ctx);
         } catch (\Throwable $e) {
-            \Reli\Lib\Log\Log::debug(
+            \Phossil\Lib\Log\Log::debug(
                 'failed to walk CG(open_files)',
                 ['exception' => $e->getMessage()],
             );

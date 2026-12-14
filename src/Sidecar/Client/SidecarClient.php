@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Sidecar\Client;
+namespace Phossil\Sidecar\Client;
 
 /**
- * Lightweight client for communicating with the reli sidecar daemon.
+ * Lightweight client for communicating with the phossil sidecar daemon.
  *
  * This class requires no FFI and no heavy dependencies.
  * It is designed to be usable from within a PHP application's
@@ -22,12 +22,12 @@ namespace Reli\Sidecar\Client;
  *
  * Socket path resolution order:
  *   1. Constructor argument ($socket_path)
- *   2. RELI_SIDECAR_SOCKET environment variable
- *   3. $XDG_RUNTIME_DIR/reli/sidecar.sock (or throws if XDG_RUNTIME_DIR unset)
+ *   2. PHOSSIL_SIDECAR_SOCKET environment variable
+ *   3. $XDG_RUNTIME_DIR/phossil/sidecar.sock (or throws if XDG_RUNTIME_DIR unset)
  */
 final class SidecarClient
 {
-    public const ENV_SOCKET_PATH = 'RELI_SIDECAR_SOCKET';
+    public const ENV_SOCKET_PATH = 'PHOSSIL_SIDECAR_SOCKET';
 
     private string $socket_path;
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\CallTraceReader;
+namespace Phossil\Lib\PhpProcessReader\CallTraceReader;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\Opcodes\OpcodeV70;
-use Reli\Lib\PhpInternals\Types\Zend\Opline;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\Opcodes\OpcodeV70;
+use Phossil\Lib\PhpInternals\Types\Zend\Opline;
 
 class CallFrameTest extends BaseTestCase
 {

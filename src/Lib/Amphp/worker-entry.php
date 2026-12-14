@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -13,25 +13,25 @@ declare(strict_types=1);
 
 use Amp\Sync\Channel;
 use DI\ContainerBuilder;
-use Reli\Lib\Amphp\WorkerEntryPointInterface;
-use Reli\Lib\Amphp\MessageProtocolInterface;
-use Reli\Lib\Log\Log;
-use Reli\Lib\Log\StateCollector\StateCollector;
+use Phossil\Lib\Amphp\WorkerEntryPointInterface;
+use Phossil\Lib\Amphp\MessageProtocolInterface;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\Log\StateCollector\StateCollector;
 use Psr\Log\LoggerInterface;
 
 return function (Channel $channel) use ($argv): void {
-    // Inherit the reli parent's --memory-limit. ini_set() in the parent
-    // does not cross the proc_open boundary, so ReliCommand pushes the
-    // value through env (RELI_MEMORY_LIMIT) and we reapply it here at
+    // Inherit the phossil parent's --memory-limit. ini_set() in the parent
+    // does not cross the proc_open boundary, so PhossilCommand pushes the
+    // value through env (PHOSSIL_MEMORY_LIMIT) and we reapply it here at
     // worker startup. Without this, daemon-style readers keep the
     // bootstrap default and OOM independently of what the user passed
     // on the command line.
-    $worker_memory_limit = getenv('RELI_MEMORY_LIMIT');
+    $worker_memory_limit = getenv('PHOSSIL_MEMORY_LIMIT');
     if (is_string($worker_memory_limit) && $worker_memory_limit !== '') {
         ini_set('memory_limit', $worker_memory_limit);
     }
 
-    // Worker is spawned by reli's parent with exactly 4 argv entries; a
+    // Worker is spawned by phossil's parent with exactly 4 argv entries; a
     // mismatch means either the launcher contract changed or the worker
     // was invoked manually. Without this guard, the destructuring below
     // silently leaves entries as null and the container build then fails

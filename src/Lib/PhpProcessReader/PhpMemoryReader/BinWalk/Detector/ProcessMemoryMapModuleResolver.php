@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
 
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
 
 /**
  * {@see ModuleResolverInterface} backed by a {@see ProcessMemoryMap} —

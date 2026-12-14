@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Php;
+namespace Phossil\Lib\PhpInternals\Types\Php;
 
 use FFI\PhpInternals\pdo_column_data;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 final class PdoColumnData implements CDataDereferencable
 {

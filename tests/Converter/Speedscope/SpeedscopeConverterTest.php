@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter\Speedscope;
+namespace Phossil\Converter\Speedscope;
 
-use Reli\BaseTestCase;
-use Reli\Converter\ParsedCallFrame;
-use Reli\Converter\ParsedCallTrace;
-use Reli\Converter\Speedscope\Settings\SpeedscopeConverterSettings;
-use Reli\Converter\Speedscope\Settings\Utf8ErrorHandlingType;
+use Phossil\BaseTestCase;
+use Phossil\Converter\ParsedCallFrame;
+use Phossil\Converter\ParsedCallTrace;
+use Phossil\Converter\Speedscope\Settings\SpeedscopeConverterSettings;
+use Phossil\Converter\Speedscope\Settings\Utf8ErrorHandlingType;
 
 class SpeedscopeConverterTest extends BaseTestCase
 {
@@ -159,7 +159,7 @@ class SpeedscopeConverterTest extends BaseTestCase
     {
         $converter = new SpeedscopeConverter();
         $invalidUtf8 = "func_\x80";
-        $context = new \Reli\Converter\PhpSpyCompatibleDataContext(42);
+        $context = new \Phossil\Converter\PhpSpyCompatibleDataContext(42);
         $traces = [
             new ParsedCallTrace(
                 new ParsedCallFrame($invalidUtf8, '/a.php', 10, $context),

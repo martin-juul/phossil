@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\MemoryReader;
+namespace Phossil\Lib\Process\MemoryReader;
 
 use FFI;
 use FFI\CData;
-use Reli\Lib\FFI\CannotAllocateBufferException;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Process\ProcessNotFoundException;
+use Phossil\Lib\FFI\CannotAllocateBufferException;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Process\ProcessNotFoundException;
 
 final class MemoryReader implements MemoryReaderInterface
 {

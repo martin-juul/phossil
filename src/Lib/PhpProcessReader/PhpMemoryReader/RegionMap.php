@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
 
 /**
- * Snapshot of the address ranges reli observed at analyze time.
+ * Snapshot of the address ranges phossil observed at analyze time.
  *
  * One row per (kind, start_address) tuple from the four region kinds the
  * collector tracks: ZendMM chunks, huge allocations, VM stacks,

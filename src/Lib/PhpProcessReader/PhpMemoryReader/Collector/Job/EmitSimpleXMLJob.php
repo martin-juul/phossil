@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\C\RawString;
-use Reli\Lib\PhpInternals\Types\Zend\PhpSxeObject;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\SimpleXmlInternalMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\SimpleXmlInternalContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\C\RawString;
+use Phossil\Lib\PhpInternals\Types\Zend\PhpSxeObject;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\SimpleXmlInternalMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\SimpleXmlInternalContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Tier 1 SimpleXML support: attribute the emalloc'd ancillary blocks

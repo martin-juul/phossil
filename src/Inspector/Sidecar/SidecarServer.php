@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Sidecar;
+namespace Phossil\Inspector\Sidecar;
 
-use Reli\Inspector\Sidecar\Protocol\SidecarRequest;
-use Reli\Inspector\Sidecar\Protocol\SidecarResponse;
-use Reli\Lib\Log\Log;
+use Phossil\Inspector\Sidecar\Protocol\SidecarRequest;
+use Phossil\Inspector\Sidecar\Protocol\SidecarResponse;
+use Phossil\Lib\Log\Log;
 use Symfony\Component\Console\Output\OutputInterface;
 
 final class SidecarServer

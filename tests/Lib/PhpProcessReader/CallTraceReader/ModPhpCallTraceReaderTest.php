@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,35 +11,35 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\CallTraceReader;
+namespace Phossil\Lib\PhpProcessReader\CallTraceReader;
 
 use PHPUnit\Framework\Attributes\Group;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\LinkMapLoader;
-use Reli\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\File\CatFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\PhpInternals\Opcodes\OpcodeFactory;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpSymbolReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
-use Reli\Lib\PhpProcessReader\TsrmGlobalsResolver;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\LinkMapLoader;
+use Phossil\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\File\CatFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\PhpInternals\Opcodes\OpcodeFactory;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpSymbolReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
+use Phossil\Lib\PhpProcessReader\TsrmGlobalsResolver;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\TargetPhpVmProvider;
 
 #[Group('mod_php')]
 #[RunTestsInSeparateProcesses]
@@ -104,7 +104,7 @@ class ModPhpCallTraceReaderTest extends BaseTestCase
         );
 
         $binary_analysis_cache = new BinaryAnalysisCache(
-            sys_get_temp_dir() . '/reli-test-' . uniqid()
+            sys_get_temp_dir() . '/phossil-test-' . uniqid()
         );
         $process_memory_map_creator = ProcessMemoryMapCreator::create();
         $php_symbol_reader_creator = new PhpSymbolReaderCreator(

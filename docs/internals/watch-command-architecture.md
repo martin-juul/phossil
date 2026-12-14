@@ -202,12 +202,12 @@ the existing `--action` behavior is unchanged.
 
 ### Continuous Tracing (TraceSession)
 
-`TraceSession` manages the lifecycle of `.rbt` trace recording:
+`TraceSession` manages the lifecycle of `.magband` trace recording:
 
 ```
 ContinuousTraceAction (on-enter) → TraceSession.start()
 Poll loop: if session.isActive() → session.recordSample(call_trace)
-StopTraceAction (on-exit) → TraceSession.stop() → finalize .rbt
+StopTraceAction (on-exit) → TraceSession.stop() → finalize .magband
 ```
 
 **Dynamic poll interval:** When trace session is active, the poll loop
@@ -316,7 +316,7 @@ Controller handles global max-triggers counter.
 |---------|---------------|--------|
 | Trigger evaluation | WatchCommand poll loop | Worker poll loop |
 | State tracking (enter/exit) | TriggerStateTracker in command | TriggerStateTracker in worker |
-| Continuous trace (stateful) | TraceSession in command | TraceSession in worker (local .rbt) |
+| Continuous trace (stateful) | TraceSession in command | TraceSession in worker (local .magband) |
 | One-shot on-enter/on-exit (log, exec) | Direct execution | Worker sends message → controller executes |
 | Regular actions with cooldown | Direct execution | Worker sends trigger → controller executes |
 

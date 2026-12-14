@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Context;
+namespace Phossil\Inspector\Daemon\Searcher\Context;
 
-use Reli\Inspector\Daemon\AutoContextRecovering;
-use Reli\Inspector\Daemon\Searcher\Controller\PhpSearcherController;
-use Reli\Inspector\Daemon\Searcher\Controller\PhpSearcherControllerInterface;
-use Reli\Inspector\Daemon\Searcher\Controller\PhpSearcherControllerProtocol;
-use Reli\Inspector\Daemon\Searcher\Worker\PhpSearcherWorkerProtocol;
-use Reli\Inspector\Daemon\Searcher\Worker\PhpSearcherEntryPoint;
-use Reli\Lib\Amphp\ContextCreatorInterface;
+use Phossil\Inspector\Daemon\AutoContextRecovering;
+use Phossil\Inspector\Daemon\Searcher\Controller\PhpSearcherController;
+use Phossil\Inspector\Daemon\Searcher\Controller\PhpSearcherControllerInterface;
+use Phossil\Inspector\Daemon\Searcher\Controller\PhpSearcherControllerProtocol;
+use Phossil\Inspector\Daemon\Searcher\Worker\PhpSearcherWorkerProtocol;
+use Phossil\Inspector\Daemon\Searcher\Worker\PhpSearcherEntryPoint;
+use Phossil\Lib\Amphp\ContextCreatorInterface;
 
 final class PhpSearcherContextCreator
 {

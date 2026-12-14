@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
 
 class CycleClusterPassTest extends BaseTestCase
 {
@@ -24,7 +24,7 @@ class CycleClusterPassTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->db_path = tempnam(sys_get_temp_dir(), 'reli_cycle_test_') . '.db';
+        $this->db_path = tempnam(sys_get_temp_dir(), 'phossil_cycle_test_') . '.db';
     }
 
     protected function tearDown(): void

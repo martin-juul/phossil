@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Log\StateCollector;
+namespace Phossil\Lib\Log\StateCollector;
 
-use Reli\Lib\Log\Log;
+use Phossil\Lib\Log\Log;
 
 use function debug_backtrace;
 

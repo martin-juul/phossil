@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,29 +11,29 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\CallTraceReader;
+namespace Phossil\Lib\PhpProcessReader\CallTraceReader;
 
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\Opcodes\OpcodeFactory;
-use Reli\Lib\PhpInternals\Types\C\RawDouble;
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\PhpInternals\Types\Zend\Opline;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecuteData;
-use Reli\Lib\PhpInternals\Types\Zend\ZendFunction;
-use Reli\Lib\PhpInternals\Types\Zend\ZendOp;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\Process\MemoryReader\BufferedMemoryReader;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\FieldReader;
-use Reli\Lib\Process\Pointer\LazyDereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\RemoteProcessDereferencer;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\Opcodes\OpcodeFactory;
+use Phossil\Lib\PhpInternals\Types\C\RawDouble;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\PhpInternals\Types\Zend\Opline;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecuteData;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendFunction;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendOp;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\Process\MemoryReader\BufferedMemoryReader;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\FieldReader;
+use Phossil\Lib\Process\Pointer\LazyDereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\RemoteProcessDereferencer;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class CallTraceReader
 {

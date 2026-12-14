@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
-use Reli\Tools\Rector\DowngradeConstVisibilityToPhp70Rector;
-use Reli\Tools\Rector\DowngradeNullableTypeToPhp70Rector;
-use Reli\Tools\Rector\DowngradeVoidReturnToPhp70Rector;
+use Phossil\Tools\Rector\DowngradeConstVisibilityToPhp70Rector;
+use Phossil\Tools\Rector\DowngradeNullableTypeToPhp70Rector;
+use Phossil\Tools\Rector\DowngradeVoidReturnToPhp70Rector;
 
 /*
  * Downgrade the bundled sidecar-client tree to PHP 7.0 syntax.
@@ -27,7 +27,7 @@ use Reli\Tools\Rector\DowngradeVoidReturnToPhp70Rector;
  * is downgraded so users on legacy PHP can still embed the client.
  *
  * Why PHP 7.0:
- *   reli-prof itself supports profiling targets v70..v85, so the
+ *   phossil itself supports profiling targets v70..v85, so the
  *   client floor matches the profiler floor for symmetry.
  *
  * Pipeline of transformations:

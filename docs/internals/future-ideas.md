@@ -1,10 +1,10 @@
-# Future-work ideas for reli
+# Future-work ideas for phossil
 
 Notes from a long discussion that came out of the comparison-page
 work. This is a mix of:
 
-- **Bugs found** — concrete things to fix in current reli.
-- **Design ideas** — new features that would extend reli's
+- **Bugs found** — concrete things to fix in current phossil.
+- **Design ideas** — new features that would extend phossil's
   reach. These are *not* committed roadmap items; they're
   speculation we want a record of so they don't get lost.
 
@@ -16,7 +16,7 @@ specification.
 ### Frame identity via `op_array` pointer + post-hoc resolution
 
 A more thorough fix for the FFI exception below — and a generally
-useful property — is to make rbt's frame identity the
+useful property — is to make magband's frame identity the
 `op_array` pointer (PHP's stable per-function-definition handle)
 rather than the resolved function name. Sketch:
 
@@ -30,7 +30,7 @@ rather than the resolved function name. Sketch:
 - A subsequent sample that *does* read the name successfully
   populates the dictionary. The earlier unresolved frames
   retroactively pick up the name through the shared key.
-- `rbt:analyze` does a final post-process pass: any op_array still
+- `magband:analyze` does a final post-process pass: any op_array still
   unresolved at end of trace gets a synthetic
   `<unresolved@0xABC>` placeholder, which is at least
   identifiable in the report.
@@ -48,7 +48,7 @@ Properties this gives:
 
 Caveats:
 
-- rbt format-version bump is needed; old `.rbt` files don't carry
+- magband format-version bump is needed; old `.magband` files don't carry
   op_array pointers.
 - `TraceCache` key changes from function-name to
   op_array-pointer; small refactor.
@@ -67,7 +67,7 @@ production target.
 
 ### `FFI\ParserException: Negative array index` on fast-moving targets
 
-Reproducer: attach reli's `inspector:trace` to a target that's
+Reproducer: attach phossil's `inspector:trace` to a target that's
 churning through diverse zend_string objects (e.g. a Laravel
 route handling 2000 requests in a tight loop). Roughly 1 in 5
 runs:
@@ -108,7 +108,7 @@ defence-in-depth fallback.
 
 ### Cache invalidation tied to `sapi_globals` timestamp
 
-reli's `TraceCache` keys on a sapi_globals timestamp to detect
+phossil's `TraceCache` keys on a sapi_globals timestamp to detect
 "new request started" and invalidate stale entries. Limitations
 of the polling approach:
 
@@ -125,13 +125,13 @@ explicit `php_request_startup` / `php_request_shutdown` events.
 With ptrace alone there's no good way; with eBPF uprobes (see
 below) it's a single hook.
 
-## Design ideas: eBPF-augmented reli
+## Design ideas: eBPF-augmented phossil
 
-reli is currently strict about "no extension in the target". The
+phossil is currently strict about "no extension in the target". The
 purest external-only mechanism we have is `process_vm_readv` +
 ptrace. eBPF uprobes are a *second* purely-external mechanism
 (kernel sets a breakpoint at a userspace symbol; the eBPF
-program runs in kernel context; reli reads from a perf ring
+program runs in kernel context; phossil reads from a perf ring
 buffer). The key property: **target binary needs no
 modification, no extension load, no recompilation**.
 
@@ -178,14 +178,14 @@ In rough order of (value × ease):
    capture the arg of interest.
 5. **Statistical allocation profiling (Datadog category B1)** —
    uprobe Zend memory allocator entry, sample every N MB
-   allocated, push perf event to reli for aggregation. Adds
-   reli to category B1 (allocation flow) without giving up the
+   allocated, push perf event to phossil for aggregation. Adds
+   phossil to category B1 (allocation flow) without giving up the
    "no extension" stance.
 
 ### Hooks we considered but ruled out
 
 - **`zend_string_init_*` / `zend_string_release_*`.** Could in
-  principle let reli know when a `zend_string` is being
+  principle let phossil know when a `zend_string` is being
   re-initialised, side-stepping the FFI corrupt-read race. But
   PHP creates strings constantly — every variable name, every
   literal, every string-op result — so the event volume is many
@@ -197,7 +197,7 @@ In rough order of (value × ease):
   the underlying race; we don't need the string-lifecycle
   uprobes.
 
-### What this would cost reli
+### What this would cost phossil
 
 - A new `CAP_BPF` (or `CAP_SYS_ADMIN`) requirement on top of
   the current `CAP_SYS_PTRACE`.
@@ -242,7 +242,7 @@ short-lived events.
 
 We considered (briefly, mostly for fun) using `process_vm_writev`
 + ptrace to inject a small shellcode that calls
-`zend_mm_set_custom_handlers` from outside, giving reli the
+`zend_mm_set_custom_handlers` from outside, giving phossil the
 allocation hooks it would need without an extension or eBPF.
 
 Technically possible. Operationally indistinguishable from
@@ -256,12 +256,12 @@ sharp edges.
 
 phpspy's per-frame `process_vm_readv` syscall pattern means
 sustained sample rate falls off with stack depth (in our bench:
-~230 samples/s sustainable at depth=200, vs. reli's ~700+). reli
+~230 samples/s sustainable at depth=200, vs. phossil's ~700+). phossil
 takes a different approach — single bulk read of the VM stack
 region, then walk in user space — which doesn't have that
 depth dependency. The implementation is small enough that
 contributing the same pattern back to phpspy upstream is
 plausible.
 
-Worth proposing rather than treating as a reli-only advantage.
-A faster phpspy is also good for the ecosystem reli sits in.
+Worth proposing rather than treating as a phossil-only advantage.
+A faster phpspy is also good for the ecosystem phossil sits in.

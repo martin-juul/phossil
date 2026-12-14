@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Searcher;
+namespace Phossil\Inspector\Watch\Daemon\Searcher;
 
-use Reli\Inspector\Daemon\Searcher\Worker\ProcessDescriptorCache;
-use Reli\Inspector\Daemon\Searcher\Worker\ProcessDescriptorRetriever;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Daemon\Searcher\Worker\ProcessDescriptorCache;
+use Phossil\Inspector\Daemon\Searcher\Worker\ProcessDescriptorRetriever;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 /**
  * Retrieves WatchTargetDescriptor (with CG address) for watch daemon.

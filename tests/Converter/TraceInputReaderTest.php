@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter;
+namespace Phossil\Converter;
 
-use Reli\BaseTestCase;
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
+use Phossil\BaseTestCase;
+use Phossil\Converter\Magband\MagbandWriter;
 
 final class TraceInputReaderTest extends BaseTestCase
 {
@@ -35,33 +35,33 @@ final class TraceInputReaderTest extends BaseTestCase
         $this->assertNull($reader->getBinaryReader());
     }
 
-    public function testReadRbt(): void
+    public function testReadMagband(): void
     {
-        $rbt_stream = fopen('php://memory', 'r+');
-        assert($rbt_stream !== false);
-        $writer = new BinaryTraceWriter($rbt_stream, 10000);
+        $magband_stream = fopen('php://memory', 'r+');
+        assert($magband_stream !== false);
+        $writer = new MagbandWriter($magband_stream, 10000);
         $writer->writeHeader();
         $writer->writeTrace(new ParsedCallTrace(
             new ParsedCallFrame('func', '/file.php', 1),
         ));
         $writer->writeSegmentEnd();
-        rewind($rbt_stream);
+        rewind($magband_stream);
 
         $reader = new TraceInputReader();
-        $results = iterator_to_array($reader->read($rbt_stream));
-        fclose($rbt_stream);
+        $results = iterator_to_array($reader->read($magband_stream));
+        fclose($magband_stream);
 
         $this->assertCount(1, $results);
         $this->assertSame('func', $results[0]->call_frames[0]->function_name);
         $this->assertNotNull($reader->getBinaryReader());
     }
 
-    public function testReadGzippedRbt(): void
+    public function testReadGzippedMagband(): void
     {
-        // Create raw rbt
+        // Create raw magband
         $raw_stream = fopen('php://memory', 'r+');
         assert($raw_stream !== false);
-        $writer = new BinaryTraceWriter($raw_stream, 10000);
+        $writer = new MagbandWriter($raw_stream, 10000);
         $writer->writeHeader();
         $writer->writeTrace(new ParsedCallTrace(
             new ParsedCallFrame('func', '/file.php', 1),

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Action;
+namespace Phossil\Inspector\Watch\Action;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 class LogActionTest extends TestCase
 {
@@ -62,7 +62,7 @@ class LogActionTest extends TestCase
 
     public function testToFile(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_log_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_log_test_');
         $this->assertNotFalse($path);
 
         $action = LogAction::toFile($path);

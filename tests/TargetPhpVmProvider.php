@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli;
+namespace Phossil;
 
-use Reli\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
 
 class TargetPhpVmProvider
 {
@@ -62,7 +62,7 @@ class TargetPhpVmProvider
 
     private static function getFilteredVersions(array $versions): array
     {
-        $targets = getenv('RELI_TEST_PHP_TARGETS');
+        $targets = getenv('PHOSSIL_TEST_PHP_TARGETS');
         if ($targets === false || $targets === '') {
             return $versions;
         }
@@ -180,9 +180,9 @@ class TargetPhpVmProvider
         array &$pipes,
         string $extra_php_ini = '',
     ) {
-        $tmp_file = tempnam('/tmp/reli-test', 'reli-prof-test');
-        $pid_writer = tempnam('/tmp/reli-test', 'reli-prof-test-pid-writer');
-        $pid_file = tempnam('/tmp/reli-test', 'reli-prof-test-pid');
+        $tmp_file = tempnam('/tmp/phossil-test', 'phossil-test');
+        $pid_writer = tempnam('/tmp/phossil-test', 'phossil-test-pid-writer');
+        $pid_file = tempnam('/tmp/phossil-test', 'phossil-test-pid');
 
         chmod($tmp_file, 0777);
         chmod($pid_writer, 0777);
@@ -217,7 +217,7 @@ class TargetPhpVmProvider
                 $tmp_file => '/source',
                 $pid_writer => '/pid-writer',
                 $pid_file => '/target-pid',
-                '/tmp/reli-test' => '/tmp/reli-test',
+                '/tmp/phossil-test' => '/tmp/phossil-test',
             ],
         );
         [$pid_written, $seen] = self::waitForMarkerLine($pipes[1], 'pid written');
@@ -231,8 +231,8 @@ class TargetPhpVmProvider
         string $script,
         array &$pipes,
     ) {
-        $tmp_file = tempnam('/tmp/reli-test', 'reli-prof-test');
-        $pid_file = tempnam('/tmp/reli-test', 'reli-prof-test-pid');
+        $tmp_file = tempnam('/tmp/phossil-test', 'phossil-test');
+        $pid_file = tempnam('/tmp/phossil-test', 'phossil-test-pid');
 
         chmod($tmp_file, 0777);
         chmod($pid_file, 0777);
@@ -262,7 +262,7 @@ class TargetPhpVmProvider
             [
                 $tmp_file => '/source',
                 $pid_file => '/target-pid',
-                '/tmp/reli-test' => '/tmp/reli-test',
+                '/tmp/phossil-test' => '/tmp/phossil-test',
             ],
         );
         [$pid_written, $seen] = self::waitForMarkerLine($pipes[1], 'pid written');
@@ -285,7 +285,7 @@ class TargetPhpVmProvider
         string $script,
         array &$pipes,
     ) {
-        $tmp_dir = '/tmp/reli-test/modphp-' . uniqid();
+        $tmp_dir = '/tmp/phossil-test/modphp-' . uniqid();
         mkdir($tmp_dir, 0777, true);
 
         $script_file = $tmp_dir . '/index.php';
@@ -329,7 +329,7 @@ class TargetPhpVmProvider
             '-i',
             '-v', "$script_file:/var/www/html/index.php:ro",
             '-v', "$tmp_dir:/tmp/modphp-workdir:rw",
-            '-v', '/tmp/reli-test:/tmp/reli-test:rw',
+            '-v', '/tmp/phossil-test:/tmp/phossil-test:rw',
             '--entrypoint', 'sh',
             $docker_image_name,
             '-c',

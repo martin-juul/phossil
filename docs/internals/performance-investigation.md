@@ -1,6 +1,6 @@
 # Sampling Profiler Performance Investigation
 
-Performance investigation of reli-prof's sampling profiler (`inspector:trace`), benchmarked against phpspy.
+Performance investigation of phossil's sampling profiler (`inspector:trace`), benchmarked against phpspy.
 
 ## Environment
 
@@ -12,7 +12,7 @@ Performance investigation of reli-prof's sampling profiler (`inspector:trace`), 
 
 ### Comparison with phpspy (default 10ms interval, 10 seconds)
 
-| Metric | reli (before) | reli (after) | phpspy |
+| Metric | phossil (before) | phossil (after) | phpspy |
 |--------|:---:|:---:|:---:|
 | CPU% (depth=4) | 7% | 3% | 1% |
 | CPU% (depth=70) | 14% | 9% | 4% |
@@ -24,7 +24,7 @@ Performance investigation of reli-prof's sampling profiler (`inspector:trace`), 
 
 ### Impact on Target Process
 
-Both reli and phpspy show zero measurable impact on the target process CPU (1000 ticks/10s, no deviation).
+Both phossil and phpspy show zero measurable impact on the target process CPU (1000 ticks/10s, no deviation).
 
 ## Improvements Made
 
@@ -107,7 +107,7 @@ Collapses 6 levels of virtual dispatch (Loop → ExitOnException → Retry → K
 | walkStack | 19ms | 20us | 19% | prev_execute_data traversal (process_vm_readv) |
 | buildFrames | 44ms | 46us | 45% | Frame metadata reading + CallFrame construction |
 
-### Self-profiling with reli (306 active samples, sleep excluded)
+### Self-profiling with phossil (306 active samples, sleep excluded)
 
 | Function | Exclusive % | Category |
 |----------|:---:|----------|
@@ -124,11 +124,11 @@ Note: `is_null()` is compiled to the same opcode as `=== null` in PHP 8.4, so re
 ### Behavior at Different Stack Depths
 
 As stack depth increases:
-- **reli's sys time approaches phpspy's** — TraceCache eliminates metadata readv calls effectively
-- **reli's user time grows linearly** — PHP method dispatch, object creation, and TraceCache lookups scale with depth
+- **phossil's sys time approaches phpspy's** — TraceCache eliminates metadata readv calls effectively
+- **phossil's user time grows linearly** — PHP method dispatch, object creation, and TraceCache lookups scale with depth
 - **phpspy's sys grows with depth** but user stays nearly flat — C struct operations are negligible
 
-At depth=70: reli sys=0.19s vs phpspy sys=0.28s — **reli actually wins on kernel time** thanks to TraceCache. The entire gap is in user time (0.78s vs 0.12s).
+At depth=70: phossil sys=0.19s vs phpspy sys=0.28s — **phossil actually wins on kernel time** thanks to TraceCache. The entire gap is in user time (0.78s vs 0.12s).
 
 ### Fundamental Constraints of the PHP + FFI Architecture
 
@@ -139,6 +139,6 @@ At depth=70: reli sys=0.19s vs phpspy sys=0.28s — **reli actually wins on kern
 - `__get` cost is only ~2.5% of total — not a bottleneck either
 - The real cost is distributed across many small PHP operations that individually are cheap but accumulate at high depth
 
-### Constraint on Self-profiling reli with reli
+### Constraint on Self-profiling phossil with phossil
 
-When profiling a process that calls `process_vm_readv` at high frequency, the profiler's own `process_vm_readv` calls contend for the kernel's `mm_struct` lock, causing extreme sample loss (normal: 4,300 samples/5s → against readv-spamming process: 1-21 samples/5s). Profiling reli running at the normal 10ms interval works fine (4,300 samples/5s).
+When profiling a process that calls `process_vm_readv` at high frequency, the profiler's own `process_vm_readv` calls contend for the kernel's `mm_struct` lock, causing extreme sample loss (normal: 4,300 samples/5s → against readv-spamming process: 1-21 samples/5s). Profiling phossil running at the normal 10ms interval works fine (4,300 samples/5s).

@@ -445,7 +445,7 @@ function camelCase(string $name): string
 
 function generateLayoutClass(string $version, string $class_name, array $constants): string
 {
-    $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+    $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
     $lines = [];
     $lines[] = '<?php';
     $lines[] = '';
@@ -477,7 +477,7 @@ function generateLayoutClass(string $version, string $class_name, array $constan
  */
 function generateFastPathReaderClass(string $version, array $all_offsets): string
 {
-    $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+    $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
     $zval = $all_offsets['Zval'] ?? [];
     $bucket = $all_offsets['Bucket'] ?? [];
     $arr = $all_offsets['ZendArray'] ?? [];
@@ -539,8 +539,8 @@ function generateFastPathReaderClass(string $version, array $all_offsets): strin
     $lines[] = '';
     $lines[] = "namespace {$ns};";
     $lines[] = '';
-    $lines[] = 'use Reli\Inspector\MemoryDump\FastPath\FastPathReader as FastPathReaderInterface;';
-    $lines[] = 'use Reli\Inspector\MemoryDump\FastPath\RegionByteProvider;';
+    $lines[] = 'use Phossil\Inspector\MemoryDump\FastPath\FastPathReader as FastPathReaderInterface;';
+    $lines[] = 'use Phossil\Inspector\MemoryDump\FastPath\RegionByteProvider;';
     $lines[] = '';
     // PossiblyInvalidArrayAccess on unpack(...)[1]: regionFor($address, $size)
     // guarantees the buffer covers the field about to be read; the |false
@@ -689,7 +689,7 @@ function genMethod(string $name, int $struct_size, string $read_type, int $offse
  */
 function generateReaderFunctions(string $version, string $class_name, array $constants, array $methods): string
 {
-    $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+    $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
     $prefix = strtolower($class_name);
 
     $lines = [];

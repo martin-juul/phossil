@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\BucketDetector;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetection;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\BucketDetector;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetection;
 
 /**
  * Integration cover for the detector pipeline running inside the
@@ -101,7 +101,7 @@ class PeriodicityDetectorWithDetectorsTest extends BaseTestCase
         // Synthetic detectors: one always returns LOW, one always
         // returns HIGH. Ensure the HIGH wins regardless of registration
         // order.
-        $low = new class implements \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector {
+        $low = new class implements \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector {
             public function name(): string
             {
                 return 'low';
@@ -110,12 +110,12 @@ class PeriodicityDetectorWithDetectorsTest extends BaseTestCase
             public function detect(
                 string $fingerprint,
                 int $bin_size,
-                ?\Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext $context = null,
+                ?\Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext $context = null,
             ): ?ShapeDetection {
                 return new ShapeDetection('low_match', ShapeDetection::CONFIDENCE_LOW);
             }
         };
-        $high = new class implements \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector {
+        $high = new class implements \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\ShapeDetector {
             public function name(): string
             {
                 return 'high';
@@ -124,7 +124,7 @@ class PeriodicityDetectorWithDetectorsTest extends BaseTestCase
             public function detect(
                 string $fingerprint,
                 int $bin_size,
-                ?\Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext $context = null,
+                ?\Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector\DetectorContext $context = null,
             ): ?ShapeDetection {
                 return new ShapeDetection('high_match', ShapeDetection::CONFIDENCE_HIGH);
             }

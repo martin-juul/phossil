@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Phar;
+namespace Phossil\Lib\PhpInternals\Types\Phar;
 
 use FFI\PhpInternals\phar_entry_info;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * View of ext/phar's per-entry struct (`phar_entry_info`). The whole

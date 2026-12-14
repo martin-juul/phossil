@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\MemoryProfilerSettings;
+namespace Phossil\Inspector\Settings\MemoryProfilerSettings;
 
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 use Symfony\Component\Console\Input\InputInterface;
 
 class MemoryProfilerSettingsFromConsoleInputTest extends BaseTestCase

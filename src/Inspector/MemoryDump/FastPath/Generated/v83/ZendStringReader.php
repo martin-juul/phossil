@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v83;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v83;
 
 function zendstring_gc_refcount(string $buf, int $off): int
 {

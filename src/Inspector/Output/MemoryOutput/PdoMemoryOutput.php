@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,30 +11,30 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput;
+namespace Phossil\Inspector\Output\MemoryOutput;
 
 use PhpCast\Cast;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\PdoDriverInterface;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\CellTooLargeException;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\Format as SqliteRawFormat;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\IntegerIndexMerger;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\OverflowNotSupportedException;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\ParallelIndexBuilder;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\Reader as SqliteRawReader;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\SharedMmapPlan;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\SharedMmapTableWriter;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\SortRunReader;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\SortRunWriter;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\SqliteFileMaintainer;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\TableMerger;
-use Reli\Inspector\Output\MemoryOutput\SqliteRaw\Writer as SqliteRawWriter;
-use Reli\Lib\File\LibcFileWriter;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\PdoContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\PdoDriverInterface;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\CellTooLargeException;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\Format as SqliteRawFormat;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\IntegerIndexMerger;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\OverflowNotSupportedException;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\ParallelIndexBuilder;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\Reader as SqliteRawReader;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\SharedMmapPlan;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\SharedMmapTableWriter;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\SortRunReader;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\SortRunWriter;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\SqliteFileMaintainer;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\TableMerger;
+use Phossil\Inspector\Output\MemoryOutput\SqliteRaw\Writer as SqliteRawWriter;
+use Phossil\Lib\File\LibcFileWriter;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ContextAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\PdoContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
 
 /**
  * PDO-driven memory output (sqlite3 / mysql / postgresql).
@@ -192,7 +192,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
     /**
      * True if the SQLite output already carries a `runs` table with
      * at least one row, i.e. this is a re-ingest into an
-     * already-populated reli DB rather than a fresh first capture.
+     * already-populated phossil DB rather than a fresh first capture.
      * Used by {@see ingestFromRmem} to route multi-run captures away
      * from the parallel paths that overwrite table rootpages.
      */
@@ -227,7 +227,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
 
     private static function sharedMmapIngestEnabled(): bool
     {
-        return getenv('RELI_SHARED_MMAP_INGEST') === '1';
+        return getenv('PHOSSIL_SHARED_MMAP_INGEST') === '1';
     }
 
     /**
@@ -348,7 +348,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
 
         $shard_paths = [];
         for ($i = 0; $i < $worker_count; $i++) {
-            $base = tempnam(sys_get_temp_dir(), "reli_shard_{$i}_");
+            $base = tempnam(sys_get_temp_dir(), "phossil_shard_{$i}_");
             if ($base === false) {
                 $this->cleanupShards($shard_paths);
                 throw new \RuntimeException('Failed to create temporary file for shard');
@@ -455,7 +455,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      * (mid-fork overflow that the dict-only pre-flight missed) also
      * surfaces as a fatal RuntimeException.
      *
-     * **Experimental, gated by `RELI_SHARED_MMAP_INGEST=1`.** Not
+     * **Experimental, gated by `PHOSSIL_SHARED_MMAP_INGEST=1`.** Not
      * the default yet. On a fatal failure after the commit point,
      * the output DB will be left in an incomplete state — the
      * file's data tables may be partially populated with no
@@ -483,7 +483,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
             );
         }
         $worker_count = $worker_count ?? $this->defaultWorkerCount();
-        $log_phases = getenv('RELI_SHARED_MMAP_PHASES') === '1';
+        $log_phases = getenv('PHOSSIL_SHARED_MMAP_PHASES') === '1';
         $phase_t = microtime(true);
         $phase = static function (string $label) use (&$phase_t, $log_phases): void {
             if (!$log_phases) {
@@ -673,12 +673,12 @@ final class PdoMemoryOutput implements MemoryOutputInterface
                 // overflow the inline payload limit even when each
                 // individual string fits. The target DB has been
                 // mutated; we can't fall back. Surface as fatal so
-                // the user knows to disable RELI_SHARED_MMAP_INGEST.
+                // the user knows to disable PHOSSIL_SHARED_MMAP_INGEST.
                 throw new \RuntimeException(
                     'shared-mmap ingest: a row exceeded the inline payload '
                     . 'limit at runtime; the output DB is incomplete. '
                     . 'Delete the output file and retry without '
-                    . 'RELI_SHARED_MMAP_INGEST — the parallel-shard path '
+                    . 'PHOSSIL_SHARED_MMAP_INGEST — the parallel-shard path '
                     . 'tolerates large rows via overflow chains.'
                 );
             }
@@ -686,7 +686,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
                 throw new \RuntimeException(
                     'shared-mmap ingest: one or more workers exited non-zero; '
                     . 'the output DB is incomplete. Delete the output file '
-                    . 'and retry, optionally without RELI_SHARED_MMAP_INGEST '
+                    . 'and retry, optionally without PHOSSIL_SHARED_MMAP_INGEST '
                     . 'to fall back to the parallel-shard path.'
                 );
             }
@@ -779,7 +779,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
 
     /**
      * Default-on toggle for the parallel CREATE INDEX path. Off only
-     * when explicitly disabled via `RELI_PARALLEL_INDEX=0`; the
+     * when explicitly disabled via `PHOSSIL_PARALLEL_INDEX=0`; the
      * pre-flight inside {@see tryParallelCreateIndexes} already
      * returns false on environments that can't support it (non-SQLite
      * driver, FFI / pcntl missing), so callers fall back to the
@@ -789,7 +789,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private static function parallelIndexEnabled(): bool
     {
-        return getenv('RELI_PARALLEL_INDEX') !== '0';
+        return getenv('PHOSSIL_PARALLEL_INDEX') !== '0';
     }
 
     /**
@@ -1062,7 +1062,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
             $rows = $factory($reader, $dict, $run_id, 0, $sample);
             foreach ($rows as [$rowid, $values]) {
                 $total_bytes += strlen(
-                    \Reli\Inspector\Output\MemoryOutput\SqliteRaw\TableCellEncoder::encodeTableLeafCell(
+                    \Phossil\Inspector\Output\MemoryOutput\SqliteRaw\TableCellEncoder::encodeTableLeafCell(
                         $rowid,
                         $values,
                     )
@@ -1142,7 +1142,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private function rowsForNodes(
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $run_id,
         int $start,
         int $count,
@@ -1178,7 +1178,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private function rowsForEdges(
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $run_id,
         int $start,
         int $count,
@@ -1235,7 +1235,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private function rowsForLocations(
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $run_id,
         int $start,
         int $count,
@@ -1300,7 +1300,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private function rowsForAttributes(
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $run_id,
         int $start,
         int $count,
@@ -1327,14 +1327,14 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      * rows without needing a placeholder / UPDATE round-trip.
      *
      * Pre-creates the integer indexes too, but only when L is
-     * enabled — at 100K rows on the rbt:analyze trace, the
+     * enabled — at 100K rows on the magband:analyze trace, the
      * IntegerIndexMerger spends ~0.49s building three integer
      * indexes via PHP-side leaf assembly while the CREATE INDEX
      * machinery in C only takes ~0.28s for the same three. It
      * just isn't a wall-clock win at this scale with the current
      * PHP-only implementation. Off by default until the followups
      * in docs/internals/format-direct-merge.md land. Enable with
-     * RELI_FORMAT_DIRECT_INDEX=1.
+     * PHOSSIL_FORMAT_DIRECT_INDEX=1.
      *
      * @param array<int, array<string, mixed>> $summary
      */
@@ -1365,11 +1365,11 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private static function formatDirectIndexEnabled(): bool
     {
-        return getenv('RELI_FORMAT_DIRECT_INDEX') === '1';
+        return getenv('PHOSSIL_FORMAT_DIRECT_INDEX') === '1';
     }
 
     /**
-     * Pick a default worker count. Honours `RELI_INGEST_WORKERS` if
+     * Pick a default worker count. Honours `PHOSSIL_INGEST_WORKERS` if
      * set, otherwise scales with the available CPU count. The
      * earlier 4-worker cap was a holdover from the table-grain
      * shard merge era — both the shared-mmap data load and the
@@ -1380,7 +1380,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private function defaultWorkerCount(): int
     {
-        $env = getenv('RELI_INGEST_WORKERS');
+        $env = getenv('PHOSSIL_INGEST_WORKERS');
         if (is_string($env) && ctype_digit($env) && (int)$env > 0) {
             return (int)$env;
         }
@@ -1972,7 +1972,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
         // time-slices everything and the largest L job stretches
         // from 0.5 s to 1.5 s+. The break-even moves below 4 cores
         // only on small captures where PIB doesn't have much to
-        // do anyway. RELI_L_PARALLEL=1 force-enables; =0 force-
+        // do anyway. PHOSSIL_L_PARALLEL=1 force-enables; =0 force-
         // disables.
         if (
             $counter_path !== null
@@ -1990,12 +1990,12 @@ final class PdoMemoryOutput implements MemoryOutputInterface
     /**
      * True when the per-index L parallelisation should run. Defaults
      * to on for >= 8 cores (3 L sub-forks + 4-5 PIB workers fits
-     * comfortably), off below that. Override with RELI_L_PARALLEL=1
-     * (force on) or RELI_L_PARALLEL=0 (force off).
+     * comfortably), off below that. Override with PHOSSIL_L_PARALLEL=1
+     * (force on) or PHOSSIL_L_PARALLEL=0 (force off).
      */
     private static function lParallelEnabled(): bool
     {
-        $env = getenv('RELI_L_PARALLEL');
+        $env = getenv('PHOSSIL_L_PARALLEL');
         if ($env === '1') {
             return true;
         }
@@ -2048,7 +2048,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
     /**
      * How many partitions to split the largest integer index into
      * when the inner-partition path is enabled. Default off
-     * (`= 1` ↔ no partitioning); `RELI_L_PARTITION_COUNT=4` etc.
+     * (`= 1` ↔ no partitioning); `PHOSSIL_L_PARTITION_COUNT=4` etc.
      * lights it. Only kicks in for the partition-eligible (largest)
      * index; the smaller integer indexes remain a single sub-fork
      * each — they finish quickly enough that splitting them costs
@@ -2056,7 +2056,7 @@ final class PdoMemoryOutput implements MemoryOutputInterface
      */
     private static function lPartitionCount(): int
     {
-        $env = getenv('RELI_L_PARTITION_COUNT');
+        $env = getenv('PHOSSIL_L_PARTITION_COUNT');
         if (is_string($env) && ctype_digit($env)) {
             return max(1, (int)$env);
         }
@@ -2790,10 +2790,10 @@ final class PdoMemoryOutput implements MemoryOutputInterface
         //       case they target.
         //
         // Together these were ~5.7% of analyze wall time on the
-        // analyze.rbt trace (roughly 2 minutes out of 36).
+        // analyze.magband trace (roughly 2 minutes out of 36).
         //
         // Build-phase PRAGMAs: createIndexes is the single biggest
-        // analyze hot spot (~22% of wall time on analyze3.rbt). The
+        // analyze hot spot (~22% of wall time on analyze3.magband). The
         // tunes below trade durability for build speed — safe because
         // we are still inside the same PDO session that wrote the
         // table data, the file is not yet visible to readers, and a

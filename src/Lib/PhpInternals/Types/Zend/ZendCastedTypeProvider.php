@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend;
+namespace Phossil\Lib\PhpInternals\Types\Zend;
 
 use FFI\CData;
-use Reli\Lib\FFI\CastedTypeProvider;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\FFI\CastedTypeProvider;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
 
 final class ZendCastedTypeProvider implements CastedTypeProvider
 {

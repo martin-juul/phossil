@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v71;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v71;
 
 function pharglobals_phar_persist_map(string $buf, int $off): int
 {

@@ -29,7 +29,7 @@ how the cost scales with stack depth.
 | Class | How the stack is read | Depth scaling | Examples |
 |---|---|---|---|
 | **In-process** | Sampler runs inside the PHP process; the stack is in the same address space, walked by following pointers in normal C | **Invariant** — depth doesn't matter much, no copy | Excimer (timer-spawned thread), Datadog (long-lived background pthread) |
-| **External, bulk read** | Separate process; copies the entire VM stack region in one `process_vm_readv` and walks it in user space; binary analysis is cached | **Invariant** — depth doesn't matter, single (cheap) copy | reli |
+| **External, bulk read** | Separate process; copies the entire VM stack region in one `process_vm_readv` and walks it in user space; binary analysis is cached | **Invariant** — depth doesn't matter, single (cheap) copy | phossil |
 | **External, per-frame syscall** | Separate process; one `process_vm_readv` per frame, chasing pointers across the address-space boundary | **Linear in depth** — N frames = N syscalls = N×latency | phpspy |
 
 Per-sample cost of a 200-frame walk on this hardware:
@@ -42,7 +42,7 @@ external per-frame:   ~5 ms      (~200 syscalls × ~25 µs each)
 
 The implications cascade through every other measurement here:
 phpspy is great at typical stack depths (≤ 50) where the syscall
-fan-out hasn't built up; reli's design pays off at deep stacks
+fan-out hasn't built up; phossil's design pays off at deep stacks
 (framework code with heavy DI, 100+ frames); in-process samplers
 sit in their own niche where the stack walk is essentially free
 because there's no copy.
@@ -61,8 +61,8 @@ heavy ones takes minutes.
 | Profiler | fib (recursive) | sort 100k×N | mandelbrot (no PHP fn calls) | depth-30 × N | depth-100 × N |
 |---|---|---|---|---|---|
 | **External samplers** (long, n=10) | | | | | |
-| reli | 1.01× | 1.01× | 1.01× | 1.00× | 1.01× |
-| reli — own PHP also JIT | 1.01× | 1.00× | 0.98× | 0.98× | 1.00× |
+| phossil | 1.01× | 1.01× | 1.01× | 1.00× | 1.01× |
+| phossil — own PHP also JIT | 1.01× | 1.00× | 0.98× | 0.98× | 1.00× |
 | phpspy | 1.01× | 1.00× | 1.01× | 0.99× | 1.01× |
 | **In-process samplers** (long, n=10) | | | | | |
 | Excimer (1 ms wall) | 1.01× | 1.01× | 1.01× | 1.00× | 0.98× |
@@ -127,7 +127,7 @@ Overhead and PHP 7" blog post measured.
 | Profiler | fib(32) | sort 100k×10 | mandelbrot | depth-30 | depth-100 |
 |---|---|---|---|---|---|
 | baseline | 0.110 s | 0.230 s | 0.086 s | 0.193 s | 0.211 s |
-| reli | 1.0× | 1.0× | 1.0× | 1.3× | 1.1× |
+| phossil | 1.0× | 1.0× | 1.0× | 1.3× | 1.1× |
 | phpspy | 1.0× | 1.0× | 1.0× | 1.3× | 1.1× |
 | Excimer | 1.0× | 1.0× | 0.8× | 1.0× | 1.0× |
 | Datadog Profiler | 1.0× | 1.1× | 1.0× | 1.3× | 1.0× |
@@ -166,7 +166,7 @@ dominates the residual.
 ## Sample capture at depth and rate
 
 Wall-time stays at baseline (table above) for both phpspy and
-reli at any rate or depth — the sampler can always *try* to
+phossil at any rate or depth — the sampler can always *try* to
 sample at the requested rate. The interesting question is how
 many of those samples actually land. We swept rate ∈ {49, 99,
 200, 500, 1000} Hz × depth ∈ {30, 100, 200} on the same
@@ -178,15 +178,15 @@ samples-actually-recorded / (rate × wall):
                 49 Hz   99 Hz   200 Hz  500 Hz  1000 Hz
 depth=30:
   phpspy        100%    95%     93%     92%     87%
-  reli           98%    95%     92%     89%     78%
+  phossil           98%    95%     92%     89%     78%
 
 depth=100:
   phpspy         66%    66%     64%     62%     41%
-  reli           97%    93%     91%     89%     71%
+  phossil           97%    93%     91%     89%     71%
 
 depth=200:
   phpspy         44%    40%     37%     29%     23%
-  reli           98%    93%     91%     84%     58%
+  phossil           98%    93%     91%     84%     58%
 ```
 
 Source: [`results/cpu-rates.csv`](results/cpu-rates.csv).
@@ -213,7 +213,7 @@ Three operationally useful observations:
    ceiling falls out of the per-frame `process_vm_readv` design
    — N frames × per-syscall latency adds up.
 
-3. **reli's bulk read sustains near-requested rate even at
+3. **phossil's bulk read sustains near-requested rate even at
    depth=200**: 98% at 49 Hz, 91% at 200 Hz. This is the
    workload range the bulk-read design targets.
 
@@ -222,15 +222,15 @@ Three operationally useful observations:
 > [!IMPORTANT]
 > **The absolute CPU figures in this section are the most
 > host-dependent numbers in this document, and the relative
-> ordering of phpspy vs reli per-sample cost can flip on faster
+> ordering of phpspy vs phossil per-sample cost can flip on faster
 > hardware.** phpspy's per-sample cost is dominated by `N ×
-> process_vm_readv` syscall latency (linear in depth). reli's is
+> process_vm_readv` syscall latency (linear in depth). phossil's is
 > dominated by PHP-side stack-walk execution (mostly flat in
 > depth). On the slow sandbox where these numbers were measured,
 > phpspy was the more expensive sampler at typical depths; on a
 > modern fast x86 host phpspy is the *cheaper* sampler at depths
 > ≤ 100 because syscall latency drops faster than PHP execution
-> speeds up. The depth-scaling **shape** (phpspy linear, reli
+> speeds up. The depth-scaling **shape** (phpspy linear, phossil
 > flat) is robust across hosts; the absolute numbers and the
 > crossover depth are not. See
 > [`results/COMPARE-vs-RESULTS.md`](results/COMPARE-vs-RESULTS.md)
@@ -244,17 +244,17 @@ sampler. At 1 ms sampling against a ~5 s ~5 s baseline target:
 Excimer (Δ)        +2.05      +2.26      +2.08      +2.46
 Datadog (Δ)        +0.77      +0.62      +0.69      +0.69
 phpspy              3.85       3.89       4.91       5.03
-reli (Δ)           +3.79      +3.81      +3.57      +3.92
+phossil (Δ)           +3.79      +3.81      +3.57      +3.92
 
 RSS:
 phpspy              8 MB
 baseline target    28 MB
 Excimer            30 MB
 Datadog            43 MB
-reli               53 MB
+phossil               53 MB
 ```
 
-(Excimer / Datadog / reli columns are CPU above baseline; phpspy
+(Excimer / Datadog / phossil columns are CPU above baseline; phpspy
 is its own process so its CPU column is the pure sampler cost.
 Source: [`results/cpu.csv`](results/cpu.csv).)
 
@@ -264,12 +264,12 @@ depth-scaling story in sharper focus:
 |  | depth=10 | depth=30 | depth=100 | depth=200 |
 |---|---|---|---|---|
 | phpspy | 0.81 ms/sample | 0.80 | 2.21 | 4.25 |
-| reli | 0.87 ms/sample | 0.85 | 0.79 | 1.18 |
+| phossil | 0.87 ms/sample | 0.85 | 0.79 | 1.18 |
 
 phpspy's per-sample cost grows roughly linearly with depth, as
-predicted by the per-frame syscall design. reli's is essentially
+predicted by the per-frame syscall design. phossil's is essentially
 flat. At typical framework depths the two are within 7 % of each
-other; at depth-200 reli is ~3.6× cheaper per sample.
+other; at depth-200 phossil is ~3.6× cheaper per sample.
 
 In-process samplers don't appear in the per-sample column above
 because their CPU shows up on a *separate kernel thread* in the
@@ -283,9 +283,9 @@ request latency; on a single-core host it would compete for CPU.
 
 ### `--pause-process` (`-S`) trade-offs
 
-Both phpspy and reli have a `-S` flag that pauses the target
+Both phpspy and phossil have a `-S` flag that pauses the target
 during each sample read. phpspy's help text labels the flag as
-"unsafe for production!"; reli's docs describe it as a precision
+"unsafe for production!"; phossil's docs describe it as a precision
 option. Wall time for the same depth target with `-S`:
 
 ```
@@ -293,12 +293,12 @@ option. Wall time for the same depth target with `-S`:
 phpspy default               5.16 s     5.43 s     5.34 s     5.13 s
 phpspy -S                   10.06 s    18.71 s    52.08 s    78.59 s
 phpspy -S -b 65536           9.57 s    18.95 s    59.05 s   107.32 s
-reli default                 5.27 s     5.30 s     5.35 s     5.16 s
-reli -S                      7.79 s     8.63 s    10.15 s    13.63 s
+phossil default                 5.27 s     5.30 s     5.35 s     5.16 s
+phossil -S                      7.79 s     8.63 s    10.15 s    13.63 s
 ```
 
 phpspy's `-S` extends target wall to 15× at depth=200 while
-capturing ~15 % of the requested rate; reli's `-S` extends it to
+capturing ~15 % of the requested rate; phossil's `-S` extends it to
 2.6× and captures 72 %. The mechanism is the same as the
 depth-scaling story above, amplified: with `-S` every sample's
 read holds the target paused, so per-frame syscall latency ×
@@ -333,7 +333,7 @@ synthetic numbers:
 
 Numbers below are from the **interleaved-order** rerun
 (`docs/bench/run-realworld-interleaved.sh`) where each round runs
-baseline → phpspy → reli back-to-back. The first cut measured
+baseline → phpspy → phossil back-to-back. The first cut measured
 each profiler's full set of runs sequentially, which let host
 state drift between cells and produced misleading numbers
 (2× cells in one direction, < 1× cells in the other from page
@@ -348,7 +348,7 @@ comparisons.
 | Excimer (in-process) | 1.06× | 1.04× |
 | Datadog (in-process) | 1.04× | 1.08× |
 | phpspy (external, 200 Hz) | 1.00× | 1.01× |
-| reli (external, 200 Hz) | 1.01× | 1.06× |
+| phossil (external, 200 Hz) | 1.01× | 1.06× |
 
 (Heavy instrumentation tools — xhprof, Xdebug profile — were also
 run on a 50-iter Laravel route variant; same shape as the
@@ -361,10 +361,10 @@ The headline matches what the synthetic suite predicted:
 - **In-process samplers (Excimer, Datadog) at ~1.04–1.08×** on
   both workloads, ~5 % cost. Same shape as the JIT-on synthetic
   numbers.
-- **External samplers (phpspy, reli) at ~1.00–1.06×.** No
+- **External samplers (phpspy, phossil) at ~1.00–1.06×.** No
   significant deviation from baseline at 200 Hz on workloads with
   typical PHP stack depths (Laravel routes hover around 30–80
-  frames). reli's slightly higher Composer cell (1.06×) may be
+  frames). phossil's slightly higher Composer cell (1.06×) may be
   its launch-via-`--` startup not fully amortising over an 8 s
   target — worth a longer composer target before reading
   too much into it.
@@ -378,18 +378,18 @@ measurement noise of baseline.
 
 The non-interleaved cells in the same CSV (rows without the
 `-il` suffix) show wildly different multipliers — phpspy and
-reli at 1.86–1.91× on Laravel and 0.78–0.81× on Composer. Those
+phossil at 1.86–1.91× on Laravel and 0.78–0.81× on Composer. Those
 were run as a long sequential block of "baseline N times, then
-phpspy N times, then reli N times" — and over the half-hour the
+phpspy N times, then phossil N times" — and over the half-hour the
 host's state changed (page cache warming, sandbox load shifts).
-The phpspy/reli rows ran *later* than the baseline, on a slightly
+The phpspy/phossil rows ran *later* than the baseline, on a slightly
 slower host, so target wall came out higher than it would have
 in a fresh comparison.
 
-Interleaved rounds (`baseline → phpspy → reli` per round, five
+Interleaved rounds (`baseline → phpspy → phossil` per round, five
 rounds) put all three measurements within seconds of each other,
 so any drift cancels. We left the non-interleaved rows in the
-CSV (as `phpspy-200hz` / `reli-200hz` without `-il`) for
+CSV (as `phpspy-200hz` / `phossil-200hz` without `-il`) for
 transparency about the contamination, but the `-il` cells are
 the ones to cite.
 
@@ -430,7 +430,7 @@ definition line) reports line 7 for every sample.
 
 | Profiler | Line shown for samples inside `hot()` | Source of truth |
 |---|---|---|
-| reli | 10 / 14 split, opline-correct | reads `opline->lineno`; verified |
+| phossil | 10 / 14 split, opline-correct | reads `opline->lineno`; verified |
 | Excimer | opline-correct via `getTrace`; the `formatCollapsed` text format collapses to function-level | extension API |
 | Datadog Continuous Profiler | opline-correct | `safely_get_opline(execute_data) ... opline.lineno` in [`dd-trace-php` Rust source](https://github.com/DataDog/dd-trace-php/tree/master/profiling/src) |
 | nikic/sample_prof | opline-correct | per the README |
@@ -463,7 +463,7 @@ Two passes:
 Output size for each tool with on-disk output, on a single fixed
 workload — Laravel route × 2000 dispatches. Tools that ship
 straight to a SaaS backend without a local file aren't measured
-here. Sample counts are noted where relevant; both reli and
+here. Sample counts are noted where relevant; both phossil and
 phpspy at 200 Hz hit their respective sustainable-rate ceilings
 on this workload, so the rows marked `-S` use `--pause-process`
 to capture every requested sample (at the cost of higher target
@@ -472,8 +472,8 @@ runtime overhead).
 
 | Tool | Output | Samples | Format |
 |---|---|---|---|
-| **reli** `--rbt-compress -S` | 33 KB | 1369 | rbt binary, gzipped |
-| **reli** `-S` | 108 KB | 1475 | rbt binary |
+| **phossil** `--magband-compress -S` | 33 KB | 1369 | magband binary, gzipped |
+| **phossil** `-S` | 108 KB | 1475 | magband binary |
 | **xhprof** | 800 KB | (per-call) | serialized PHP array |
 | **excimer** | 847 KB | ~1900 (1 kHz) | collapsed text, uncompressed |
 | **SPX** with `SPX_SAMPLING_PERIOD=1000` | 1.4 MB | (per-call hooked) | SPX text, gzipped |
@@ -495,26 +495,26 @@ the per-sample cost factors out from sample-count differences:
 
 | Tool | Samples | Bytes | Bytes / sample |
 |---|---|---|---|
-| reli `--rbt-compress` | 114 | 720 | **6** |
-| reli (rbt) | 117 | 4.3 KB | **37** |
+| phossil `--magband-compress` | 114 | 720 | **6** |
+| phossil (magband) | 117 | 4.3 KB | **37** |
 | Excimer (collapsed) | 130 | 12 KB | 95 |
 | phpspy (text) | 77 | 150 KB | 1,950 |
 
-Per sample on a 100-frame stack, reli's binary trace is roughly
+Per sample on a 100-frame stack, phossil's binary trace is roughly
 50× more compact than phpspy text and ~2.5× more compact than
 Excimer's collapsed text (which interns shared stack prefixes by
 joining with `;` but doesn't dedupe individual frame strings).
-Adding `--rbt-compress` (gzip on top of the rbt binary) brings
-reli down another ~6× to 6 bytes/sample on this workload.
+Adding `--magband-compress` (gzip on top of the magband binary) brings
+phossil down another ~6× to 6 bytes/sample on this workload.
 
-phpspy here captured fewer samples than reli/Excimer because the
+phpspy here captured fewer samples than phossil/Excimer because the
 per-frame `process_vm_readv` design has trouble keeping up with
 a 100-frame stack at 200 Hz (the ceiling discussed in "Sample
-capture at depth and rate"); reli's bulk-read design keeps up.
+capture at depth and rate"); phossil's bulk-read design keeps up.
 
 The numbers in the previous table will move with the workload —
 an app with a smaller stack and a more diverse function-name
-dictionary will narrow the reli/phpspy gap, since reli's
+dictionary will narrow the phossil/phpspy gap, since phossil's
 interning relies on repeated names paying off.
 
 A few observations:
@@ -531,20 +531,20 @@ A few observations:
   at 165–180× under JIT-on), this is a development-time tool;
   in production CI artefacts the disk cost alone would be
   prohibitive at scale.
-- **reli's `--rbt-compress` adds gzip on top of the binary
-  trace.** It works cleanly when the rbt stream finalises
-  successfully; on workloads where reli currently hits the
+- **phossil's `--magband-compress` adds gzip on top of the binary
+  trace.** It works cleanly when the magband stream finalises
+  successfully; on workloads where phossil currently hits the
   documented `FFI\ParserException` race the gzip flush at end
   of run can leave a 0-byte file. The `-S` rows above
   side-step the race by pausing the target during reads — a
   reasonable trade-off when you only care about the output
   size, less so for production attach.
 
-reli's `.rbt` is a compact binary trace format designed for
+phossil's `.magband` is a compact binary trace format designed for
 sampling-shaped data; converters to speedscope / pprof / folded
 / callgrind / flamegraph / phpspy text run on demand off the hot
 path. The size numbers in the CPU section and these tables are
-for `-f rbt`; other reli output formats shift more formatting
+for `-f magband`; other phossil output formats shift more formatting
 work onto the PHP-side hot path and produce larger files (target
 wall time is unaffected by the choice of output format).
 
@@ -619,7 +619,7 @@ revisions in git history the datadog rows of `raw.csv` and
 phpspy prints a `calc_sleep_time: Expected sleep_ns>0; decrease
 sample rate` warning to stderr when its requested rate exceeds
 what it can sustain, but the dropped samples themselves don't
-show up in the output — you only see the captured stacks. reli's
+show up in the output — you only see the captured stacks. phossil's
 default mode behaves similarly.
 
 The implication is that "no warning" is not the same as "all
@@ -632,13 +632,13 @@ reference.
 
 ### `-S` / `--pause-process` differs in implementation cost
 
-Both phpspy and reli have a `-S` flag that pauses the target
+Both phpspy and phossil have a `-S` flag that pauses the target
 during the read. The bench numbers map cleanly to the underlying
 mechanism: phpspy's `-S` holds the target paused across many
 per-frame syscalls (× stack depth), so target wall extends to
 78 s at depth=200 vs. a 5 s baseline (15× slowdown — consistent
 with phpspy's own "unsafe for production!" labelling for this
-flag). reli's `-S` holds the target paused for a single bulk
+flag). phossil's `-S` holds the target paused for a single bulk
 read of the stack region, so target wall extends to 13.6 s at
 the same depth (2.6×).
 
@@ -650,7 +650,7 @@ specific caveats worth flagging:
 
 1. **`docs/bench/scripts/depth.php` is monomorphic.** It calls a
    single function (`deep`) recursively to a configurable depth.
-   For reli specifically this is *flattering* because cached
+   For phossil specifically this is *flattering* because cached
    binary analysis hits one function-name lookup per sample
    regardless of stack depth. The "Real-world workloads" section
    above adds Laravel-route and Composer-install runs which
@@ -659,7 +659,7 @@ specific caveats worth flagging:
    and external samplers stay at ~1.00–1.06× too — so the
    monomorphic-cache concern doesn't actually invalidate the
    directional finding, but the synthetic per-sample cost figures
-   should still be read as best-case for reli.
+   should still be read as best-case for phossil.
 
 2. **Synthetic CPU loops, no I/O.** Most synthetic targets are
    pure-PHP compute. Real PHP requests spend most wall time in
@@ -687,7 +687,7 @@ specific caveats worth flagging:
    bench (page cache warming, sandbox load shifts) — producing
    misleading 2× cells in one direction and < 1× cells in the
    other. The interleaved version (`run-realworld-interleaved.sh`)
-   put baseline / phpspy / reli in the same round so drift
+   put baseline / phpspy / phossil in the same round so drift
    cancels, and produced clean numbers. Worth doing for any
    future cell that's expected to land near baseline.
 
@@ -707,7 +707,7 @@ RUNS=10 bash docs/bench/run-long.sh > docs/bench/results/long.csv
 # JIT-on suite (n=10 light / n=3 heavy). SPX excluded.
 RUNS_LIGHT=10 RUNS_HEAVY=3 bash docs/bench/run-jit.sh > docs/bench/results/jit.csv
 
-# External samplers (reli, phpspy) on the long benches, JIT off.
+# External samplers (phossil, phpspy) on the long benches, JIT off.
 RUNS=3 bash docs/bench/run-external.sh > docs/bench/results/external.csv
 
 # Sampler-side CPU (n=5, depth sweep 10/30/100/200).

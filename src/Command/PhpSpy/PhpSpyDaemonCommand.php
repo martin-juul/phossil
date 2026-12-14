@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\PhpSpy;
+namespace Phossil\Command\PhpSpy;
 
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Inspector\Daemon\PhpSpy\PhpSpyProcessPool;
-use Reli\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
-use Reli\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
-use Reli\Inspector\Settings\PhpSpySettings\PhpSpySettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Lib\PhpSpy\PhpSpyFinder;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Inspector\Daemon\PhpSpy\PhpSpyProcessPool;
+use Phossil\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
+use Phossil\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\PhpSpySettings\PhpSpySettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Lib\PhpSpy\PhpSpyFinder;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class PhpSpyDaemonCommand extends ReliCommand
+final class PhpSpyDaemonCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -52,7 +52,7 @@ final class PhpSpyDaemonCommand extends ReliCommand
         $this->setName('phpspy:daemon')
             ->setDescription(
                 'concurrently get call traces from multiple processes using phpspy as the tracer backend'
-                . ' (reli resolves EG addresses for ZTS support, then delegates tracing to phpspy)'
+                . ' (phossil resolves EG addresses for ZTS support, then delegates tracing to phpspy)'
             )
         ;
         $this->daemon_settings_from_console_input->setOptions($this);

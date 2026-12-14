@@ -2,7 +2,7 @@
 
 ## Overview
 
-reli-prof reads PHP variable values from a target process without
+phossil reads PHP variable values from a target process without
 injecting code or loading extensions. It uses `process_vm_readv(2)`
 to read the target's memory and interprets PHP internal structures.
 

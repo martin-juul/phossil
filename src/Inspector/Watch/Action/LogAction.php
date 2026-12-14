@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Action;
+namespace Phossil\Inspector\Watch\Action;
 
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class LogAction implements ActionInterface
 {

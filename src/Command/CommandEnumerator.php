@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command;
+namespace Phossil\Command;
 
 use FilesystemIterator;
 use IteratorAggregate;
@@ -35,7 +35,7 @@ final class CommandEnumerator implements IteratorAggregate
             $class_name = $command_file_info->getBasename('.php');
             $namespace = $command_file_info->getPathInfo()?->getFilename();
             assert(!is_null($namespace));
-            $result = "Reli\\Command\\{$namespace}\\$class_name";
+            $result = "Phossil\\Command\\{$namespace}\\$class_name";
             assert(is_subclass_of($result, Command::class));
             yield $result;
         }

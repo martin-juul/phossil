@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\CoreDumpReader;
+namespace Phossil\Inspector\CoreDumpReader;
 
-use Reli\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
-use Reli\Inspector\Output\MemoryOutput\MemoryOutputFactory;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\CollectedMemories;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\ReliProfiler;
+use Phossil\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
+use Phossil\Inspector\Output\MemoryOutput\MemoryOutputFactory;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\CollectedMemories;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\PhossilProfiler;
 
 final class CoreDumpReader
 {
@@ -95,7 +95,7 @@ final class CoreDumpReader
      * (`rmem:explore`, `rmem:query`, `rmem:serve`, `rmem:mcp`,
      * `inspector:memory:report`, `inspector:memory:compare`) consume.
      *
-     * @param TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
+     * @param TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
      */
     private function readBinary(
         ProcessSpecifier $process_specifier,
@@ -130,7 +130,7 @@ final class CoreDumpReader
      * intermediate: faster for JSON output (no N+1 SQL queries) and no
      * CREATE INDEX cost on a throwaway DB.
      *
-     * @param TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
+     * @param TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
      */
     private function readBinaryThenConvert(
         ProcessSpecifier $process_specifier,
@@ -140,7 +140,7 @@ final class CoreDumpReader
         ?int $bg_address,
         MemoryProfilerSettings $memory_profiler_settings,
     ): void {
-        $tmp_base = tempnam(sys_get_temp_dir(), 'reli_core_rmem_');
+        $tmp_base = tempnam(sys_get_temp_dir(), 'phossil_core_rmem_');
         if ($tmp_base === false) {
             throw new \RuntimeException('Failed to create temporary file for rmem intermediate');
         }
@@ -180,7 +180,7 @@ final class CoreDumpReader
      * Drive the binary streaming sink to completion. Returns the summary
      * passed to finalizeStreaming so callers can re-use it.
      *
-     * @param TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
+     * @param TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
      * @return array<int, array<string, mixed>>
      */
     private function collectBinary(
@@ -190,8 +190,8 @@ final class CoreDumpReader
         int $cg_address,
         ?int $bg_address,
         MemoryProfilerSettings $memory_profiler_settings,
-        \Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput $binary_output,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink $sink,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput $binary_output,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink $sink,
     ): array {
         $collected_memories = $this->memory_locations_collector->collectAll(
             $process_specifier,
@@ -238,7 +238,7 @@ final class CoreDumpReader
      * Build the summary array shared by both PDO and rmem paths.
      *
      * @param array<string, mixed> $summary_base
-     * @param TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
+     * @param TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings
      * @return array<int, array<string, mixed>>
      */
     private function buildSummary(
@@ -282,7 +282,7 @@ final class CoreDumpReader
             ]
             + [
                 'php_version' => $target_php_settings->php_version,
-                'analyzer' => ReliProfiler::toolSignature(),
+                'analyzer' => PhossilProfiler::toolSignature(),
             ]
         ];
     }

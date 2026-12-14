@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput;
+namespace Phossil\Inspector\Output\MemoryOutput;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
 
 class MemoryOutputFactoryTest extends BaseTestCase
 {
@@ -32,7 +32,7 @@ class MemoryOutputFactoryTest extends BaseTestCase
 
     public function testCreateSqliteOutput(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_test_') . '.db';
+        $path = tempnam(sys_get_temp_dir(), 'phossil_test_') . '.db';
         try {
             $factory = new MemoryOutputFactory();
             $settings = new MemoryProfilerSettings(

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use Mockery;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\TraceOutput\TraceOutput;
-use Reli\Inspector\Settings\WatchSettings\WatchSettings;
-use Reli\Inspector\Watch\Action\DaemonTraceAction;
-use Reli\Inspector\Watch\Action\ExecAction;
-use Reli\Inspector\Watch\Action\LogAction;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\TraceOutput\TraceOutput;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettings;
+use Phossil\Inspector\Watch\Action\DaemonTraceAction;
+use Phossil\Inspector\Watch\Action\ExecAction;
+use Phossil\Inspector\Watch\Action\LogAction;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 #[RunTestsInSeparateProcesses]
 #[PreserveGlobalState(false)]
@@ -60,8 +60,8 @@ class ActionFactoryTest extends BaseTestCase
     public function testBuildDaemonActionsLog(): void
     {
         $factory = new ActionFactory(
-            Mockery::mock('overload:' . \Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            Mockery::mock('overload:' . \Reli\Inspector\MemoryDump\MemoryDumper::class),
+            Mockery::mock('overload:' . \Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            Mockery::mock('overload:' . \Phossil\Inspector\MemoryDump\MemoryDumper::class),
             Mockery::mock('overload:' . ProcessStopper::class),
         );
         $output = Mockery::mock(TraceOutput::class);
@@ -78,8 +78,8 @@ class ActionFactoryTest extends BaseTestCase
     public function testBuildDaemonActionsTrace(): void
     {
         $factory = new ActionFactory(
-            Mockery::mock('overload:' . \Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            Mockery::mock('overload:' . \Reli\Inspector\MemoryDump\MemoryDumper::class),
+            Mockery::mock('overload:' . \Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            Mockery::mock('overload:' . \Phossil\Inspector\MemoryDump\MemoryDumper::class),
             Mockery::mock('overload:' . ProcessStopper::class),
         );
         $output = Mockery::mock(TraceOutput::class);
@@ -96,8 +96,8 @@ class ActionFactoryTest extends BaseTestCase
     public function testBuildDaemonActionsExec(): void
     {
         $factory = new ActionFactory(
-            Mockery::mock('overload:' . \Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            Mockery::mock('overload:' . \Reli\Inspector\MemoryDump\MemoryDumper::class),
+            Mockery::mock('overload:' . \Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            Mockery::mock('overload:' . \Phossil\Inspector\MemoryDump\MemoryDumper::class),
             Mockery::mock('overload:' . ProcessStopper::class),
         );
         $output = Mockery::mock(TraceOutput::class);
@@ -121,8 +121,8 @@ class ActionFactoryTest extends BaseTestCase
         // the absence of any lifecycle action. An empty actions list
         // therefore passes through verbatim.
         $factory = new ActionFactory(
-            Mockery::mock('overload:' . \Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            Mockery::mock('overload:' . \Reli\Inspector\MemoryDump\MemoryDumper::class),
+            Mockery::mock('overload:' . \Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            Mockery::mock('overload:' . \Phossil\Inspector\MemoryDump\MemoryDumper::class),
             Mockery::mock('overload:' . ProcessStopper::class),
         );
         $output = Mockery::mock(TraceOutput::class);
@@ -138,8 +138,8 @@ class ActionFactoryTest extends BaseTestCase
     public function testBuildDaemonActionsMultiple(): void
     {
         $factory = new ActionFactory(
-            Mockery::mock('overload:' . \Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            Mockery::mock('overload:' . \Reli\Inspector\MemoryDump\MemoryDumper::class),
+            Mockery::mock('overload:' . \Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            Mockery::mock('overload:' . \Phossil\Inspector\MemoryDump\MemoryDumper::class),
             Mockery::mock('overload:' . ProcessStopper::class),
         );
         $output = Mockery::mock(TraceOutput::class);

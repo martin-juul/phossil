@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend\V73;
+namespace Phossil\Lib\PhpInternals\Types\Zend\V73;
 
-use Reli\Lib\PhpInternals\Types\Zend\Zval as BaseZval;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval as BaseZval;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
 
 final class Zval extends BaseZval implements CDataDereferencable
 {

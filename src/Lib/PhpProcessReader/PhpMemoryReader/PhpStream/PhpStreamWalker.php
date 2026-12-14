@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,24 +11,24 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\PhpStream;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\PhpStream;
 
-use Reli\Lib\PhpInternals\Types\C\RawString;
-use Reli\Lib\PhpInternals\Types\Php\PhpStdioStreamData;
-use Reli\Lib\PhpInternals\Types\Php\PhpStream;
-use Reli\Lib\PhpInternals\Types\Php\PhpStreamMemoryData;
-use Reli\Lib\PhpInternals\Types\Php\PhpStreamOps;
-use Reli\Lib\PhpInternals\Types\Php\PhpStreamTempData;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStdioStreamDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamTempDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
-use Reli\Lib\Process\MemoryLocation;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\C\RawString;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStdioStreamData;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStream;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStreamMemoryData;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStreamOps;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStreamTempData;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStdioStreamDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamTempDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Walks the inline data hanging off a `php_stream*` and emits a

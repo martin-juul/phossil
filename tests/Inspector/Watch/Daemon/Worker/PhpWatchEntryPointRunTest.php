@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Worker;
+namespace Phossil\Inspector\Watch\Daemon\Worker;
 
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Inspector\Settings\WatchSettings\WatchSettings;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchAttachMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchSettingsMessage;
-use Reli\Inspector\Watch\Daemon\Searcher\WatchTargetDescriptor;
-use Reli\Inspector\Watch\HeapStatsReader;
-use Reli\Inspector\Watch\VariableReader;
-use Reli\Lib\PhpInternals\Opcodes\OpcodeFactory;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettings;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchAttachMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchSettingsMessage;
+use Phossil\Inspector\Watch\Daemon\Searcher\WatchTargetDescriptor;
+use Phossil\Inspector\Watch\HeapStatsReader;
+use Phossil\Inspector\Watch\VariableReader;
+use Phossil\Lib\PhpInternals\Opcodes\OpcodeFactory;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
 
 #[RunTestsInSeparateProcesses]
 class PhpWatchEntryPointRunTest extends TestCase
@@ -126,8 +126,8 @@ class PhpWatchEntryPointRunTest extends TestCase
 
         $entry_point = new PhpWatchEntryPoint(
             heap_stats_reader: $this->createFailingHeapStatsReader(),
-            rss_reader: new \Reli\Inspector\Watch\RssReader(),
-            cpu_usage_reader: new \Reli\Inspector\Watch\CpuUsageReader(),
+            rss_reader: new \Phossil\Inspector\Watch\RssReader(),
+            cpu_usage_reader: new \Phossil\Inspector\Watch\CpuUsageReader(),
             call_trace_reader: $this->createCallTraceReader(),
             variable_reader: $this->createVariableReader(),
             protocol: $protocol,
@@ -152,8 +152,8 @@ class PhpWatchEntryPointRunTest extends TestCase
 
         $entry_point = new PhpWatchEntryPoint(
             heap_stats_reader: $this->createFailingHeapStatsReader(),
-            rss_reader: new \Reli\Inspector\Watch\RssReader(),
-            cpu_usage_reader: new \Reli\Inspector\Watch\CpuUsageReader(),
+            rss_reader: new \Phossil\Inspector\Watch\RssReader(),
+            cpu_usage_reader: new \Phossil\Inspector\Watch\CpuUsageReader(),
             call_trace_reader: $this->createCallTraceReader(),
             variable_reader: $this->createVariableReader(),
             protocol: $protocol,

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison\Formatter;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison\Formatter;
 
-use Reli\Inspector\Output\MemoryOutput\Comparison\BinDelta;
-use Reli\Inspector\Output\MemoryOutput\Comparison\BinShapeDelta;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ClassDelta;
-use Reli\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
-use Reli\Inspector\Output\MemoryOutput\Comparison\RegionDelta;
-use Reli\Inspector\Output\MemoryOutput\Comparison\SummaryDelta;
-use Reli\Inspector\Output\MemoryOutput\Comparison\TypeDelta;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\BinDelta;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\BinShapeDelta;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ClassDelta;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\ComparisonResult;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\RegionDelta;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\SummaryDelta;
+use Phossil\Inspector\Output\MemoryOutput\Comparison\TypeDelta;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
 
 final class TextComparisonFormatter implements ComparisonFormatterInterface
 {
@@ -33,7 +33,7 @@ final class TextComparisonFormatter implements ComparisonFormatterInterface
         $sep = str_repeat('=', 78);
 
         $lines[] = $sep;
-        $lines[] = ' reli-prof Memory Comparison Report';
+        $lines[] = ' phossil Memory Comparison Report';
         $lines[] = $sep;
         $lines[] = '';
 

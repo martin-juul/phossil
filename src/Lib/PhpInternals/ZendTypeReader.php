@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals;
+namespace Phossil\Lib\PhpInternals;
 
 use FFI;
 use FFI\CData;
-use Reli\Lib\FFI\CannotAllocateBufferException;
-use Reli\Lib\FFI\CannotCastCDataException;
-use Reli\Lib\FFI\CannotGetTypeForCDataException;
-use Reli\Lib\FFI\CannotLoadCHeaderException;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\Constants\VersionAwareConstants;
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\CannotAllocateBufferException;
+use Phossil\Lib\FFI\CannotCastCDataException;
+use Phossil\Lib\FFI\CannotGetTypeForCDataException;
+use Phossil\Lib\FFI\CannotLoadCHeaderException;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\Constants\VersionAwareConstants;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
 use Webmozart\Assert\Assert;
 
 final class ZendTypeReader

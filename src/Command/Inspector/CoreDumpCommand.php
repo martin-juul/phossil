@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,31 +11,31 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use PhpCast\NullableCast;
-use Reli\Inspector\CoreDumpReader\CoreDumpReaderFactory;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Lib\Log\Log;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer\LocationTypeAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ObjectClassAnalyzer\ObjectClassAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\ReliProfiler;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\CoreDumpReader\CoreDumpReaderFactory;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer\LocationTypeAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ObjectClassAnalyzer\ObjectClassAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\PhossilProfiler;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class CoreDumpCommand extends ReliCommand
+final class CoreDumpCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

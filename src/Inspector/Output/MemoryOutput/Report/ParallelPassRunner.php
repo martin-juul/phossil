@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report;
+namespace Phossil\Inspector\Output\MemoryOutput\Report;
 
 /**
  * Fan-out runner for independent report passes.
@@ -213,7 +213,7 @@ final class ParallelPassRunner
     private function makeTempDir(): string
     {
         $base = sys_get_temp_dir();
-        $tmp = $base . '/reli_parallel_' . posix_getpid() . '_' . uniqid('', true);
+        $tmp = $base . '/phossil_parallel_' . posix_getpid() . '_' . uniqid('', true);
         if (!mkdir($tmp, 0700, true) && !is_dir($tmp)) {
             throw new \RuntimeException("failed to create temp dir: {$tmp}");
         }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend;
+namespace Phossil\Lib\PhpInternals\Types\Zend;
 
 use FFI\PhpInternals\zend_op;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\FieldReader;
-use Reli\Lib\Process\Pointer\LazyDereferencable;
-use Reli\Lib\Process\Pointer\PointedTypeResolver;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\FieldReader;
+use Phossil\Lib\Process\Pointer\LazyDereferencable;
+use Phossil\Lib\Process\Pointer\PointedTypeResolver;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 final class ZendOp implements LazyDereferencable, CDataDereferencable
 {

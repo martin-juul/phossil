@@ -1,6 +1,6 @@
 <?php
 // Wrapper that sleeps before requiring the actual benchmark script.
-// This gives external samplers (reli, phpspy) time to attach before
+// This gives external samplers (phossil, phpspy) time to attach before
 // the timed code begins.
 //
 // Usage: php run_with_delay.php <script.php> [script args...]

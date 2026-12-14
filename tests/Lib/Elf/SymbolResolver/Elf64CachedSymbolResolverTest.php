@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\SymbolResolver;
+namespace Phossil\Lib\Elf\SymbolResolver;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
-use Reli\Lib\Integer\UInt64;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
+use Phossil\Lib\Integer\UInt64;
 
 class Elf64CachedSymbolResolverTest extends BaseTestCase
 {
@@ -27,7 +27,7 @@ class Elf64CachedSymbolResolverTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->tmpDir = sys_get_temp_dir() . '/reli-test-resolver-' . getmypid() . '-' . mt_rand();
+        $this->tmpDir = sys_get_temp_dir() . '/phossil-test-resolver-' . getmypid() . '-' . mt_rand();
     }
 
     protected function tearDown(): void

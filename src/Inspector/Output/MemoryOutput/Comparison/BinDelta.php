@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 /**
  * Per-bin live-allocation delta between two snapshots.
  *
  * Materialised by {@see ComparisonGenerator::compareBinHistogram} from the
  * `bin_walk` summary entry the analyze path writes (see
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker}).
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\ZendMmBinWalker}).
  *
  * The big payoff for the user is "16,041 new 32-byte slots between
  * baseline and target" landing as a single row instead of having to diff

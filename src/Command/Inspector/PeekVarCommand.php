@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,29 +11,29 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\RetryingLoopProvider;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Inspector\Watch\Dump\PhpSerializeFormatter;
-use Reli\Inspector\Watch\Dump\VarDumpFormatter;
-use Reli\Inspector\Watch\Dump\VarExportFormatter;
-use Reli\Inspector\Watch\VariableReader;
-use Reli\Inspector\Watch\VariableReadOptions;
-use Reli\Inspector\Watch\VariableSpec;
-use Reli\Inspector\Watch\VariableValue;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\RetryingLoopProvider;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Inspector\Watch\Dump\PhpSerializeFormatter;
+use Phossil\Inspector\Watch\Dump\VarDumpFormatter;
+use Phossil\Inspector\Watch\Dump\VarExportFormatter;
+use Phossil\Inspector\Watch\VariableReader;
+use Phossil\Inspector\Watch\VariableReadOptions;
+use Phossil\Inspector\Watch\VariableSpec;
+use Phossil\Inspector\Watch\VariableValue;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class PeekVarCommand extends ReliCommand
+final class PeekVarCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,47 +11,47 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
-use Reli\Inspector\Output\TraceOutput\BinaryTraceOutput;
-use Reli\Inspector\Output\TraceOutput\FormattedMergedTraceOutput;
-use Reli\Inspector\Output\TraceOutput\MergedTraceOutput;
-use Reli\Inspector\Output\TraceOutput\TraceOutputFactory;
-use Reli\Inspector\Output\OutputChannel\StreamOutputChannel;
-use Reli\Inspector\RetryingLoopProvider;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
-use Reli\Inspector\Settings\InspectorSettingsException;
-use Reli\Inspector\Settings\OutputSettings\OutputSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Inspector\TraceLoopProvider;
-use Reli\Inspector\Watch\TraceVarPeekCollector;
-use Reli\Inspector\Watch\VariableReaderInterface;
-use Reli\Lib\Dwarf\NativeTraceCollector;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderException;
-use Reli\Lib\Elf\Tls\TlsFinderException;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceMerger;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
+use Phossil\Inspector\Output\TraceOutput\MagbandOutput;
+use Phossil\Inspector\Output\TraceOutput\FormattedMergedTraceOutput;
+use Phossil\Inspector\Output\TraceOutput\MergedTraceOutput;
+use Phossil\Inspector\Output\TraceOutput\TraceOutputFactory;
+use Phossil\Inspector\Output\OutputChannel\StreamOutputChannel;
+use Phossil\Inspector\RetryingLoopProvider;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\InspectorSettingsException;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Inspector\TraceLoopProvider;
+use Phossil\Inspector\Watch\TraceVarPeekCollector;
+use Phossil\Inspector\Watch\VariableReaderInterface;
+use Phossil\Lib\Dwarf\NativeTraceCollector;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderException;
+use Phossil\Lib\Elf\Tls\TlsFinderException;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceMerger;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-use function Reli\Lib\Defer\defer;
+use function Phossil\Lib\Defer\defer;
 
-final class GetTraceCommand extends ReliCommand
+final class GetTraceCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -127,7 +127,7 @@ final class GetTraceCommand extends ReliCommand
                 '<comment>--with-native-trace requires stopping the target process (ptrace GETREGS).'
                 . ' Implicitly enabling --stop-process (-S).</comment>'
             );
-            $loop_settings = new \Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings(
+            $loop_settings = new \Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings(
                 $loop_settings->sleep_nano_seconds,
                 $loop_settings->cancel_key,
                 $loop_settings->max_retries,
@@ -192,7 +192,7 @@ final class GetTraceCommand extends ReliCommand
             $this->native_trace_collector->refreshMemoryMap($process_specifier->pid);
             $trace_merger = new TraceMerger();
             if ($trace_output instanceof MergedTraceOutput) {
-                // BinaryTraceOutput handles merged traces directly
+                // MagbandOutput handles merged traces directly
                 $merged_trace_output = $trace_output;
             } else {
                 $stream = ($output_settings->output_path !== null)
@@ -291,7 +291,7 @@ final class GetTraceCommand extends ReliCommand
             $loop_settings
         )->invoke();
 
-        if ($trace_output instanceof BinaryTraceOutput) {
+        if ($trace_output instanceof MagbandOutput) {
             $trace_output->finish();
         }
 

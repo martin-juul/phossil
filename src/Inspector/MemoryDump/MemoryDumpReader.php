@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
-use Reli\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
-use Reli\Inspector\Output\MemoryOutput\MemoryOutputFactory;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\CollectedMemories;
-use Reli\Inspector\MemoryDump\FastPath\FastPathReader;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\ReliProfiler;
+use Phossil\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
+use Phossil\Inspector\Output\MemoryOutput\MemoryOutputFactory;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\CollectedMemories;
+use Phossil\Inspector\MemoryDump\FastPath\FastPathReader;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\PhossilProfiler;
 
 final class MemoryDumpReader
 {
@@ -88,7 +88,7 @@ final class MemoryDumpReader
      */
     private function readBinaryThenConvert(MemoryProfilerSettings $memory_profiler_settings): void
     {
-        $tmp_base = tempnam(sys_get_temp_dir(), 'reli_dump_rmem_');
+        $tmp_base = tempnam(sys_get_temp_dir(), 'phossil_dump_rmem_');
         if ($tmp_base === false) {
             throw new \RuntimeException('Failed to create temporary file for rmem intermediate');
         }
@@ -124,12 +124,12 @@ final class MemoryDumpReader
      */
     private function collectBinary(
         MemoryProfilerSettings $memory_profiler_settings,
-        \Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput $binary_output,
-        \Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink $sink,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput $binary_output,
+        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink $sink,
     ): array {
         $process_specifier = new ProcessSpecifier($this->pid);
 
-        /** @var TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings */
+        /** @var TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings */
         $target_php_settings = new TargetPhpSettings(php_version: $this->php_version);
 
         $collected_memories = $this->memory_locations_collector->collectAll(
@@ -228,7 +228,7 @@ final class MemoryDumpReader
             ]
             + [
                 'php_version' => $target_php_settings->php_version,
-                'analyzer' => ReliProfiler::toolSignature(),
+                'analyzer' => PhossilProfiler::toolSignature(),
             ]
         ];
     }

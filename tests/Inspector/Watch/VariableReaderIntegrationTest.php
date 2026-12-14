@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,36 +11,36 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use PHPUnit\Framework\Attributes\DataProviderExternal;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Watch\VariableSpec;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\Elf\Process\LinkMapLoader;
-use Reli\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\File\CatFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpSymbolReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\PhpProcessReader\TsrmGlobalsResolver;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Watch\VariableSpec;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\Elf\Process\LinkMapLoader;
+use Phossil\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\File\CatFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpSymbolReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\PhpProcessReader\TsrmGlobalsResolver;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\TargetPhpVmProvider;
 
 #[Group('target-version')]
 #[RunTestsInSeparateProcesses]
@@ -958,19 +958,19 @@ class VariableReaderIntegrationTest extends BaseTestCase
         $zend_type_reader = $zend_type_reader_creator->create(
             $php_version,
         );
-        $dereferencer = new \Reli\Lib\Process\Pointer\RemoteProcessDereferencer(
+        $dereferencer = new \Phossil\Lib\Process\Pointer\RemoteProcessDereferencer(
             $memory_reader,
             $process_specifier,
-            new \Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider(
+            new \Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider(
                 $zend_type_reader,
             ),
-            new \Reli\Lib\PhpInternals\VersionedPointedTypeResolver(
+            new \Phossil\Lib\PhpInternals\VersionedPointedTypeResolver(
                 $php_version,
             ),
         );
 
-        $eg = $dereferencer->deref(new \Reli\Lib\Process\Pointer\Pointer(
-            \Reli\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals::class,
+        $eg = $dereferencer->deref(new \Phossil\Lib\Process\Pointer\Pointer(
+            \Phossil\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals::class,
             $eg_address,
             $zend_type_reader->sizeOf('zend_executor_globals'),
         ));
@@ -1012,8 +1012,8 @@ class VariableReaderIntegrationTest extends BaseTestCase
         // ("no memory region found" in dump analysis, or
         // garbage pointer in live process).
         $cg = $dereferencer->deref(
-            new \Reli\Lib\Process\Pointer\Pointer(
-                \Reli\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals::class,
+            new \Phossil\Lib\Process\Pointer\Pointer(
+                \Phossil\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals::class,
                 $cg_address,
                 $zend_type_reader->sizeOf('zend_compiler_globals'),
             ),
@@ -1072,10 +1072,10 @@ class VariableReaderIntegrationTest extends BaseTestCase
         $memory_reader = new MemoryReader();
         $zend_type_reader_creator = new ZendTypeReaderCreator();
 
-        $preload_file = tempnam('/tmp/reli-test', 'preload-');
-        $target_file = tempnam('/tmp/reli-test', 'target-');
-        $pid_writer = tempnam('/tmp/reli-test', 'pidwr-');
-        $pid_file = tempnam('/tmp/reli-test', 'pidf-');
+        $preload_file = tempnam('/tmp/phossil-test', 'preload-');
+        $target_file = tempnam('/tmp/phossil-test', 'target-');
+        $pid_writer = tempnam('/tmp/phossil-test', 'pidwr-');
+        $pid_file = tempnam('/tmp/phossil-test', 'pidf-');
         chmod($preload_file, 0777);
         chmod($target_file, 0777);
         chmod($pid_writer, 0777);
@@ -1124,7 +1124,7 @@ class VariableReaderIntegrationTest extends BaseTestCase
                 '-v', "$target_file:/source:rw",
                 '-v', "$pid_writer:/pid-writer:rw",
                 '-v', "$pid_file:/target-pid:rw",
-                '-v', '/tmp/reli-test:/tmp/reli-test:rw',
+                '-v', '/tmp/phossil-test:/tmp/phossil-test:rw',
                 $docker_image_name, '-c',
                 "php $php_ini"
                 . ' -dauto_prepend_file=/pid-writer'
@@ -1428,7 +1428,7 @@ class VariableReaderIntegrationTest extends BaseTestCase
     ): PhpGlobalsFinder {
         $integer_reader = new LittleEndianReader();
         $binary_analysis_cache = new BinaryAnalysisCache(
-            sys_get_temp_dir() . '/reli-test-' . uniqid(),
+            sys_get_temp_dir() . '/phossil-test-' . uniqid(),
         );
         $process_memory_map_creator = ProcessMemoryMapCreator::create();
         $binary_fingerprint_creator = new BinaryFingerprintCreator(

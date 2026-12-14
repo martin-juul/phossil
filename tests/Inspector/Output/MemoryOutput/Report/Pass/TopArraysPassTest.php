@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
 
 /**
  * Tests target the substrate (in-memory) path of TopArraysPass. The
@@ -32,7 +32,7 @@ class TopArraysPassTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->db_path = tempnam(sys_get_temp_dir(), 'reli_top_arrays_test_') . '.db';
+        $this->db_path = tempnam(sys_get_temp_dir(), 'phossil_top_arrays_test_') . '.db';
     }
 
     protected function tearDown(): void

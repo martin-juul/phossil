@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\MemoryMap;
+namespace Phossil\Lib\Process\MemoryMap;
 
-use Reli\BaseTestCase;
-use Reli\Lib\File\CatFileReader;
+use Phossil\BaseTestCase;
+use Phossil\Lib\File\CatFileReader;
 
 class ProcessMemoryMapReaderTest extends BaseTestCase
 {

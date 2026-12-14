@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Exec;
+namespace Phossil\Lib\Process\Exec;
 
 use Hamcrest\Type\IsCallable;
-use Reli\BaseTestCase;
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceX64;
-use Reli\Lib\Libc\Unistd\Execvp;
-use Reli\Lib\Process\Exec\Internal\Pcntl;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
-use Reli\Lib\System\OnShutdown;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceX64;
+use Phossil\Lib\Libc\Unistd\Execvp;
+use Phossil\Lib\Process\Exec\Internal\Pcntl;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Lib\System\OnShutdown;
 
 class TraceeExecutorTest extends BaseTestCase
 {

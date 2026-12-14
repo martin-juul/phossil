@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendVmStack;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendVmStack;
+use Phossil\Lib\Process\MemoryLocation;
 
 final class VmStackMemoryLocation extends MemoryLocation
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Sidecar\Client;
+namespace Phossil\Sidecar\Client;
 
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -25,7 +25,7 @@ class SocketPathResolverTest extends TestCase
     {
         $xdg = getenv('XDG_RUNTIME_DIR');
         $this->xdgBackup = is_string($xdg) ? $xdg : null;
-        $this->scratch = sys_get_temp_dir() . '/reli-sockres-' . getmypid() . '-' . mt_rand();
+        $this->scratch = sys_get_temp_dir() . '/phossil-sockres-' . getmypid() . '-' . mt_rand();
         mkdir($this->scratch, 0o700, true);
     }
 
@@ -58,7 +58,7 @@ class SocketPathResolverTest extends TestCase
     {
         putenv('XDG_RUNTIME_DIR=' . $this->scratch);
         $this->assertSame(
-            $this->scratch . '/reli/sidecar.sock',
+            $this->scratch . '/phossil/sidecar.sock',
             SocketPathResolver::resolveDefault(),
         );
     }
@@ -67,7 +67,7 @@ class SocketPathResolverTest extends TestCase
     {
         putenv('XDG_RUNTIME_DIR=' . $this->scratch . '/');
         $this->assertSame(
-            $this->scratch . '/reli/sidecar.sock',
+            $this->scratch . '/phossil/sidecar.sock',
             SocketPathResolver::resolveDefault(),
         );
     }
@@ -89,7 +89,7 @@ class SocketPathResolverTest extends TestCase
 
     public function testAssertParentSafeCreatesMissingParentAt0700(): void
     {
-        $socketPath = $this->scratch . '/reli/sidecar.sock';
+        $socketPath = $this->scratch . '/phossil/sidecar.sock';
         SocketPathResolver::assertParentSafe($socketPath);
         $this->assertDirectoryExists(dirname($socketPath));
         $this->assertSame(0o700, fileperms(dirname($socketPath)) & 0o777);
@@ -97,7 +97,7 @@ class SocketPathResolverTest extends TestCase
 
     public function testAssertParentSafeAcceptsExistingCorrectDir(): void
     {
-        $parent = $this->scratch . '/reli';
+        $parent = $this->scratch . '/phossil';
         mkdir($parent, 0o700);
         SocketPathResolver::assertParentSafe($parent . '/sidecar.sock');
         // no throw = pass
@@ -106,7 +106,7 @@ class SocketPathResolverTest extends TestCase
 
     public function testAssertParentSafeRejectsWrongMode(): void
     {
-        $parent = $this->scratch . '/reli';
+        $parent = $this->scratch . '/phossil';
         mkdir($parent, 0o755);
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessageMatches('/mode 0755.*expected 0700/');

@@ -2,7 +2,7 @@
 
 Goal: drive the practical coverage of `inspector:memory:dump` /
 `inspector:memory:report` toward 100% by running it against a
-spread of real-world PHP apps from GitHub, recording the gaps reli
+spread of real-world PHP apps from GitHub, recording the gaps phossil
 exposes, and noting wasteful-memory shapes worth feeding back to
 upstream projects.
 
@@ -12,7 +12,7 @@ shift between releases.
 
 ## Method
 
-Targets bootstrapped to a stable peak, then `sleep(120)`; reli attaches
+Targets bootstrapped to a stable peak, then `sleep(120)`; phossil attaches
 non-destructively. Each target was run twice through the pipeline:
 
 - **path 1 — live**: `inspector:memory -p PID -f rmem -o T.live.rmem`
@@ -21,7 +21,7 @@ non-destructively. Each target was run twice through the pipeline:
 
 Both `*.rmem` snapshots were then fed to
 `inspector:memory:report --output=...` and the two reports
-diffed. Capture scripts: `/tmp/reli-memprobe/` (probe.sh + hold-*.php)
+diffed. Capture scripts: `/tmp/phossil-memprobe/` (probe.sh + hold-*.php)
 on the survey host.
 
 PHP target: 8.4.19 NTS, NTS-only sandbox. dockerd was not used —
@@ -32,7 +32,7 @@ libphp.so.
 ## Targets and headline numbers
 
 `memory_get_usage(true)` is what the target itself reports;
-`Heap` / `% analyzed` are reli's. Each row shows the live path first,
+`Heap` / `% analyzed` are phossil's. Each row shows the live path first,
 then the offline path.
 
 | Target              | mgu(true) | Heap (live)  | % analyzed (live)  | Heap (analyzed) | % analyzed (analyzed) |
@@ -49,13 +49,13 @@ then the offline path.
    `hold-json-config.php`. Everything else is a real GitHub project
    bootstrapped to its first idle moment.
 
-## Reli gaps surfaced by this survey
+## Phossil gaps surfaced by this survey
 
 The two paths *should* converge on the same numbers — the dump format
 is supposed to be a faithful snapshot of what the live path sees.
 They don't. The deltas are big enough that current reports are not
-trustworthy as ground truth for "how much of the heap is reli
-covering"; they're trustworthy as "how much reli covered on this
+trustworthy as ground truth for "how much of the heap is phossil
+covering"; they're trustworthy as "how much phossil covered on this
 particular path." Until parity is restored, treat the live number
 as the optimistic bound and the offline number as the pessimistic
 bound; the truth is somewhere between.
@@ -128,7 +128,7 @@ should be derived from there or from the same node-set the rest
 of the report is built on, instead of whatever it's doing today.
 
 This also reframes G2 below: laravel's `105.8 % analyzed` isn't
-"reli double-counts allocations on the live path", it's the same
+"phossil double-counts allocations on the live path", it's the same
 broken Overview accounting tipping into the >100 % regime on
 particular heap shapes.
 
@@ -228,7 +228,7 @@ Refinement direction (deferred to a separate PR):
   drops the overhead-placeholder when a real location turns
   up at the same address (opcache, in particular, trims
   reserved tails when it copies class tables and similar
-  structures into its own SHM segment, so what reli reads as
+  structures into its own SHM segment, so what phossil reads as
   "the array's unused capacity" can legitimately contain
   unrelated live data — the placeholder yielding to the real
   location is what keeps that case correct).
@@ -307,7 +307,7 @@ above, so its absence no longer dominates the gap.
 
 `laravel.live` reports `Heap: 24.68 MB (105.8% analyzed)`. The
 denominator (presumably `memory_get_usage(true)` = 24.00 MB on
-this run) is smaller than the numerator. Either reli is double-
+this run) is smaller than the numerator. Either phossil is double-
 counting some allocation class on the live path, or the wrong
 denominator is being used (probably `memory_get_usage(true)` —
 which excludes ZendMM internal overhead — instead of "total bytes
@@ -353,7 +353,7 @@ analyzed : rmem:explore --node=42335   (same logical cycle)
 Same logical object, different node IDs. That makes diff workflows
 ("did this allocation grow between snapshots?") harder than they
 need to be — the user has to re-resolve the path each time. Not a
-correctness bug, but a usability one if reli ever wants stable
+correctness bug, but a usability one if phossil ever wants stable
 diffing on top of `inspector:memory:compare`.
 
 A keyed identifier (e.g. content-hash of the path-from-root, or
@@ -363,15 +363,15 @@ unchanged static data.
 
 ### G5. "Only X% of heap analyzed — Y MB unaccounted" has no breakdown
 
-When reli warns that some of the heap is unaccounted-for, it gives
+When phossil warns that some of the heap is unaccounted-for, it gives
 the byte count and stops. The report has every other ingredient to
 say *which* bytes:
 
 - the ZendMM bin walker has already enumerated every live slot
 - `inspector:memory:dump:inspect` knows the memory map
 - the unaccounted bytes must be in some union of (chunk-internal
-  free space, large-allocation runs reli skipped, anonymous mmap
-  regions reli didn't reach into, glibc heap, FFI/extension
+  free space, large-allocation runs phossil skipped, anonymous mmap
+  regions phossil didn't reach into, glibc heap, FFI/extension
   allocators)
 
 A short "Unaccounted regions" section listing
@@ -405,8 +405,8 @@ case (e.g., `name -> ?` with thousands of pointing references) is
 almost certainly `ZendString` — which is a known, intentionally
 unresolved type, but rendering it as `?` is just a typo in the
 formatter. Pick a stable rendering ("&lt;ZendString&gt;",
-"@string", whatever) so users can tell "reli knew but suppressed"
-from "reli didn't know."
+"@string", whatever) so users can tell "phossil knew but suppressed"
+from "phossil didn't know."
 
 ### G8. `Top Arrays` row #0 (`interned_strings`) and similar pseudo-roots have no gloss
 
@@ -460,10 +460,10 @@ for big heaps the offline path is a factor of ~1.7 faster end-to-end.
 WordPress can't be bootstrapped to a representative idle state
 without a working DB; with no DB, `wp_check_php_mysql_versions()`
 calls `wp_die()` at line 354 of wp-load.php. Our hold script
-intercepted via `register_shutdown_function`, so reli captured
+intercepted via `register_shutdown_function`, so phossil captured
 *post-die* state — heap is 3.65 MB, 18.1 % of it unaccounted.
 That coverage gap is plausibly WP's `$GLOBALS` superglobal
-machinery that reli's symbol-table walker doesn't enter (the
+machinery that phossil's symbol-table walker doesn't enter (the
 WP-specific cases are `$GLOBALS['wp_locale']`, `$GLOBALS['wpdb']`).
 
 For a fairer WP profile in future surveys: spin up
@@ -473,8 +473,8 @@ for this pass.
 
 ## Wasteful memory observed in the surveyed apps
 
-These are observations about the *targets*, not reli. Each is the
-shape reli's report flagged most prominently for that target.
+These are observations about the *targets*, not phossil. Each is the
+shape phossil's report flagged most prominently for that target.
 
 ### Laravel (idle artisan list, ~24 MB)
 
@@ -509,7 +509,7 @@ shape reli's report flagged most prominently for that target.
   `guess()` would save it.
 - **`ComposerStaticInit*::prefixLengthsPsr4` cycle**: not a real
   cycle in the GC sense (back-edge is via the static property),
-  but reli flags it. Minor.
+  but phossil flags it. Minor.
 
 ### Composer (bootstrap with own composer.json, ~10 MB)
 
@@ -521,7 +521,7 @@ shape reli's report flagged most prominently for that target.
   post-install `unset($this->lockDataCache)` would free it.
 - **Composer's local `Constraint` and `MultiConstraint` objects**:
   240 identical-shape `Constraint` (28 KB) + 133 identical
-  `MultiConstraint` (17 KB). reli's `structural_duplicate`
+  `MultiConstraint` (17 KB). phossil's `structural_duplicate`
   finding correctly flags these — they're constraint expressions
   with identical operator+version content but distinct instances
   per package edge. A constraint-intern table at parse time would
@@ -561,14 +561,14 @@ shape reli's report flagged most prominently for that target.
   driving 7.36 MB of the 27 MB heap. Streaming the JSON via
   `simdjson` or `json_decode` chunked into a generator avoids
   this entirely.
-- **`tags: ['php','reli','memory']`** — those three string literals
+- **`tags: ['php','phossil','memory']`** — those three string literals
   appear 20 k times because every `$row['tags']` is a freshly
   constructed array. PHP's compile-time interning never sees
   these because they came from JSON, not source. Out-of-band
   intern-pool keyed by content hash would save 20 k × 3 strings.
 - **ZendMM fragmentation already pinning a chunk after just one
   decode**: `1 in-use chunk is ≥90% empty but cannot be returned
-  to the OS`. Reli's `zendmm_chunks_pinned_by_fragmentation`
+  to the OS`. Phossil's `zendmm_chunks_pinned_by_fragmentation`
   finding correctly identifies the long-tail problem
   (long-lived strings scattered, blocking chunk return).
 
@@ -582,10 +582,10 @@ shape reli's report flagged most prominently for that target.
   request-scoped frameworks try to avoid. WeakReference on the
   `customer`/`order` back-edges is the right call.
 - **`Order::$createdAt` makes 5 000 `DateTimeImmutable`s** that
-  reli's `companion_cluster` finding correctly pairs with
+  phossil's `companion_cluster` finding correctly pairs with
   Order. ZendMM bin 16 (320 B) carries 15 k `OrderLine` allocations.
 - **`OrderLine::$order` 1:N fan-in (15 000 → 5 000 = 3 each)** —
-  reli's `shared_fanin` correctly identifies that lines→order is
+  phossil's `shared_fanin` correctly identifies that lines→order is
   shared, so collapsing OrderLine to a struct-of-fields keyed on
   the parent order would save the per-line ZendObject overhead
   (~120 B × 15 000 = 1.72 MB).
@@ -608,11 +608,11 @@ shape reli's report flagged most prominently for that target.
 
 - The composer-src target's "`$composer->locker->lockDataCache`
   cycle" finding is flagged 3 times (`3 identical cycles`) for what
-  is logically one structure — looks like reli is finding three
+  is logically one structure — looks like phossil is finding three
   back-edges into the same conceptual graph. Worth confirming the
   detector doesn't over-count when one root has multiple
   re-entries.
-- Reli's report does not surface **opcache-occupied bytes** that
+- Phossil's report does not surface **opcache-occupied bytes** that
   would be in shared memory in a real SAPI deployment. Every CLI
   process surveyed is paying for op_array bodies (`ZendOpArrayBody`
   is the dominant type in 5 of 7 targets) that, in fpm/franken,
@@ -625,7 +625,7 @@ shape reli's report flagged most prominently for that target.
 ## Reproducing this survey
 
 The probe scripts and report outputs are not committed. They live
-at `/tmp/reli-memprobe/` on the survey host:
+at `/tmp/phossil-memprobe/` on the survey host:
 
 ```
 apps/                        # cloned PHP apps (laravel, symfony-demo, …)

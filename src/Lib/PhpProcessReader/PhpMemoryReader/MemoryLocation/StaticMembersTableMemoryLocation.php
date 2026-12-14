@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendClassEntry;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\MemoryLocation;
-use Reli\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendClassEntry;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\MemoryLocation;
+use Phossil\Lib\Process\Pointer\Dereferencer;
 
 final class StaticMembersTableMemoryLocation extends MemoryLocation
 {

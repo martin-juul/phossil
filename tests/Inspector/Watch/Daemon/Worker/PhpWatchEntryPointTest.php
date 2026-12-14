@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Worker;
+namespace Phossil\Inspector\Watch\Daemon\Worker;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\Amphp\WorkerEntryPointInterface;
+use Phossil\Lib\Amphp\WorkerEntryPointInterface;
 
 class PhpWatchEntryPointTest extends TestCase
 {

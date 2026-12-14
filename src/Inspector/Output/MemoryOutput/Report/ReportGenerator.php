@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,40 +11,40 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report;
+namespace Phossil\Inspector\Output\MemoryOutput\Report;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\PassInterface;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\BinHistogramPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\BinPeriodicityPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\BinShapePass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\BlameAllocationPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\CallStackPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\ChokePointPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\ChunkCacheHeuristicPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\ChunkFragmentationPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\ClassRankingPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\CompanionDetectionPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\CycleClusterPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\DedupCandidatePass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\DrillDownPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\DynamicPropertiesPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\GcPendingPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\NonTreeEdgePass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\OverviewPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\OwnershipPatternPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\PerPropertyMemoryPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\PropertyScalingPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\RetainedSizeConfidencePass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\StructuralDedupPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\TopArraysPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\TopStringsPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\TypeBreakdownPass;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\LinkCacheMode;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\LinkNameResolver;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\PassInterface;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\BinHistogramPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\BinPeriodicityPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\BinShapePass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\BlameAllocationPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\CallStackPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\ChokePointPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\ChunkCacheHeuristicPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\ChunkFragmentationPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\ClassRankingPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\CompanionDetectionPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\CycleClusterPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\DedupCandidatePass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\DrillDownPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\DynamicPropertiesPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\GcPendingPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\NonTreeEdgePass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\OverviewPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\OwnershipPatternPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\PerPropertyMemoryPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\PropertyScalingPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\RetainedSizeConfidencePass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\StructuralDedupPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\TopArraysPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\TopStringsPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\TypeBreakdownPass;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\LinkCacheMode;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\LinkNameResolver;
 
 final class ReportGenerator
 {
@@ -88,7 +88,7 @@ final class ReportGenerator
         int $mmap_size_bytes = 2147483648,
     ): ReportResult {
         // Make sure the indexes report passes need exist on this database,
-        // even if it was captured by an older Reli version. CREATE INDEX
+        // even if it was captured by an older Phossil version. CREATE INDEX
         // IF NOT EXISTS is a no-op when the index already exists.
         $this->ensureReportIndexes($db);
 
@@ -550,7 +550,7 @@ final class ReportGenerator
 
     /**
      * Backfill any indexes the report passes rely on, so databases
-     * captured by an older Reli build still benefit on the very next
+     * captured by an older Phossil build still benefit on the very next
      * report run. CREATE INDEX IF NOT EXISTS is a no-op once the
      * index exists; on the first run it does a single sequential
      * scan + sort, paid back many times over by the queries that
@@ -571,7 +571,7 @@ final class ReportGenerator
             // v3 pushes the two constant filters into the partial-index
             // WHERE clause so the index only carries the (typically tiny)
             // subset of edges actually queried by NonTreeEdgePass — the
-            // build cost drops from ~144s on analyze3.rbt to single-digit
+            // build cost drops from ~144s on analyze3.magband to single-digit
             // seconds. Drop the older variants so old captures don't
             // pay for two indexes side by side.
             $db->exec('DROP INDEX IF EXISTS idx_context_edges_run_tree_strength_link');

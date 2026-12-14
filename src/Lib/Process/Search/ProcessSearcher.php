@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Search;
+namespace Phossil\Lib\Process\Search;
 
-use Reli\Lib\File\FileReaderInterface;
-use Reli\Lib\Process\ProcFileSystem\CommandLineEnumerator;
-use Reli\Lib\Process\ProcFileSystem\ThreadEnumerator;
-use Reli\Lib\Process\ProcFileSystem\ThreadNameReader;
+use Phossil\Lib\File\FileReaderInterface;
+use Phossil\Lib\Process\ProcFileSystem\CommandLineEnumerator;
+use Phossil\Lib\Process\ProcFileSystem\ThreadEnumerator;
+use Phossil\Lib\Process\ProcFileSystem\ThreadNameReader;
 
 final class ProcessSearcher implements ProcessSearcherInterface
 {

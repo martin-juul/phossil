@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,29 +11,29 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
-use Reli\Inspector\Output\TraceOutput\BinaryTraceOutput;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Converter\Magband\MagbandWriter;
+use Phossil\Inspector\Output\TraceOutput\MagbandOutput;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 /**
  * Manages the lifecycle of a continuous trace recording within watch.
  *
- * - start(): create a new .rbt file and begin recording
+ * - start(): create a new .magband file and begin recording
  * - recordSample(): write a trace sample (called each poll while active)
- * - stop(): finalize and close the .rbt file
+ * - stop(): finalize and close the .magband file
  *
  * Only one session can be active at a time per instance.
  */
 final class TraceSession
 {
-    private ?BinaryTraceOutput $output = null;
+    private ?MagbandOutput $output = null;
     private ?string $current_path = null;
 
     /**
      * @param string $output_dir  Directory for trace output files
-     * @param int $sampling_period_us  Sampling period in microseconds for .rbt header
+     * @param int $sampling_period_us  Sampling period in microseconds for .magband header
      */
     public function __construct(
         private string $output_dir,
@@ -55,7 +55,7 @@ final class TraceSession
         $date = \date('Ymd-His', (int)$timestamp);
         $ms = \sprintf('%03d', (int)(($timestamp - \floor($timestamp)) * 1000.0));
         $this->current_path = \sprintf(
-            '%s/watch-trace-%d-%s.%s.rbt',
+            '%s/watch-trace-%d-%s.%s.magband',
             $this->output_dir,
             $pid,
             $date,
@@ -67,12 +67,12 @@ final class TraceSession
             throw new \RuntimeException("Failed to open trace output: {$this->current_path}");
         }
 
-        $writer = new BinaryTraceWriter(
+        $writer = new MagbandWriter(
             $stream,
             $this->sampling_period_us,
             has_timestamps: true,
         );
-        $this->output = new BinaryTraceOutput($writer);
+        $this->output = new MagbandOutput($writer);
     }
 
     /**
@@ -86,7 +86,7 @@ final class TraceSession
     /**
      * Stop the current trace recording session.
      *
-     * Finalizes the .rbt file (checkpoint + segment end). When the session
+     * Finalizes the .magband file (checkpoint + segment end). When the session
      * was opened but no sample was ever recorded — e.g. ENTER fired and
      * `--oneshot` terminated the watch loop on the next poll, before the
      * first sample could be taken — the trace file would otherwise be left

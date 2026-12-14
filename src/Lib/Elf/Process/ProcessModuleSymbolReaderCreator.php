@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Process;
+namespace Phossil\Lib\Elf\Process;
 
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Elf\SymbolResolver\Elf64CachedSymbolResolver;
-use Reli\Lib\Elf\SymbolResolver\SymbolResolverCreatorInterface;
-use Reli\Lib\Elf\Tls\Aarch64LinuxThreadPointerRetriever;
-use Reli\Lib\Elf\Tls\LibThreadDbTlsFinder;
-use Reli\Lib\Elf\Tls\MuslTlsFinder;
-use Reli\Lib\Elf\Tls\ThreadPointerRetrieverInterface;
-use Reli\Lib\Elf\Tls\TlsFinderException;
-use Reli\Lib\Elf\Tls\X64LinuxThreadPointerRetriever;
-use Reli\Lib\System\Architecture;
-use Reli\Lib\File\PathResolver\ProcessPathResolver;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Elf\SymbolResolver\Elf64CachedSymbolResolver;
+use Phossil\Lib\Elf\SymbolResolver\SymbolResolverCreatorInterface;
+use Phossil\Lib\Elf\Tls\Aarch64LinuxThreadPointerRetriever;
+use Phossil\Lib\Elf\Tls\LibThreadDbTlsFinder;
+use Phossil\Lib\Elf\Tls\MuslTlsFinder;
+use Phossil\Lib\Elf\Tls\ThreadPointerRetrieverInterface;
+use Phossil\Lib\Elf\Tls\TlsFinderException;
+use Phossil\Lib\Elf\Tls\X64LinuxThreadPointerRetriever;
+use Phossil\Lib\System\Architecture;
+use Phossil\Lib\File\PathResolver\ProcessPathResolver;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 final class ProcessModuleSymbolReaderCreator implements ProcessModuleSymbolReaderCreatorInterface
 {
@@ -129,7 +129,7 @@ final class ProcessModuleSymbolReaderCreator implements ProcessModuleSymbolReade
                     $root_link_map_address,
                 );
                 $tls_block_address = $tls_finder->findTlsBlock($pid, $link_map?->this_address);
-            } catch (TlsFinderException | \Reli\Lib\Process\MemoryReader\MemoryReaderException) {
+            } catch (TlsFinderException | \Phossil\Lib\Process\MemoryReader\MemoryReaderException) {
                 // glibc path failed — try musl fallback
                 // musl has no libthread_db.so; detect via /lib/ld-musl-* in maps
                 $is_musl = $process_memory_map->findByNameRegex('ld-musl') !== [];
@@ -145,7 +145,7 @@ final class ProcessModuleSymbolReaderCreator implements ProcessModuleSymbolReade
                             $this->integer_reader,
                         );
                         $tls_block_address = $musl_tls_finder->findTlsBlock($pid, null);
-                    } catch (TlsFinderException | \Reli\Lib\Process\MemoryReader\MemoryReaderException) {
+                    } catch (TlsFinderException | \Phossil\Lib\Process\MemoryReader\MemoryReaderException) {
                     }
                 }
             }

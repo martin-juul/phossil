@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals;
+namespace Phossil\Lib\PhpInternals;
 
 use PHPUnit\Framework\Attributes\Test;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 class ResolveMapPtrTest extends BaseTestCase
 {

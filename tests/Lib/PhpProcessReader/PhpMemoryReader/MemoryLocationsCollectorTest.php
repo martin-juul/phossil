@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,48 +11,48 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryLimitErrorDetails;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\LinkMapLoader;
-use Reli\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\File\CatFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
-use Reli\Lib\PhpProcessReader\TsrmGlobalsResolver;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ArrayContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer\LocationTypeAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ObjectClassAnalyzer\ObjectClassAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\Result\RegionsSummary;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
-use Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportGenerator;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\PdoContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpSymbolReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryLimitErrorDetails;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\LinkMapLoader;
+use Phossil\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\File\CatFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
+use Phossil\Lib\PhpProcessReader\TsrmGlobalsResolver;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\ArrayContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer\LocationTypeAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ObjectClassAnalyzer\ObjectClassAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\Result\RegionsSummary;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
+use Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportGenerator;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\PdoContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpSymbolReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\TargetPhpVmProvider;
 
 #[Group('target-version')]
 #[RunTestsInSeparateProcesses]
@@ -157,7 +157,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -396,7 +396,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -448,7 +448,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
         );
 
         // ---- set up streaming sink (in-memory SQLite) ----
-        $tmp_path = tempnam(sys_get_temp_dir(), 'reli_test_stream_') . '.sqlite3';
+        $tmp_path = tempnam(sys_get_temp_dir(), 'phossil_test_stream_') . '.sqlite3';
         $driver = new SqliteDriver($tmp_path);
         $pdo_output = new PdoMemoryOutput($driver);
         [$sink, $run_id, $db] = $pdo_output->createStreamingSink();
@@ -570,7 +570,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -727,7 +727,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -900,7 +900,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -1070,7 +1070,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -1264,7 +1264,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -1450,7 +1450,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -1583,7 +1583,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -1876,7 +1876,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -1943,7 +1943,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
             new BinaryAnalysisCache(sys_get_temp_dir()),
             new ContainerAwarePathResolver(),
         );
-        $tmp_path = tempnam(sys_get_temp_dir(), 'reli_test_gen_') . '.sqlite3';
+        $tmp_path = tempnam(sys_get_temp_dir(), 'phossil_test_gen_') . '.sqlite3';
         $driver = new SqliteDriver($tmp_path);
         $pdo_output = new PdoMemoryOutput($driver);
         [$sink, $run_id, $db] = $pdo_output->createStreamingSink();
@@ -2054,7 +2054,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -2191,7 +2191,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -2345,7 +2345,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -2500,7 +2500,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -2606,7 +2606,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                     /** @var array<mixed> $value */
                     foreach ($value as $loc) {
                         if (
-                            $loc instanceof \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation
+                            $loc instanceof \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation
                             && $loc->class_name === 'SimpleXMLElement'
                         ) {
                             $sxe_object_sizes[] = $loc->size;
@@ -2692,7 +2692,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -2865,7 +2865,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 $locs = $tree['#locations'];
                 foreach ($locs as $loc) {
                     if (
-                        $loc instanceof \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation
+                        $loc instanceof \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation
                         && $loc->class_name === 'SimpleXMLIterator'
                     ) {
                         $found_iterator_class = true;
@@ -2943,7 +2943,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -3072,7 +3072,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
         // upstream struct is `{ char *data; size_t fpos; size_t fsize;
         // size_t smax; int mode; }` (raw byte buffer) and from 8.1
         // onwards it is `{ zend_string *data; size_t fpos; int mode; }`.
-        // Reli's PhpStreamMemoryData class and every reli header
+        // Phossil's PhpStreamMemoryData class and every phossil header
         // (v70.h..v80.h) declare the 8.1+ shape, so on every old PHP
         // version the `data` field is treated as a `zend_string *` and
         // the deref reads raw stream content as `gc.refcount` / `len`,
@@ -3083,7 +3083,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
         //
         // The skip below only checks V80 because this test runs through
         // `provideFromV80` (V80, V81, …) — v70..v79 are never exercised
-        // here, so we don't need to spell them out. v81+ matches reli's
+        // here, so we don't need to spell them out. v81+ matches phossil's
         // declaration and produces a real link.
         //
         // TODO: model the v70..v80 raw-buffer layout in
@@ -3123,27 +3123,27 @@ class MemoryLocationsCollectorTest extends BaseTestCase
         $target_script =
             <<<'CODE'
             <?php
-            $stdio_path = tempnam(sys_get_temp_dir(), 'reli-stdio-');
+            $stdio_path = tempnam(sys_get_temp_dir(), 'phossil-stdio-');
             $stdio_stream = fopen($stdio_path, 'r+');
             $tmp_stream = tmpfile();
 
-            $sock_path = sys_get_temp_dir() . '/reli-sock-' . uniqid();
+            $sock_path = sys_get_temp_dir() . '/phossil-sock-' . uniqid();
             $server = stream_socket_server('unix://' . $sock_path);
 
-            $glob_dir = sys_get_temp_dir() . '/reli-glob-' . uniqid();
+            $glob_dir = sys_get_temp_dir() . '/phossil-glob-' . uniqid();
             mkdir($glob_dir);
             touch($glob_dir . '/a.txt');
             $glob_stream = opendir('glob://' . $glob_dir . '/*.txt');
 
-            class ReliTestStream {
+            class PhossilTestStream {
                 public $context;
-                public $marker = 'RELI_USERSPACE_MARKER';
+                public $marker = 'PHOSSIL_USERSPACE_MARKER';
                 private $eof = false;
                 public function stream_open($path, $mode, $options, &$opened_path) { return true; }
                 public function stream_eof() { return $this->eof; }
                 public function stream_read($count) { $this->eof = true; return ''; }
             }
-            stream_wrapper_register('relitest', ReliTestStream::class);
+            stream_wrapper_register('relitest', PhossilTestStream::class);
             $userspace_stream = fopen('relitest://hello', 'r');
 
             echo "ready\n";
@@ -3176,7 +3176,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -3306,10 +3306,10 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                     $fd = $value['stream_fd'] ?? null;
                     $hasStreamLoc = $hasLocationOfClass(
                         $value,
-                        \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryLocation::class,
+                        \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryLocation::class,
                     );
                     if ($label === 'STDIO') {
-                        if (is_string($orig_path) && str_contains($orig_path, 'reli-stdio-')) {
+                        if (is_string($orig_path) && str_contains($orig_path, 'phossil-stdio-')) {
                             if (is_int($fd) && $fd > 2) {
                                 $found_stdio_with_orig_path = true;
                             }
@@ -3317,7 +3317,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                                 $hasStreamLoc
                                 && $hasLocationOfClass(
                                     $value,
-                                    \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStdioStreamDataMemoryLocation::class,
+                                    \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStdioStreamDataMemoryLocation::class,
                                 )
                             ) {
                                 $found_stdio_with_locations = true;
@@ -3337,7 +3337,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                                 $hasStreamLoc
                                 && $hasLocationOfClass(
                                     $value,
-                                    \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpNetstreamDataMemoryLocation::class,
+                                    \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpNetstreamDataMemoryLocation::class,
                                 )
                             ) {
                                 $found_unix_socket_with_locations = true;
@@ -3345,7 +3345,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                         }
                     }
                     // glob:// streams: _php_stream_opendir does not populate
-                    // php_stream->orig_path, but reli reconstructs a synthetic
+                    // php_stream->orig_path, but phossil reconstructs a synthetic
                     // 'glob://<path>/<pattern>' from the (path, pattern) pair
                     // that lives at the tail of php_glob_stream_data (after
                     // the libc-internal glob_t header).
@@ -3353,7 +3353,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                         if (
                             is_string($orig_path)
                             && str_starts_with($orig_path, 'glob://')
-                            && str_contains($orig_path, 'reli-glob-')
+                            && str_contains($orig_path, 'phossil-glob-')
                             && str_contains($orig_path, '*.txt')
                         ) {
                             $found_glob_with_pattern = true;
@@ -3361,7 +3361,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                                 $hasStreamLoc
                                 && $hasLocationOfClass(
                                     $value,
-                                    \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpGlobStreamDataMemoryLocation::class,
+                                    \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpGlobStreamDataMemoryLocation::class,
                                 )
                             ) {
                                 $found_glob_with_locations = true;
@@ -3375,7 +3375,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                                 $hasStreamLoc
                                 && $hasLocationOfClass(
                                     $value,
-                                    \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpUserstreamDataMemoryLocation::class,
+                                    \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpUserstreamDataMemoryLocation::class,
                                 )
                             ) {
                                 $found_userspace_with_locations = true;
@@ -3480,7 +3480,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -3884,7 +3884,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -3935,7 +3935,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
             new TargetPhpSettings(php_version: $php_version)
         );
 
-        $tmp_path = tempnam(sys_get_temp_dir(), 'reli_test_stream_') . '.sqlite3';
+        $tmp_path = tempnam(sys_get_temp_dir(), 'phossil_test_stream_') . '.sqlite3';
         $driver = new SqliteDriver($tmp_path);
         $pdo_output = new PdoMemoryOutput($driver);
         [$sink, $run_id, $db] = $pdo_output->createStreamingSink();
@@ -4123,7 +4123,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -4377,7 +4377,7 @@ class MemoryLocationsCollectorTest extends BaseTestCase
                 ),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),

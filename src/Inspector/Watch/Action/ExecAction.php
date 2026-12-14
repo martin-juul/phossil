@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Action;
+namespace Phossil\Inspector\Watch\Action;
 
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class ExecAction implements ActionInterface
 {
@@ -38,11 +38,11 @@ final class ExecAction implements ActionInterface
         WatchContext $context,
     ): void {
         $env = [
-            'RELI_WATCH_PID' => (string)$process->pid,
-            'RELI_WATCH_TRIGGER' => $event->trigger_name,
-            'RELI_WATCH_MEMORY_USAGE' => (string)$context->heap_stats->size,
-            'RELI_WATCH_MEMORY_PEAK' => (string)$context->heap_stats->peak,
-            'RELI_WATCH_TIMESTAMP' => date('c', (int)$event->timestamp),
+            'PHOSSIL_WATCH_PID' => (string)$process->pid,
+            'PHOSSIL_WATCH_TRIGGER' => $event->trigger_name,
+            'PHOSSIL_WATCH_MEMORY_USAGE' => (string)$context->heap_stats->size,
+            'PHOSSIL_WATCH_MEMORY_PEAK' => (string)$context->heap_stats->peak,
+            'PHOSSIL_WATCH_TIMESTAMP' => date('c', (int)$event->timestamp),
         ];
 
         // Fire-and-forget: redirect stdout/stderr to /dev/null

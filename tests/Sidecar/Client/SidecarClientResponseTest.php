@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Sidecar\Client;
+namespace Phossil\Sidecar\Client;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class SidecarClientResponseTest extends BaseTestCase
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader;
+namespace Phossil\Lib\PhpProcessReader;
 
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReader;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderException;
-use Reli\Lib\Elf\Tls\TlsFinderException;
-use Reli\Lib\PhpProcessReader\MainExecutable\MainExecutablePathResolver;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReader;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderException;
+use Phossil\Lib\Elf\Tls\TlsFinderException;
+use Phossil\Lib\PhpProcessReader\MainExecutable\MainExecutablePathResolver;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
 
 final class PhpSymbolReaderCreator
 {

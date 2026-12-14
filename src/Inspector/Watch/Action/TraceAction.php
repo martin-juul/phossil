@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Action;
+namespace Phossil\Inspector\Watch\Action;
 
-use Reli\Inspector\Output\TraceOutput\TraceOutput;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Output\TraceOutput\TraceOutput;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class TraceAction implements ActionInterface
 {
     /**
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      * @param int $eg_address
      * @param int $sg_address
      * @param int $depth

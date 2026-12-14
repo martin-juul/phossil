@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\FFI\FFIHelper;
 
 class JitCodeReaderTest extends BaseTestCase
 {

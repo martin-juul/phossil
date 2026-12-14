@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Rmem\Explore\RmemModel;
-use Reli\Rmem\Live\LiveHttpServer;
-use Reli\Rmem\Live\VizHtmlBuilder;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Rmem\Explore\RmemModel;
+use Phossil\Rmem\Live\LiveHttpServer;
+use Phossil\Rmem\Live\VizHtmlBuilder;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -35,7 +35,7 @@ use Symfony\Component\Console\Output\OutputInterface;
  *   GET  /api/events      SSE stream of focus_node events
  *   POST /api/navigate    JSON {"node_id": int} → broadcast focus_node
  */
-final class RmemLiveCommand extends ReliCommand
+final class RmemLiveCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

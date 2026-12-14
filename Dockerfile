@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install zip \
     && rm -rf /var/lib/apt/lists/*
 
-# Compile out bare assert() calls in the production image. The reli codebase
+# Compile out bare assert() calls in the production image. The phossil codebase
 # uses assert() for two distinct purposes: type narrowing for Psalm (the
 # downstream code is strictly typed and would crash with TypeError on
 # violation, so the assert is purely informational), and runtime contracts
@@ -23,7 +23,7 @@ RUN apt-get update && apt-get install -y \
 # the type-narrowing asserts still fire during phpunit.
 RUN echo 'zend.assertions=-1' > /usr/local/etc/php/conf.d/zz-assertions.ini
 
-# Bump PHP's runtime memory_limit. Several reli commands (notably
+# Bump PHP's runtime memory_limit. Several phossil commands (notably
 # inspector:peek-var, but also the eager symbol-resolver path used by
 # inspector:trace / inspector:memory:* on first attach) read the target
 # binary fully into a PHP string via FFI::string. With phpenv-style or
@@ -45,7 +45,7 @@ COPY . .
 
 # `.git` is in .dockerignore and composer.json has no `version` field, so
 # without help Composer can't infer the root package version and falls back
-# to `1.0.0+no-version-set`. That makes `reli --version` lie. The build arg
+# to `1.0.0+no-version-set`. That makes `phossil --version` lie. The build arg
 # lets the publish workflow inject the right value (tag for stable builds,
 # `<branch>-dev` alias for floating release-branch builds,
 # `dev-manual-<sha>` for one-off dispatch builds). For unset / empty arg
@@ -60,7 +60,7 @@ RUN if [ -n "${COMPOSER_ROOT_VERSION}" ]; then \
         composer install --no-dev; \
     fi
 
-# Build a setcap'd shadow copy of the PHP binary at /opt/reli/php-ptrace/php.
+# Build a setcap'd shadow copy of the PHP binary at /opt/phossil/php-ptrace/php.
 # Wrappers that actually need ptrace (docker:print-wrapper --profile=full)
 # override the container entrypoint to invoke this binary; that copy carries
 # cap_sys_ptrace=eip, so ptrace works under `--user <non-root>` even though
@@ -70,34 +70,34 @@ RUN if [ -n "${COMPOSER_ROOT_VERSION}" ]; then \
 # file capabilities returns EPERM from execve() in any environment whose
 # bounding set lacks the requested cap (default Docker, BuildKit, k8s without
 # explicit cap-add, etc.). Putting the cap on /usr/local/bin/php would force
-# every `docker run reliforp/reli-prof <cmd>` invocation to require
-# `--cap-add=SYS_PTRACE`, even for offline-only commands like rbt:analyze
+# every `docker run phossil/phossil <cmd>` invocation to require
+# `--cap-add=SYS_PTRACE`, even for offline-only commands like magband:analyze
 # / inspector:memory:report / converter:* that never touch a live process.
 # A separate ptrace-enabled binary keeps the default ENTRYPOINT path usable
 # without extra caps and confines the regression to the wrapper-emitted
 # command line, which already passes --cap-add=SYS_PTRACE.
 #
 # Why the basename stays `php` and the variant goes in the directory: when
-# reli attaches to a process started from this binary, it filters
+# phossil attaches to a process started from this binary, it filters
 # /proc/<pid>/maps lines through TargetPhpSettings::PHP_REGEX_DEFAULT, which
 # is anchored on `(php|php-fpm)` (with optional version) or `libphp*.so`.
-# A binary literally named `php-ptrace` does not match — dogfooding (reli
-# attached to wrapper-launched reli) then fails inside fingerprint creation
-# with "regex matched nothing". Putting the file at `/opt/reli/php-ptrace/php`
+# A binary literally named `php-ptrace` does not match — dogfooding (phossil
+# attached to wrapper-launched phossil) then fails inside fingerprint creation
+# with "regex matched nothing". Putting the file at `/opt/phossil/php-ptrace/php`
 # keeps the basename `php` (default regex hits) while still labelling the
 # variant in the directory name, so `ps` / `--entrypoint` output reads as
-# `/opt/reli/php-ptrace/php` and the role is obvious.
+# `/opt/phossil/php-ptrace/php` and the role is obvious.
 #
 # Why `cp` and not `ln`: file capabilities are stored as xattrs on the
 # inode, so a hardlink would silently apply the cap to /usr/local/bin/php
 # as well, defeating the split. A real copy gives us a separate inode.
-RUN mkdir -p /opt/reli/php-ptrace \
-    && cp -p /usr/local/bin/php /opt/reli/php-ptrace/php \
-    && setcap cap_sys_ptrace=eip /opt/reli/php-ptrace/php
+RUN mkdir -p /opt/phossil/php-ptrace \
+    && cp -p /usr/local/bin/php /opt/phossil/php-ptrace/php \
+    && setcap cap_sys_ptrace=eip /opt/phossil/php-ptrace/php
 
 # Absolute path on purpose. The wrapper emitted by docker:print-wrapper
 # overrides WORKDIR to the host's $PWD (so bind-mounted input/output paths
 # resolve naturally), and PHP CLI does not search PATH for script
-# arguments — a relative `reli` would fail to open whenever the host CWD
-# is not the reli source tree.
-ENTRYPOINT ["php", "/app/reli"]
+# arguments — a relative `phossil` would fail to open whenever the host CWD
+# is not the phossil source tree.
+ENTRYPOINT ["php", "/app/phossil"]

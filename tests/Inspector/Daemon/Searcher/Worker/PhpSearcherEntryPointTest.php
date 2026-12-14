@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Worker;
+namespace Phossil\Inspector\Daemon\Searcher\Worker;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Inspector\Daemon\Searcher\Protocol\Message\TargetPhpSettingsMessage;
-use Reli\Inspector\Daemon\Searcher\Protocol\Message\UpdateTargetProcessMessage;
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessList;
-use Reli\Inspector\Daemon\Searcher\Protocol\PhpSearcherWorkerProtocolInterface;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Loop\LoopCondition\OnlyOnceCondition;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\ProcFileSystem\ThreadEnumerator;
-use Reli\Lib\Process\Search\ProcessSearcherInterface;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Inspector\Daemon\Searcher\Protocol\Message\TargetPhpSettingsMessage;
+use Phossil\Inspector\Daemon\Searcher\Protocol\Message\UpdateTargetProcessMessage;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessList;
+use Phossil\Inspector\Daemon\Searcher\Protocol\PhpSearcherWorkerProtocolInterface;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Loop\LoopCondition\OnlyOnceCondition;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\ProcFileSystem\ThreadEnumerator;
+use Phossil\Lib\Process\Search\ProcessSearcherInterface;
 
 class PhpSearcherEntryPointTest extends BaseTestCase
 {
@@ -62,7 +62,7 @@ class PhpSearcherEntryPointTest extends BaseTestCase
             $process_searcher,
             $process_descriptor_retriever,
             new ThreadEnumerator(),
-            new BinaryAnalysisCache(sys_get_temp_dir() . '/reli-test-' . uniqid()),
+            new BinaryAnalysisCache(sys_get_temp_dir() . '/phossil-test-' . uniqid()),
             new OnlyOnceCondition(),
         );
 

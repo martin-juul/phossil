@@ -12,9 +12,9 @@ sits inside the per-user runtime dir, which is already mode 0700 — no
 setup needed:
 
 ```bash
-mkdir -p /tmp/reli-dumps
-reli inspector:sidecar --output-dir=/tmp/reli-dumps
-# → [sidecar] Listening on /run/user/<uid>/reli/sidecar.sock
+mkdir -p /tmp/phossil-dumps
+phossil inspector:sidecar --output-dir=/tmp/phossil-dumps
+# → [sidecar] Listening on /run/user/<uid>/phossil/sidecar.sock
 ```
 
 If `$XDG_RUNTIME_DIR` isn't set (root shells outside a user session,
@@ -22,13 +22,13 @@ basic Docker / systemd-nspawn containers, sandboxed CI environments),
 this command exits with `Cannot resolve default sidecar socket path`.
 Pre-create a 0700 parent directory you own and pass `--socket`
 explicitly — see the override block below — or set
-`$RELI_SIDECAR_SOCKET` to the same path so the application-side
+`$PHOSSIL_SIDECAR_SOCKET` to the same path so the application-side
 `MemoryLimitHandler` finds the daemon without further configuration.
 
 **In your PHP application (one line in bootstrap):**
 
 ```php
-\Reli\Sidecar\Client\MemoryLimitHandler::register();
+\Phossil\Sidecar\Client\MemoryLimitHandler::register();
 ```
 
 When your application hits `memory_limit`, the handler automatically
@@ -41,16 +41,16 @@ the call trace and memory stats are written to `--output-dir`.
 > guard a co-tenant could pre-create the socket path on a shared host
 > like `/tmp` and intercept dump requests, since the IPC has no
 > on-the-wire authentication. The default
-> `$XDG_RUNTIME_DIR/reli/sidecar.sock` (typically
-> `/run/user/<uid>/reli/sidecar.sock`) satisfies this. If you must
+> `$XDG_RUNTIME_DIR/phossil/sidecar.sock` (typically
+> `/run/user/<uid>/phossil/sidecar.sock`) satisfies this. If you must
 > override `--socket` on a host without `XDG_RUNTIME_DIR`, prepare a
 > dedicated parent directory first, e.g.
 >
 > ```bash
-> mkdir -p /var/run/reli && chmod 0700 /var/run/reli
-> reli inspector:sidecar \
->   --socket=/var/run/reli/sidecar.sock \
->   --output-dir=/tmp/reli-dumps
+> mkdir -p /var/run/phossil && chmod 0700 /var/run/phossil
+> phossil inspector:sidecar \
+>   --socket=/var/run/phossil/sidecar.sock \
+>   --output-dir=/tmp/phossil-dumps
 > ```
 
 ## Requirements
@@ -70,14 +70,14 @@ When a PHP process hits `memory_limit`, the shutdown handler has very limited ca
 | Approach | FFI needed in app? | Call trace? | Memory dump? | Timing |
 |----------|-------------------|-------------|-------------|--------|
 | `error_get_last()` in shutdown handler | No | **No** (PHP ≤ 8.4) | No | At crash |
-| exec reli from shutdown handler | **Yes** | Yes | Yes | At crash |
+| exec phossil from shutdown handler | **Yes** | Yes | Yes | At crash |
 | `inspector:watch --memory-usage` | No | Yes | Yes | Polling (may miss) |
 | **`inspector:sidecar`** | **No** | **Yes** | **Yes** | **At crash (exact)** |
 
 The sidecar approach:
 - **No FFI in the application** — the client library uses only `stream_socket_client` + `fwrite`
 - **Exact timing** — the dump happens when the process reports it's dying, not on a poll interval
-- **Call trace from outside** — reli reads `EG(current_execute_data)` via `process_vm_readv`, so it gets the full call stack even though `debug_backtrace()` fails in a `memory_limit` shutdown handler on PHP ≤ 8.4
+- **Call trace from outside** — phossil reads `EG(current_execute_data)` via `process_vm_readv`, so it gets the full call stack even though `debug_backtrace()` fails in a `memory_limit` shutdown handler on PHP ≤ 8.4
 
 ## Client Library
 
@@ -85,47 +85,47 @@ The client library requires **no FFI** and has **no heavy dependencies**. It's d
 
 ### Installing the client code in your application
 
-The classes under `Reli\Sidecar\Client\` (`MemoryLimitHandler`,
+The classes under `Phossil\Sidecar\Client\` (`MemoryLimitHandler`,
 `SidecarClient`, `SidecarClientResponse`) must be available in the
 target application's autoloader. There are three practical options
 today; the recommended one is the standalone client package because
 it keeps the application's dependency graph free of FFI / PCNTL.
 
 - **Composer, standalone client (recommended)** —
-  [`reliforp/reli-prof-sidecar-client`](https://packagist.org/packages/reliforp/reli-prof-sidecar-client)
+  [`phossil/phossil-sidecar-client`](https://packagist.org/packages/phossil/phossil-sidecar-client)
   on Packagist is a generated, FFI-free mirror of the
-  `Reli\Sidecar\Client\` namespace, downgraded to target PHP 7.0+
+  `Phossil\Sidecar\Client\` namespace, downgraded to target PHP 7.0+
   so it runs anywhere your application does:
 
   ```bash
-  composer require "reliforp/reli-prof-sidecar-client:^0.12"
+  composer require "phossil/phossil-sidecar-client:^0.12"
   ```
 
-  The mirror tag tracks the upstream `reliforp/reli-prof` tag exactly,
-  so `^0.12` pairs with `reli` 0.12.x. **Do not open PRs against the
+  The mirror tag tracks the upstream `phossil/phossil` tag exactly,
+  so `^0.12` pairs with `phossil` 0.12.x. **Do not open PRs against the
   mirror repo** — its contents are regenerated from
-  `src/Sidecar/Client/` in `reliforp/reli-prof` by the Rector-based
+  `src/Sidecar/Client/` in `phossil/phossil` by the Rector-based
   downgrade pipeline.
 
-- **Composer, full reli-prof** — strongly discouraged for
-  application-only deploys. `reliforp/reli-prof`'s `composer.json`
+- **Composer, full phossil** — strongly discouraged for
+  application-only deploys. `phossil/phossil`'s `composer.json`
   declares `php: ^8.4`, `ext-ffi`, `ext-pcntl` as hard requirements
-  (they are needed by the `reli` CLI itself, not by the client
+  (they are needed by the `phossil` CLI itself, not by the client
   classes), and a typical PHP-FPM application image has none of
-  them. `composer require reliforp/reli-prof` therefore fails the
+  them. `composer require phossil/phossil` therefore fails the
   platform check, and bypassing it means asserting at install
   time that the runtime constraints are someone else's problem:
 
   ```bash
-  composer require reliforp/reli-prof \
+  composer require phossil/phossil \
       --ignore-platform-req=php \
       --ignore-platform-req=ext-ffi \
       --ignore-platform-req=ext-pcntl
   ```
 
-  Even when this works, you still ship the entire reli analysis
+  Even when this works, you still ship the entire phossil analysis
   toolchain into the application image. Use this option only when
-  the project ALSO runs `reli` CLI commands (analysis tooling, CI
+  the project ALSO runs `phossil` CLI commands (analysis tooling, CI
   step, dev-only container). For application code, prefer the
   standalone client package above.
 
@@ -136,11 +136,11 @@ it keeps the application's dependency graph free of FFI / PCNTL.
   `src/Sidecar/Client/SidecarClientResponse.php` (plus
   `SocketPathResolver.php` for the default-path resolution) into
   your project and wire them into your autoloader (PSR-4 under the
-  `Reli\Sidecar\Client\` namespace, or any namespace as long as you
+  `Phossil\Sidecar\Client\` namespace, or any namespace as long as you
   update the `use` statements).
 
-Whichever option you pick, only the `Reli\Sidecar\Client\` namespace
-is needed application-side; the rest of reli runs in the sidecar
+Whichever option you pick, only the `Phossil\Sidecar\Client\` namespace
+is needed application-side; the rest of phossil runs in the sidecar
 process.
 
 ### Emergency Memory Reserve
@@ -149,28 +149,28 @@ When PHP hits `memory_limit`, the shutdown handler runs with almost no free memo
 
 ```php
 // Default: 256 KB reserve
-\Reli\Sidecar\Client\MemoryLimitHandler::register();
+\Phossil\Sidecar\Client\MemoryLimitHandler::register();
 
 // Custom reserve size (e.g., 512 KB for applications with heavy shutdown hooks)
-\Reli\Sidecar\Client\MemoryLimitHandler::register(reserve_bytes: 512 * 1024);
+\Phossil\Sidecar\Client\MemoryLimitHandler::register(reserve_bytes: 512 * 1024);
 ```
 
 ### Automatic memory_limit Handler
 
 ```php
 // In your application bootstrap (e.g., index.php, bin/console)
-\Reli\Sidecar\Client\MemoryLimitHandler::register();
+\Phossil\Sidecar\Client\MemoryLimitHandler::register();
 ```
 
 With custom callbacks:
 
 ```php
-use Reli\Sidecar\Client\SidecarClientResponse;
+use Phossil\Sidecar\Client\SidecarClientResponse;
 
-\Reli\Sidecar\Client\MemoryLimitHandler::register(
-    socket_path: '/var/run/reli/sidecar.sock',
+\Phossil\Sidecar\Client\MemoryLimitHandler::register(
+    socket_path: '/var/run/phossil/sidecar.sock',
     on_response: function (SidecarClientResponse $r) {
-        error_log("reli dump: {$r->path} ({$r->bytes} bytes)");
+        error_log("phossil dump: {$r->path} ({$r->bytes} bytes)");
         foreach ($r->trace as $frame) {
             error_log("  {$frame}");
         }
@@ -181,9 +181,9 @@ use Reli\Sidecar\Client\SidecarClientResponse;
 ### Manual Dump Requests
 
 ```php
-use Reli\Sidecar\Client\SidecarClient;
+use Phossil\Sidecar\Client\SidecarClient;
 
-$client = new SidecarClient('/var/run/reli/sidecar.sock');
+$client = new SidecarClient('/var/run/phossil/sidecar.sock');
 $response = $client->requestDump(
     pid: getmypid(),
     error_file: __FILE__,
@@ -214,16 +214,16 @@ $client->snapshot('after-processing');
 The socket path is resolved in this order:
 
 1. Constructor argument (`$socket_path`)
-2. `RELI_SIDECAR_SOCKET` environment variable
-3. Default: `$XDG_RUNTIME_DIR/reli/sidecar.sock` (typically
-   `/run/user/<uid>/reli/sidecar.sock` on systemd hosts). The
+2. `PHOSSIL_SIDECAR_SOCKET` environment variable
+3. Default: `$XDG_RUNTIME_DIR/phossil/sidecar.sock` (typically
+   `/run/user/<uid>/phossil/sidecar.sock` on systemd hosts). The
    resolver throws if `XDG_RUNTIME_DIR` is unset — there is no
    `/tmp` fallback because the path's parent directory must be
    `0700` and owned by the current uid for the sidecar to bind
    safely (see [§ Security model](#security-model)).
 
 ```bash
-export RELI_SIDECAR_SOCKET=/var/run/reli/sidecar.sock
+export PHOSSIL_SIDECAR_SOCKET=/var/run/phossil/sidecar.sock
 ```
 
 ### Security model
@@ -275,7 +275,7 @@ Usage:
 
 Options:
   -s, --socket=SOCKET              Unix domain socket path
-                                   [default: $XDG_RUNTIME_DIR/reli/sidecar.sock]
+                                   [default: $XDG_RUNTIME_DIR/phossil/sidecar.sock]
   -o, --output-dir=OUTPUT-DIR      Directory for dump output files [default: .]
       --disk-usage-limit=LIMIT     Max total disk usage for dumps (e.g., 1G, 512M)
                                    [default: 1G]
@@ -328,28 +328,28 @@ that creates its own runtime / state directories with the right
 permissions:
 
 ```ini
-# /etc/systemd/system/reli-sidecar.service
+# /etc/systemd/system/phossil-sidecar.service
 [Unit]
-Description=reli-prof sidecar
+Description=phossil sidecar
 After=network.target
 
 [Service]
 Type=simple
-User=reli
-Group=reli
+User=phossil
+Group=phossil
 # %t = runtime directory root (/run for system services).
 # %S = state directory root   (/var/lib by default).
-# RuntimeDirectory=reli creates /run/reli, and StateDirectory=reli
-# creates /var/lib/reli, both with the User/Group above and the
+# RuntimeDirectory=phossil creates /run/phossil, and StateDirectory=phossil
+# creates /var/lib/phossil, both with the User/Group above and the
 # specified modes, so the sidecar's 0700 parent-dir check passes
 # without any pre-create dance.
-RuntimeDirectory=reli
+RuntimeDirectory=phossil
 RuntimeDirectoryMode=0700
-StateDirectory=reli
+StateDirectory=phossil
 StateDirectoryMode=0700
-ExecStart=/usr/local/bin/reli inspector:sidecar \
-  --socket=%t/reli/sidecar.sock \
-  --output-dir=%S/reli \
+ExecStart=/usr/local/bin/phossil inspector:sidecar \
+  --socket=%t/phossil/sidecar.sock \
+  --output-dir=%S/phossil \
   --memory-limit=2G
 Restart=always
 RestartSec=2s
@@ -361,19 +361,19 @@ WantedBy=multi-user.target
 ```
 
 The application processes need to run as the same uid (see
-[§ Security model](#security-model)) and read `RELI_SIDECAR_SOCKET`
+[§ Security model](#security-model)) and read `PHOSSIL_SIDECAR_SOCKET`
 from the environment, e.g.
 
 ```ini
 # in the app unit
 [Service]
-User=reli
-Environment=RELI_SIDECAR_SOCKET=/run/reli/sidecar.sock
+User=phossil
+Environment=PHOSSIL_SIDECAR_SOCKET=/run/phossil/sidecar.sock
 ```
 
-Create the `reli` system user once at install time
-(`useradd --system --no-create-home --shell /usr/sbin/nologin reli`),
-or replace `User=reli` / `Group=reli` with `DynamicUser=yes` if no
+Create the `phossil` system user once at install time
+(`useradd --system --no-create-home --shell /usr/sbin/nologin phossil`),
+or replace `User=phossil` / `Group=phossil` with `DynamicUser=yes` if no
 non-systemd processes on the host need to share the uid.
 
 In Kubernetes, the sidecar container's spec needs `restartPolicy: Always`
@@ -402,7 +402,7 @@ covers. `MemoryLimitHandler::register(...)` accepts `timeout_seconds`
 directly:
 
 ```php
-\Reli\Sidecar\Client\MemoryLimitHandler::register(
+\Phossil\Sidecar\Client\MemoryLimitHandler::register(
     timeout_seconds: 60, // memory_limit ~ 2G
 );
 ```
@@ -447,7 +447,7 @@ So:
 - Successful dumps land at `--output-dir/sidecar-<pid>-<datetime>[-<label>].dump`
   with their `.meta.json` sibling regardless of whether the client
   was still listening.
-- After a client `on_error` ("`failed to connect to reli sidecar`",
+- After a client `on_error` ("`failed to connect to phossil sidecar`",
   null result, etc.), an operator can usually find the dump by
   matching `<pid>` in the output directory.
 - The sidecar logs a single `sidecar client disconnected before reply`
@@ -463,11 +463,11 @@ still on disk.
 Tags set at server startup are automatically included in every snapshot's `.meta.json`. Use them to identify what software and version is being profiled:
 
 ```bash
-reli inspector:sidecar \
+phossil inspector:sidecar \
   --tag product=my-app \
   --tag version=2.4.0 \
   --tag commit=$(git rev-parse --short HEAD) \
-  --output-dir=/tmp/reli-dumps
+  --output-dir=/tmp/phossil-dumps
 ```
 
 Tags from three sources are merged (later wins on key conflict):
@@ -485,7 +485,7 @@ Each dump request produces two files:
 Binary memory dump in the same format as `inspector:memory:dump`. Can be analyzed with:
 
 ```bash
-reli inspector:memory:analyze /tmp/dumps/sidecar-1234-20260403-120000-after-fixtures.dump \
+phossil inspector:memory:analyze /tmp/dumps/sidecar-1234-20260403-120000-after-fixtures.dump \
   -f rmem -o result.rmem
 ```
 
@@ -551,42 +551,42 @@ This information can be passed to `inspector:memory:analyze` with `--memory-limi
 
 ```yaml
 services:
-  # One-shot helper: prepare /var/run/reli with the right ownership +
+  # One-shot helper: prepare /var/run/phossil with the right ownership +
   # mode 0700 *before* either app or sidecar starts. Without it the
   # sidecar refuses to bind (parent dir must be 0700 + owned by uid 1000)
   # and the app cannot traverse into the volume.
-  reli-sock-init:
+  phossil-sock-init:
     image: busybox:1
     command: >
-      sh -c "mkdir -p /var/run/reli && chmod 0700 /var/run/reli
-             && chown 1000:1000 /var/run/reli"
+      sh -c "mkdir -p /var/run/phossil && chmod 0700 /var/run/phossil
+             && chown 1000:1000 /var/run/phossil"
     user: "0:0"  # root so the chown works
     volumes:
-      - reli-sock:/var/run/reli
+      - phossil-sock:/var/run/phossil
 
   app:
     image: my-php-app
     user: "1000:1000"
     depends_on:
-      reli-sock-init:
+      phossil-sock-init:
         condition: service_completed_successfully
     environment:
-      RELI_SIDECAR_SOCKET: /var/run/reli/sidecar.sock
+      PHOSSIL_SIDECAR_SOCKET: /var/run/phossil/sidecar.sock
     volumes:
-      - reli-sock:/var/run/reli
-      - reli-dumps:/tmp/reli-dumps
+      - phossil-sock:/var/run/phossil
+      - phossil-dumps:/tmp/phossil-dumps
 
-  reli-sidecar:
-    image: reliforp/reli-prof
+  phossil-sidecar:
+    image: phossil/phossil
     user: "1000:1000"  # must match `app` so the 0700 parent dir works
     command: >
       inspector:sidecar
-        --socket=/var/run/reli/sidecar.sock
-        --output-dir=/tmp/reli-dumps
+        --socket=/var/run/phossil/sidecar.sock
+        --output-dir=/tmp/phossil-dumps
         --memory-limit=2G
         --tag product=my-app
     depends_on:
-      reli-sock-init:
+      phossil-sock-init:
         condition: service_completed_successfully
     pid: "service:app"
     cap_add:
@@ -594,18 +594,18 @@ services:
     security_opt:
       - apparmor:unconfined
     volumes:
-      - reli-sock:/var/run/reli
-      - reli-dumps:/tmp/reli-dumps
+      - phossil-sock:/var/run/phossil
+      - phossil-dumps:/tmp/phossil-dumps
 
 volumes:
-  reli-sock:
-  reli-dumps:
+  phossil-sock:
+  phossil-dumps:
 ```
 
 If your application image already pins `USER 1000` in the Dockerfile,
-drop the `user:` line on `app`; the `reli-sidecar` line still has to
+drop the `user:` line on `app`; the `phossil-sidecar` line still has to
 match. To run everything as root instead, drop both `user:` lines and
-the `reli-sock-init` `chown` step — it just needs to be consistent
+the `phossil-sock-init` `chown` step — it just needs to be consistent
 across all three.
 
 ### Kubernetes (sidecar container)
@@ -621,40 +621,40 @@ spec:
     # Ensure the shared socket dir is 0700 before the sidecar tries to
     # bind. fsGroup gives 1000 write access to the emptyDir, but the
     # sidecar's parent-dir checks require mode 0700 specifically.
-    - name: reli-sock-init
+    - name: phossil-sock-init
       image: busybox:1
-      command: ["sh", "-c", "chmod 0700 /var/run/reli"]
+      command: ["sh", "-c", "chmod 0700 /var/run/phossil"]
       volumeMounts:
-        - name: reli-sock
-          mountPath: /var/run/reli
+        - name: phossil-sock
+          mountPath: /var/run/phossil
   containers:
     - name: app
       image: my-php-app
       env:
-        - name: RELI_SIDECAR_SOCKET
-          value: /var/run/reli/sidecar.sock
+        - name: PHOSSIL_SIDECAR_SOCKET
+          value: /var/run/phossil/sidecar.sock
       volumeMounts:
-        - name: reli-sock
-          mountPath: /var/run/reli
-    - name: reli-sidecar
-      image: reliforp/reli-prof
+        - name: phossil-sock
+          mountPath: /var/run/phossil
+    - name: phossil-sidecar
+      image: phossil/phossil
       args:
         - inspector:sidecar
-        - --socket=/var/run/reli/sidecar.sock
-        - --output-dir=/tmp/reli-dumps
+        - --socket=/var/run/phossil/sidecar.sock
+        - --output-dir=/tmp/phossil-dumps
         - --memory-limit=2G
       securityContext:
         capabilities:
           add: ["SYS_PTRACE"]
       volumeMounts:
-        - name: reli-sock
-          mountPath: /var/run/reli
-        - name: reli-dumps
-          mountPath: /tmp/reli-dumps
+        - name: phossil-sock
+          mountPath: /var/run/phossil
+        - name: phossil-dumps
+          mountPath: /tmp/phossil-dumps
   volumes:
-    - name: reli-sock
+    - name: phossil-sock
       emptyDir: {}
-    - name: reli-dumps
+    - name: phossil-dumps
       emptyDir: {}
 ```
 
@@ -704,13 +704,13 @@ jobs:
       # runners do not set XDG_RUNTIME_DIR, so we have to pick the path
       # explicitly and lock down its parent.
       - name: Prepare runtime dir
-        run: mkdir -p /tmp/reli-run && chmod 0700 /tmp/reli-run
+        run: mkdir -p /tmp/phossil-run && chmod 0700 /tmp/phossil-run
 
       # Start sidecar
       - name: Start sidecar
         run: |
-          reli inspector:sidecar \
-            --socket=/tmp/reli-run/sidecar.sock \
+          phossil inspector:sidecar \
+            --socket=/tmp/phossil-run/sidecar.sock \
             --output-dir=/tmp/dumps \
             --tag version=${{ github.head_ref }} \
             --tag commit=${{ github.sha }} &
@@ -718,7 +718,7 @@ jobs:
       # Run benchmark
       - name: Run benchmark
         env:
-          RELI_SIDECAR_SOCKET: /tmp/reli-run/sidecar.sock
+          PHOSSIL_SIDECAR_SOCKET: /tmp/phossil-run/sidecar.sock
         run: php bench/memory_trend.php
 
       # Analyze dumps. Either .rmem or SQLite is fine — both are
@@ -730,7 +730,7 @@ jobs:
         run: |
           mkdir -p /tmp/analyzed
           for f in /tmp/dumps/sidecar-*.dump; do
-            reli inspector:memory:analyze "$f" \
+            phossil inspector:memory:analyze "$f" \
               -f rmem \
               -o "/tmp/analyzed/$(basename "$f" .dump).rmem"
           done
@@ -746,7 +746,7 @@ jobs:
             baseline="$(ls baseline/sidecar-*-"${label:-baseline}".rmem 2>/dev/null | head -n1)"
             [ -n "$baseline" ] || { echo "no baseline for ${label:-baseline}"; continue; }
             echo "=== ${label:-baseline} ==="
-            reli inspector:memory:compare "$baseline" "$target" --threshold 5
+            phossil inspector:memory:compare "$baseline" "$target" --threshold 5
           done
 
       # Save current results as new baseline
@@ -761,7 +761,7 @@ jobs:
 ```php
 <?php
 // bench/memory_trend.php
-use Reli\Sidecar\Client\SidecarClient;
+use Phossil\Sidecar\Client\SidecarClient;
 
 $client = new SidecarClient();
 

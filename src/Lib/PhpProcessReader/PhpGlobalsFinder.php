@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,25 +11,25 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader;
+namespace Phossil\Lib\PhpProcessReader;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\ByteStream\CDataByteReader;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReader;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderException;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderInterface;
-use Reli\Lib\Elf\Tls\TlsFinderException;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\ByteStream\CDataByteReader;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReader;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderException;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderInterface;
+use Phossil\Lib\Elf\Tls\TlsFinderException;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\ProcessSpecifier;
 use RuntimeException;
 
 /** @psalm-suppress ClassMustBeFinal */

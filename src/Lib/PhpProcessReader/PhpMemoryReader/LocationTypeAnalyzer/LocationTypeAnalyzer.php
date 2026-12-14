@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer;
 
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\Process\MemoryLocation;
 
 final class LocationTypeAnalyzer
 {
@@ -24,7 +24,7 @@ final class LocationTypeAnalyzer
         $per_type_analysis = [];
         foreach ($memory_locations->memory_locations as $memory_location) {
             $type = str_replace(
-                'Reli\\Lib\\PhpProcessReader\\PhpMemoryReader\\MemoryLocation\\',
+                'Phossil\\Lib\\PhpProcessReader\\PhpMemoryReader\\MemoryLocation\\',
                 '',
                 $memory_location::class,
             );

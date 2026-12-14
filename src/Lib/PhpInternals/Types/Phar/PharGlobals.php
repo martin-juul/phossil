@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Phar;
+namespace Phossil\Lib\PhpInternals\Types\Phar;
 
 use FFI\PhpInternals\phar_globals_truncated;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\Types\Zend\InlineCDataCreatorTrait;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\Process\Pointer\PointedTypeResolver;
-use Reli\Lib\Process\Pointer\PointedTypeResolverAware;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\Types\Zend\InlineCDataCreatorTrait;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\Process\Pointer\PointedTypeResolver;
+use Phossil\Lib\Process\Pointer\PointedTypeResolverAware;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Partial view of ext/phar's MODULE_GLOBALS struct — only the inline

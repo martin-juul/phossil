@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput;
+namespace Phossil\Inspector\Output\MemoryOutput;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\DiskBackedStringDict;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Writer;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DiskBackedStringDict;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Writer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
 
 /**
  * Produces a .rmem binary intermediate file from a BinaryContextTreeSink.

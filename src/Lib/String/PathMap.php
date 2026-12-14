@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\String;
+namespace Phossil\Lib\String;
 
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -19,7 +19,7 @@ use Symfony\Component\Console\Output\OutputInterface;
  * Longest-prefix rewrite for recorded file paths.
  *
  * Given a set of "from=to" mappings, rewrites the longest matching
- * prefix. Used by rbt:explore and rmem:explore so paths recorded on a
+ * prefix. Used by magband:explore and rmem:explore so paths recorded on a
  * remote host can be mapped to something the local IDE or a URL
  * template can open.
  *

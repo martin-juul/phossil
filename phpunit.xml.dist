@@ -4,7 +4,7 @@
     <ini name="memory_limit" value="512M"/>
   </php>
   <testsuites>
-    <testsuite name="reli">
+    <testsuite name="phossil">
       <directory>tests</directory>
     </testsuite>
   </testsuites>

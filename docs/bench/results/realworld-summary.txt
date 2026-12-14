@@ -15,6 +15,6 @@ datadog-prof           composer-install           5   11.823s   11.991s   12.076
 phpspy-200hz           laravel-route-2000         5   10.998s   12.299s   12.951s    15.9%    1.86x
 phpspy-200hz           composer-install           5    8.579s    8.719s    8.749s     1.9%    0.78x
 
-reli-200hz             laravel-route-2000         5   11.709s   12.648s   12.784s     8.5%    1.91x
-reli-200hz             composer-install           5    8.654s    9.004s    9.052s     4.4%    0.81x
+phossil-200hz             laravel-route-2000         5   11.709s   12.648s   12.784s     8.5%    1.91x
+phossil-200hz             composer-install           5    8.654s    9.004s    9.052s     4.4%    0.81x
 

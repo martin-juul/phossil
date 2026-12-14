@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter;
+namespace Phossil\Converter;
 
-use Reli\Converter\BinaryTrace\BinaryTraceReader;
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
+use Phossil\Converter\Magband\MagbandReader;
+use Phossil\Converter\Magband\MagbandWriter;
 
 /**
  * Auto-detecting trace input reader.
  *
  * Handles gzip-compressed input transparently (detects 0x1f 0x8b magic).
- * Then peeks the first 4 bytes to distinguish rbt ("RELI") from phpspy text.
+ * Then peeks the first 8 bytes to distinguish magband ("MAGBAND\0") from phpspy text.
  * Yields ParsedCallTrace for all formats.
  */
 final class TraceInputReader
 {
-    private ?BinaryTraceReader $binary_reader = null;
+    private ?MagbandReader $binary_reader = null;
 
     /**
      * @param resource $stream
@@ -38,17 +38,17 @@ final class TraceInputReader
         // a php://temp buffer for non-seekable streams like stdin.
         $stream = StreamDecompressor::decompressIfNeeded($stream);
 
-        $magic = fread($stream, 4);
-        if ($magic === false || strlen($magic) < 4) {
+        $magic = fread($stream, 8);
+        if ($magic === false || strlen($magic) < 8) {
             return;
         }
 
-        if ($magic === BinaryTraceWriter::MAGIC) {
-            // rbt format — seek back to start so reader gets the full header
+        if ($magic === MagbandWriter::MAGIC) {
+            // magband format — seek back to start so reader gets the full header
             $meta = stream_get_meta_data($stream);
             if ($meta['seekable']) {
                 fseek($stream, 0);
-                $this->binary_reader = new BinaryTraceReader();
+                $this->binary_reader = new MagbandReader();
                 foreach ($this->binary_reader->read($stream) as $sample) {
                     yield $sample->trace;
                 }
@@ -65,7 +65,7 @@ final class TraceInputReader
                     fwrite($wrapped, $chunk);
                 }
                 rewind($wrapped);
-                $this->binary_reader = new BinaryTraceReader();
+                $this->binary_reader = new MagbandReader();
                 foreach ($this->binary_reader->read($wrapped) as $sample) {
                     yield $sample->trace;
                 }
@@ -97,7 +97,7 @@ final class TraceInputReader
         }
     }
 
-    public function getBinaryReader(): ?BinaryTraceReader
+    public function getBinaryReader(): ?MagbandReader
     {
         return $this->binary_reader;
     }

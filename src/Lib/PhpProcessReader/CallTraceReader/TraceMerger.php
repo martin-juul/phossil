@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\CallTraceReader;
+namespace Phossil\Lib\PhpProcessReader\CallTraceReader;
 
-use Reli\Lib\Dwarf\NativeTrace;
+use Phossil\Lib\Dwarf\NativeTrace;
 
 final class TraceMerger
 {

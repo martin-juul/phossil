@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Substrate;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Substrate;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader;
-use Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
-use Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
-use Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader;
+use Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\MemoryAnalysisResult;
+use Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver;
+use Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ReferenceContext;
+use Phossil\Lib\Process\MemoryLocation;
 
 class FfiCsrGraphSubstrateTest extends BaseTestCase
 {
@@ -36,8 +36,8 @@ class FfiCsrGraphSubstrateTest extends BaseTestCase
         if (!extension_loaded('ffi')) {
             $this->markTestSkipped('FFI extension not available');
         }
-        $this->db_path = tempnam(sys_get_temp_dir(), 'reli_ffi_csr_test_') . '.db';
-        $this->rmem_path = tempnam(sys_get_temp_dir(), 'reli_ffi_csr_test_') . '.rmem';
+        $this->db_path = tempnam(sys_get_temp_dir(), 'phossil_ffi_csr_test_') . '.db';
+        $this->rmem_path = tempnam(sys_get_temp_dir(), 'phossil_ffi_csr_test_') . '.rmem';
     }
 
     protected function tearDown(): void

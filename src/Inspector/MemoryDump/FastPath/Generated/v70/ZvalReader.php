@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v70;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v70;
 
 /** @psalm-suppress PossiblyInvalidArrayAccess */
 function zval_value_ptr(string $buf, int $off): int

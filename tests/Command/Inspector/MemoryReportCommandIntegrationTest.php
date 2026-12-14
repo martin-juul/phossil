@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\TargetPhpVmProvider;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
@@ -63,7 +63,7 @@ class MemoryReportCommandIntegrationTest extends BaseTestCase
 
     private function createTmpFile(string $suffix = ''): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_report_integ_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_report_integ_');
         assert($path !== false);
         if ($suffix !== '') {
             $new_path = $path . $suffix;

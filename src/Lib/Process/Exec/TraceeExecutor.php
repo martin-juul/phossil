@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Exec;
+namespace Phossil\Lib\Process\Exec;
 
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Libc\Sys\Ptrace\Ptrace;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceRequest;
-use Reli\Lib\Libc\Unistd\Dup2;
-use Reli\Lib\Libc\Unistd\Execvp;
-use Reli\Lib\Process\Exec\Internal\Pcntl;
-use Reli\Lib\System\OnShutdown;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Libc\Sys\Ptrace\Ptrace;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceRequest;
+use Phossil\Lib\Libc\Unistd\Dup2;
+use Phossil\Lib\Libc\Unistd\Execvp;
+use Phossil\Lib\Process\Exec\Internal\Pcntl;
+use Phossil\Lib\System\OnShutdown;
 
 /** @psalm-suppress ClassMustBeFinal */
 class TraceeExecutor
@@ -89,7 +89,7 @@ class TraceeExecutor
             function () use ($pid) {
                 // The child runs the user-supplied command (commonly an
                 // infinite-loop PHP smoke-test target); a plain blocking
-                // waitpid would hang reli forever after `q`-cancel. Signal
+                // waitpid would hang phossil forever after `q`-cancel. Signal
                 // first, escalate to SIGKILL if SIGTERM is ignored, then reap.
                 // Every wait is bounded — even a SIGKILL'd task can stay
                 // unreapable briefly (D state, ptrace-stopped descendants,

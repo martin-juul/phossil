@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend\V70;
+namespace Phossil\Lib\PhpInternals\Types\Zend\V70;
 
 use FFI\CData;
 use FFI\PhpInternals\zval_u1;
-use Reli\Lib\PhpInternals\Types\Zend\ZvalU1 as BaseZvalU1;
+use Phossil\Lib\PhpInternals\Types\Zend\ZvalU1 as BaseZvalU1;
 
 final class ZvalU1 extends BaseZvalU1
 {

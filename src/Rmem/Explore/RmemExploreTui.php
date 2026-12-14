@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Rmem\Explore;
+namespace Phossil\Rmem\Explore;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
-use Reli\Rbt\Explore\Keymap;
-use Reli\Rbt\Explore\MouseEvent;
-use Reli\Rbt\Explore\TerminalInterface;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Magband\Explore\Keymap;
+use Phossil\Magband\Explore\MouseEvent;
+use Phossil\Magband\Explore\TerminalInterface;
 
 /**
  * Interactive TUI for browsing a .rmem memory snapshot.

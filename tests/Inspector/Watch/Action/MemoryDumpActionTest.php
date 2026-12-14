@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Action;
+namespace Phossil\Inspector\Watch\Action;
 
 use Mockery;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\MemoryDump\MemoryDumpResult;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\MemoryDump\MemoryDumpResult;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 #[RunTestsInSeparateProcesses]
 #[PreserveGlobalState(false)]
@@ -57,7 +57,7 @@ class MemoryDumpActionTest extends BaseTestCase
         $dumper->shouldNotReceive('dump');
 
         $tracker = new DiskUsageTracker(10);
-        $tmp = tempnam(sys_get_temp_dir(), 'reli_');
+        $tmp = tempnam(sys_get_temp_dir(), 'phossil_');
         $this->assertNotFalse($tmp);
         file_put_contents($tmp, str_repeat('x', 100));
         $tracker->recordFile($tmp);

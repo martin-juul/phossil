@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Writer;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Writer;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class MemoryBinQueryCommandTest extends BaseTestCase
@@ -26,7 +26,7 @@ class MemoryBinQueryCommandTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->rmem_path = tempnam(sys_get_temp_dir(), 'reli_binq_test_') . '.rmem';
+        $this->rmem_path = tempnam(sys_get_temp_dir(), 'phossil_binq_test_') . '.rmem';
     }
 
     protected function tearDown(): void

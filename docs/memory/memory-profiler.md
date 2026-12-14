@@ -1,7 +1,7 @@
 # Introduction
 
 > [!NOTE]
-> This document is the deep-dive for the **JSON + `jq` workflow**. If you're new to reli's memory profiling, most users should start with:
+> This document is the deep-dive for the **JSON + `jq` workflow**. If you're new to phossil's memory profiling, most users should start with:
 >
 > - [memory-dump.md](memory-dump.md) — dump a target's memory efficiently (short stop time; `inspector:memory:dump`)
 > - [memory-report.md](memory-report.md) — automated findings report (`inspector:memory:report`, `inspector:memory:compare`)
@@ -9,7 +9,7 @@
 >
 > Come back here when you want to hand-query the JSON with `jq`, understand the on-disk structure, or integrate with other tooling.
 
-This page documents `inspector:memory`'s default JSON output — the original memory-profiling entry point in reli — and the `jq`-based analysis style that grew up around it. `inspector:memory` itself still works exactly as described below; what has changed since its first iteration is the *recommended* way to use its output:
+This page documents `inspector:memory`'s default JSON output — the original memory-profiling entry point in phossil — and the `jq`-based analysis style that grew up around it. `inspector:memory` itself still works exactly as described below; what has changed since its first iteration is the *recommended* way to use its output:
 
 - For interactive exploration and prioritised findings, reach for the captured-snapshot pipeline ([memory-dump.md](memory-dump.md) → [rmem-explore-and-serve.md](rmem-explore-and-serve.md) / [memory-report.md](memory-report.md)). It stops the target for much less time and ships with purpose-built analysers, all built around the `.rmem` format.
 - Read *this* page when you need to hand-query snapshots with `jq`, understand the on-disk JSON structure, integrate with other tooling that expects JSON, or maintain pipelines that predate the `.rmem` / report workflow.
@@ -17,7 +17,7 @@ This page documents `inspector:memory`'s default JSON output — the original me
 The canonical invocation:
 
 ```bash
-reli inspector:memory -p <pid_of_target_process>
+phossil inspector:memory -p <pid_of_target_process>
 ```
 
 By default this writes the analysed snapshot as JSON on stdout — that's what the rest of this document covers. The same command also accepts other output formats, and for any analysis-tool-driven workflow **`-f rmem` (the `.rmem` format) is the fastest and is what every analyser (`rmem:explore`, `rmem:serve`, `rmem:mcp`, `inspector:memory:report`, `inspector:memory:compare`) reads natively**. Other accepted formats: `-f sqlite3` (for SQL tooling — see [memory-profiler-database.md](memory-profiler-database.md)), `-f report` (direct findings report — see [memory-report.md](memory-report.md)), `-f mysql` / `-f postgresql` (stream into a remote database).
@@ -41,7 +41,7 @@ recommended install paths (Docker wrapper, Composer, Git).
 
 # Options
 
-`./reli inspector:memory --help` is the source of truth for the full
+`./phossil inspector:memory --help` is the source of truth for the full
 flag list and defaults. The flags you most often reach for:
 
 - `-p, --pid <PID>` — target process id (or pass a `cmd` after `--` to spawn one)
@@ -64,7 +64,7 @@ flag list and defaults. The flags you most often reach for:
 This tool can be used like this.
 
 ```
-sudo ./reli inspector:memory --pretty-print -p <pid_of_target_process> >memory_analyzed.json
+sudo ./phossil inspector:memory --pretty-print -p <pid_of_target_process> >memory_analyzed.json
 ```
 
 The analysis takes seconds in many case. During the analysis, the target process is stopped by default.
@@ -100,7 +100,7 @@ And the output is like below. The target process is [psalm](https://github.com/v
             "chunks_mostly_empty_count": 0,
             "heap_memory_analyzed_percentage": 98.36809784842008,
             "php_version": "v82",
-            "analyzer": "reli 0.12.0"
+            "analyzer": "phossil 0.12.0"
         }
     ],
     "location_types_summary": {
@@ -307,7 +307,7 @@ size   | count | node_id | path
 512    | 12    | 19215   | context.class_table.composerautoloaderinitfa3d2d2c0bbb9c2389347803a32247de.static_properties.loader.object_properties.prefixLengthsPsr4.array_elements.A.value
 512    | 12    | 19053   | context.class_table.composerautoloaderinitfa3d2d2c0bbb9c2389347803a32247de.static_properties.loader.object_properties.prefixLengthsPsr4
 480    | 11    | 19066   | context.class_table.composerautoloaderinitfa3d2d2c0bbb9c2389347803a32247de.static_properties.loader.object_properties.prefixLengthsPsr4.array_elements.S.value
-320    | 8     | 74667   | context.class_table.reli\\lib\\phpinternals\\opcodes\\opcodefactory.constants.VERSION_MAP.value
+320    | 8     | 74667   | context.class_table.phossil\\lib\\phpinternals\\opcodes\\opcodefactory.constants.VERSION_MAP.value
 320    | 8     | 72734   | context.class_table.monolog\\logger.constants.RFC_5424_LEVELS.value
 288    | 7     | 19115   | context.class_table.composerautoloaderinitfa3d2d2c0bbb9c2389347803a32247de.static_properties.loader.object_properties.prefixLengthsPsr4.array_elements.P.value
 ```
@@ -401,8 +401,8 @@ The example of the output is like below.
 If you prefer actionable findings over manual `jq` exploration, use the automatic report feature. Capture once to `.rmem` (the fastest format and what every analyser reads natively), then run the report:
 
 ```bash
-sudo ./reli inspector:memory -p <pid> -f rmem -o snapshot.rmem
-./reli inspector:memory:report snapshot.rmem
+sudo ./phossil inspector:memory -p <pid> -f rmem -o snapshot.rmem
+./phossil inspector:memory:report snapshot.rmem
 ```
 
 `-f sqlite3 -o snapshot.db` is also supported — useful when you want
@@ -412,7 +412,7 @@ SQL access to the same snapshot. `inspector:memory:report` and
 Or generate the report directly from a live process, without going through a snapshot file:
 
 ```bash
-sudo ./reli inspector:memory -p <pid> -f report
+sudo ./phossil inspector:memory -p <pid> -f report
 ```
 
 See [memory-report.md](memory-report.md) for full documentation on the report format, finding types, and JSON output for programmatic use.
@@ -437,7 +437,7 @@ register_shutdown_function(
         $pid = getmypid();
         $file_opt = '--memory-limit-error-file=' . escapeshellarg($error['file']);
         $line_opt = '--memory-limit-error-line=' . escapeshellarg((string)$error['line']);
-        system("sudo reli inspector:memory -p {$pid} --no-stop-process {$file_opt} {$line_opt} >{$pid}_memory_analyzed.json");
+        system("sudo phossil inspector:memory -p {$pid} --no-stop-process {$file_opt} {$line_opt} >{$pid}_memory_analyzed.json");
     }
 );
 
@@ -448,20 +448,20 @@ function f() {
 f();
 ```
 
-[#384](https://github.com/reliforp/reli-prof/pull/384) explains this a bit more. 
+[#384](https://github.com/phossil/phossil/pull/384) explains this a bit more. 
 
 ## Memory analysis at the exact timing you want
 
-Reli can analyze the target from outside the process without touching the target code. This in itself is one of the benefits of using Reli, but it also means that you normally cannot choose the exact timing of the analysis, for example what line of the file the target is executing.
+Phossil can analyze the target from outside the process without touching the target code. This in itself is one of the benefits of using Phossil, but it also means that you normally cannot choose the exact timing of the analysis, for example what line of the file the target is executing.
 
-If you need to analyze the target at the exact timing you want, you have to touch the target script, like embedding the code which invokes Reli as the previous example for memory_limit violations.
+If you need to analyze the target at the exact timing you want, you have to touch the target script, like embedding the code which invokes Phossil as the previous example for memory_limit violations.
 
 ```php
 $pid = getmypid();
-system("sudo reli inspector:memory -p {$pid} --no-stop-process >{$pid}_memory_analyzed.json");
+system("sudo phossil inspector:memory -p {$pid} --no-stop-process >{$pid}_memory_analyzed.json");
 ```
 
-And you can also use [Xdebug](https://xdebug.org/). If the target is stopped at one of the breakpoints you set, then it's a good timing to analyze the target by Reli. This way you don't have to change the target code, though the behavior of the PHP VM isn't exactly same as the production enviornment in this case. Xdebug itself can be used to get the content of variables, but if you use Reli in addition to it, you can also get the statical data of the memory usage or reference graphs. 
+And you can also use [Xdebug](https://xdebug.org/). If the target is stopped at one of the breakpoints you set, then it's a good timing to analyze the target by Phossil. This way you don't have to change the target code, though the behavior of the PHP VM isn't exactly same as the production enviornment in this case. Xdebug itself can be used to get the content of variables, but if you use Phossil in addition to it, you can also get the statical data of the memory usage or reference graphs. 
 
 ## Examples of diagnosing memory issues in the wild
 - https://github.com/vimeo/psalm/issues/10522#issuecomment-1881729504
@@ -484,7 +484,7 @@ This section contains the summary of the memory usage of the target process. The
 - The return value of `memory_get_usage()` and `memory_get_real_usage()` in the target process, if they are called at the time of the analysis
 - `"heap_memory_analyzed_percentage"` === `"zend_mm_heap_usage"` / `"memory_get_usage"`
 - ZendMM tracks actual heap memory usage and has an aggregated value in the memory, and these fields shows the aggregated value
-- Ideally, `"zend_mm_heap_usage"` and `"memory_get_usage"` should be equal, but there are still a lot of areas that the current Reli does not collect, such as the areas used in extensions internally. The smaller the difference between them, the more Reli is likely to know about the memory usage of the target process.
+- Ideally, `"zend_mm_heap_usage"` and `"memory_get_usage"` should be equal, but there are still a lot of areas that the current Phossil does not collect, such as the areas used in extensions internally. The smaller the difference between them, the more Phossil is likely to know about the memory usage of the target process.
 - `"zend_mm_heap_total"` + `"cached_chunks_size"` should be equal to `"memory_get_real_usage"`
 
 #### cached_chunks_size
@@ -524,11 +524,11 @@ This section contains the summary of the memory usage of the target process. The
 
 #### possible_allocation_overhead_total
 - ZendMM normally allocates memory space in `chunk`s of 2MB from the OS and divides each `chunk` into 4KB `page`s. Each `page` has a range of allocation sizes that it is responsible for, and for allocations of 3KB or less, each `page` is further divided into fixed-size areas called `bin`s. A `bin` size can be one of 30 different sizes, and the `bin` which can hold the requested size is used for each allocation. If the requested size for the allocation does not exactly match the size of the `bin`, the remaining area is wasted. Also, for allocations that are larger than 3KB and fit in a `chunk`, they are allocated in `page`s. So if the requested size is not a multiple of the `page` size, the remainder is wasted. This field is the sum of such possible wasted areas.
-- Note that this does not necessarily mean that this size of area is truly unused; Reli collects various address and size information from the memory of the target process, checks which `bin` or `page` the address is from and accounts for the difference with the size as wasted area. But each `zend_object` corresponding to an instance of a built-in class is often allocated with subsequent areas for internal use, so a `bin` larger than the one corresponding to the `sizeof zend_object` is chosen by ZendMM. Reli now knows about the layouts of `\Closure`, `\Fiber`, `\Generator`, `\WeakReference`, `\WeakMap`, `\PDO`, `\PDOStatement`, `SimpleXMLElement`, `SimpleXMLIterator`, and `FFI\CData`, so their subsequent areas are accounted for. For other built-in classes Reli still does not have layout information, so their actually-used subsequent areas are included in the calculation of the wasted area.
+- Note that this does not necessarily mean that this size of area is truly unused; Phossil collects various address and size information from the memory of the target process, checks which `bin` or `page` the address is from and accounts for the difference with the size as wasted area. But each `zend_object` corresponding to an instance of a built-in class is often allocated with subsequent areas for internal use, so a `bin` larger than the one corresponding to the `sizeof zend_object` is chosen by ZendMM. Phossil now knows about the layouts of `\Closure`, `\Fiber`, `\Generator`, `\WeakReference`, `\WeakMap`, `\PDO`, `\PDOStatement`, `SimpleXMLElement`, `SimpleXMLIterator`, and `FFI\CData`, so their subsequent areas are accounted for. For other built-in classes Phossil still does not have layout information, so their actually-used subsequent areas are included in the calculation of the wasted area.
 
 #### possible_array_overhead_total
-- This field is the sum of the possible wasted areas for the `zend_array` structure. The `zend_array` structure is used for the implementation of PHP arrays. Each `zend_array` has a pointer to a table for storing elements. And the table grows as the number of elements increases. When the table grows, the table size is increased by a factor of two to avoid performance degradation due to too many reallocations. So often an area considerably larger than the actual number of elements used is reserved for the table. Reli accounts for the difference between the actual area used in the table and the table size as wasted area.
-- The optimizer of the PHP VM may truncate table areas that do not change its size at runtime, such as function tables for classes, to the actual size used in memory. So Reli excludes the seemingly unused table areas from the calculation if they are overlaid by another area, but it is possible that other areas that Reli has not been able to find may be using the "unused" table areas. So the value of this field can be an overestimate.
+- This field is the sum of the possible wasted areas for the `zend_array` structure. The `zend_array` structure is used for the implementation of PHP arrays. Each `zend_array` has a pointer to a table for storing elements. And the table grows as the number of elements increases. When the table grows, the table size is increased by a factor of two to avoid performance degradation due to too many reallocations. So often an area considerably larger than the actual number of elements used is reserved for the table. Phossil accounts for the difference between the actual area used in the table and the table size as wasted area.
+- The optimizer of the PHP VM may truncate table areas that do not change its size at runtime, such as function tables for classes, to the actual size used in memory. So Phossil excludes the seemingly unused table areas from the calculation if they are overlaid by another area, but it is possible that other areas that Phossil has not been able to find may be using the "unused" table areas. So the value of this field can be an overestimate.
 
 #### php_version
 - The version of the PHP that the target process is using
@@ -545,12 +545,12 @@ cat memory_analyzed.json | jq .class_objects_summary
 ```
 This section contains the summary of the objects memory usage of the target process, grouped by the class of the objects and sorted by total size.
 
-Currently, the sizes are calculated correctly for user-defined classes and for the built-in classes Reli has explicit layout knowledge of (`\Closure`, `\Fiber`, `\Generator`, `\WeakReference`, `\WeakMap`, `\PDO`, `\PDOStatement`, `SimpleXMLElement`, `SimpleXMLIterator`, and `FFI\CData`). Other built-in classes are still reported with the bare `zend_object` size, so their per-class extension data is missed.
+Currently, the sizes are calculated correctly for user-defined classes and for the built-in classes Phossil has explicit layout knowledge of (`\Closure`, `\Fiber`, `\Generator`, `\WeakReference`, `\WeakMap`, `\PDO`, `\PDOStatement`, `SimpleXMLElement`, `SimpleXMLIterator`, and `FFI\CData`). Other built-in classes are still reported with the bare `zend_object` size, so their per-class extension data is missed.
 
 ### The `"context"` field (the context tree)
 The `context` field in the output JSON indicates in which context each memory area is referenced.
 
-Reli recursively dumps local variables and `$this` on the call stack from the running call frame to the root of the script invocation, and also dumps global variables and function tables etc... as well as the contents of complex values such as objects or arrays referenced by their zval, in the DFS manner. To avoid infinite recursion on circular references and dump data size explosion, each context is assigned a unique node ID, `#node_id`, and then references to the same output area are output as `"#reference_node_id": 4`. This means that the `contexts` field is effectively represented as a tree with the top-level children described below:
+Phossil recursively dumps local variables and `$this` on the call stack from the running call frame to the root of the script invocation, and also dumps global variables and function tables etc... as well as the contents of complex values such as objects or arrays referenced by their zval, in the DFS manner. To avoid infinite recursion on circular references and dump data size explosion, each context is assigned a unique node ID, `#node_id`, and then references to the same output area are output as `"#reference_node_id": 4`. This means that the `contexts` field is effectively represented as a tree with the top-level children described below:
 
 - The call stack
 - The global variables table
@@ -641,7 +641,7 @@ This context represents a PHP resource, and corresponds to `zend_resource` struc
   - The location of the `zend_resource` structure
   - The location field contains the header size, refcount
 
-Resources are opaque values that are not accessible from PHP userland, and currently Reli cannot know the contents of the resource. So it is not very useful.
+Resources are opaque values that are not accessible from PHP userland, and currently Phossil cannot know the contents of the resource. So it is not very useful.
 
 #### The top-level children of the context tree
 
@@ -760,9 +760,9 @@ The references in the objects_store don't add refcount to the objects.
 
 ## PHP 7.0 caveat: best-effort TMP/VAR inspection
 
-PHP 7.0 has no `zend_op_array.live_range` table (introduced in 7.1), so reli
+PHP 7.0 has no `zend_op_array.live_range` table (introduced in 7.1), so phossil
 cannot determine which TMP/VAR slots are live at the current opcode. On 7.0
-targets reli scans every TMP/VAR slot and skips those whose zval tag is
+targets phossil scans every TMP/VAR slot and skips those whose zval tag is
 `IS_UNDEF` or an internal/garbage tag (`IS_PTR`, `IS_CONSTANT_AST`, or any
 unknown byte value); only user-visible value tags
 (`IS_NULL`/`IS_FALSE`/`IS_TRUE`/`IS_LONG`/`IS_DOUBLE`/`IS_STRING`/`IS_ARRAY`/
@@ -773,19 +773,19 @@ PHP 7.1+ liveness filtering remains exact.
 
 # Troubleshooting
 ## jq says "parse error: Exceeds depth limit for parsing at line 1"
-It's not a bug of Reli, but a limitation of `jq`. Currently, `jq` doesn't have a way to increase the limit without recompiling it. You can also try some other tools like `gojq` or `jj` instead.
+It's not a bug of Phossil, but a limitation of `jq`. Currently, `jq` doesn't have a way to increase the limit without recompiling it. You can also try some other tools like `gojq` or `jj` instead.
 
 ## Cannot find a way to use this tool in docker
 Try this.
 
 ```bash
-$ docker run -it --security-opt="apparmor=unconfined" --cap-add=SYS_PTRACE --pid=host reliforp/reli-prof inspector:memory -p <pid_of_target_process> >memory_analyzed.json
+$ docker run -it --security-opt="apparmor=unconfined" --cap-add=SYS_PTRACE --pid=host phossil/phossil inspector:memory -p <pid_of_target_process> >memory_analyzed.json
 ```
 
 If you hit the memory_limit during the analysis, then you can increase the memory_limit like this.
 
 ```bash
-$ docker run --entrypoint=php -it --security-opt="apparmor=unconfined" --cap-add=SYS_PTRACE --pid=host reliforp/reli-prof -dmemory_limit=2G reli inspector:memory -p <pid_of_target_process> >memory_analyzed.json
+$ docker run --entrypoint=php -it --security-opt="apparmor=unconfined" --cap-add=SYS_PTRACE --pid=host phossil/phossil -dmemory_limit=2G phossil inspector:memory -p <pid_of_target_process> >memory_analyzed.json
 ```
 
 # Database output

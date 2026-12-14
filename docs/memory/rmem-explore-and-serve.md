@@ -26,7 +26,7 @@ focus bus so that moving the cursor anywhere is reflected everywhere
 Interactive terminal UI for browsing a memory snapshot.
 
 ```bash
-reli rmem:explore output.rmem
+phossil rmem:explore output.rmem
 ```
 
 ### Views
@@ -92,23 +92,23 @@ appears in the footer while the mode is active. Toggle again with
 
 ```bash
 # Start focused on a specific node (from report findings)
-reli rmem:explore output.rmem --node=12345
+phossil rmem:explore output.rmem --node=12345
 
 # Start focused on a memory address
-reli rmem:explore output.rmem --address=0x7f1234567890
+phossil rmem:explore output.rmem --address=0x7f1234567890
 
 # Set memory limit
-reli rmem:explore output.rmem --memory-limit=4G
+phossil rmem:explore output.rmem --memory-limit=4G
 
 # Fork a query server for AI assistant access
-reli rmem:explore output.rmem --serve
+phossil rmem:explore output.rmem --serve
 
 # Enable TUI control via the query server
-reli rmem:explore output.rmem --serve --serve-control
+phossil rmem:explore output.rmem --serve --serve-control
 
 # Fork an HTTP/SSE bridge so browsers follow this TUI live.
 # Combine with --serve to expose both the Unix socket and HTTP.
-reli rmem:explore output.rmem --http-bridge 8080
+phossil rmem:explore output.rmem --http-bridge 8080
 # Then press `f` inside the TUI and open http://127.0.0.1:8080/
 
 # Rewrite file paths recorded in the snapshot for local navigation.
@@ -116,7 +116,7 @@ reli rmem:explore output.rmem --http-bridge 8080
 # remote host and you want the "source:" lines in the detail pane
 # to point at your local checkout. May be repeated; longest prefix
 # wins.
-reli rmem:explore output.rmem \
+phossil rmem:explore output.rmem \
     --path-map /var/www/html=/home/me/project
 ```
 
@@ -184,7 +184,7 @@ finding in explore:
 ```
 
 ```bash
-reli rmem:explore output.rmem --node=113629
+phossil rmem:explore output.rmem --node=113629
 ```
 
 ## rmem:viz
@@ -200,14 +200,14 @@ views backed by d3 and 3d-force-graph, loaded from a CDN at runtime:
 | **3D Force** | Reference graph / cluster layout in WebGL |
 
 ```bash
-reli rmem:viz output.rmem
+phossil rmem:viz output.rmem
 # wrote output.rmem.viz.html
 
 # Inspect a larger subgraph / include reference edges
-reli rmem:viz output.rmem --top 1000 --depth 2 --all-edges
+phossil rmem:viz output.rmem --top 1000 --depth 2 --all-edges
 
 # Send somewhere specific
-reli rmem:viz output.rmem -o /tmp/viz.html
+phossil rmem:viz output.rmem -o /tmp/viz.html
 ```
 
 ### Options
@@ -264,11 +264,11 @@ channel** so browsers stay in sync with each other and with any TUI
 / MCP client that joins the bus.
 
 ```bash
-reli rmem:live output.rmem
+phossil rmem:live output.rmem
 # listening on tcp://127.0.0.1:8080 — open http://127.0.0.1:8080/ in a browser
 
 # Larger subgraph, wider-open network
-reli rmem:live output.rmem --port 18080 --host 0.0.0.0 --top 2000
+phossil rmem:live output.rmem --port 18080 --host 0.0.0.0 --top 2000
 ```
 
 ### Options
@@ -293,22 +293,22 @@ Persistent headless query server. Loads the `.rmem` file once and
 serves queries over a Unix domain socket.
 
 ```bash
-reli rmem:serve output.rmem
-# serving on /run/user/1000/reli/rmem-serve/a1b2c3d4.sock
+phossil rmem:serve output.rmem
+# serving on /run/user/1000/phossil/rmem-serve/a1b2c3d4.sock
 
 # With custom socket path
-reli rmem:serve output.rmem --socket=/tmp/my-rmem.sock
+phossil rmem:serve output.rmem --socket=/tmp/my-rmem.sock
 
 # Auto-shutdown after 30 minutes of inactivity
 # (default: 3600s = 1 hour; pass 0 to keep the server up indefinitely)
-reli rmem:serve output.rmem --timeout=1800
+phossil rmem:serve output.rmem --timeout=1800
 ```
 
 ### Querying
 
 ```bash
 # Using rmem:query CLI (--server takes the bare socket path)
-reli rmem:query --server=/run/user/.../a1b2c3d4.sock --node=12345
+phossil rmem:query --server=/run/user/.../a1b2c3d4.sock --node=12345
 
 # Using socat
 echo '{"action":"query.roots"}' | socat - UNIX-CONNECT:/run/user/.../a1b2c3d4.sock
@@ -334,16 +334,16 @@ use the tools automatically.
 
 ```bash
 # Headless mode: loads .rmem in-process
-reli rmem:mcp --rmem=output.rmem
+phossil rmem:mcp --rmem=output.rmem
 
 # Connect to existing server
-reli rmem:mcp --socket=/path/to/sock
+phossil rmem:mcp --socket=/path/to/sock
 
 # With TUI control (requires explore --serve --serve-control)
-reli rmem:mcp --socket=/path/to/sock --control
+phossil rmem:mcp --socket=/path/to/sock --control
 
 # With HTTP bridge (so AI navigation lights up every connected browser)
-reli rmem:mcp --rmem=output.rmem --bridge=http://127.0.0.1:8080
+phossil rmem:mcp --rmem=output.rmem --bridge=http://127.0.0.1:8080
 ```
 
 ### Claude Code integration
@@ -353,9 +353,9 @@ Add to `.mcp.json` in the project root:
 ```json
 {
   "mcpServers": {
-    "reli-rmem": {
+    "phossil-rmem": {
       "command": "php",
-      "args": ["/path/to/reli", "rmem:mcp", "--rmem=output.rmem"]
+      "args": ["/path/to/phossil", "rmem:mcp", "--rmem=output.rmem"]
     }
   }
 }
@@ -366,11 +366,11 @@ For co-pilot mode (AI + human sharing TUI):
 ```json
 {
   "mcpServers": {
-    "reli-rmem": {
+    "phossil-rmem": {
       "command": "php",
       "args": [
-        "/path/to/reli", "rmem:mcp",
-        "--socket=/run/user/1000/reli/rmem-serve/xxx.sock",
+        "/path/to/phossil", "rmem:mcp",
+        "--socket=/run/user/1000/phossil/rmem-serve/xxx.sock",
         "--control"
       ]
     }

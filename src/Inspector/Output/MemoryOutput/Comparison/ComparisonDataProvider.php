@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
-use Reli\Inspector\Output\MemoryOutput\Report\ReportResult;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportResult;
 
 /**
  * Abstraction for data sources used by ComparisonGenerator.
@@ -57,7 +57,7 @@ interface ComparisonDataProvider
 
     /**
      * The address-range snapshot the analyze pipeline persisted via
-     * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionMap}.
+     * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionMap}.
      *
      * @return list<array{kind: string, address: int, size: int}>|null
      */

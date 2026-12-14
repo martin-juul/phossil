@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Sidecar\Protocol\SidecarRequest;
-use Reli\Inspector\Sidecar\SidecarDumpHandler;
-use Reli\Inspector\Sidecar\SidecarServer;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Sidecar\Protocol\SidecarRequest;
+use Phossil\Inspector\Sidecar\SidecarDumpHandler;
+use Phossil\Inspector\Sidecar\SidecarServer;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\TargetPhpVmProvider;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 #[Group('target-version')]
@@ -111,7 +111,7 @@ class SidecarCommandIntegrationTest extends BaseTestCase
             $this->markTestSkipped('no target version');
         }
 
-        $output_dir = sys_get_temp_dir() . '/reli_sidecar_test_' . uniqid();
+        $output_dir = sys_get_temp_dir() . '/phossil_sidecar_test_' . uniqid();
         mkdir($output_dir, 0777, true);
         $this->tmp_files[] = $output_dir;
 
@@ -120,13 +120,13 @@ class SidecarCommandIntegrationTest extends BaseTestCase
 
         /** @var SidecarDumpHandler $handler */
         $handler = new SidecarDumpHandler(
-            php_globals_finder: $container->get(\Reli\Lib\PhpProcessReader\PhpGlobalsFinder::class),
-            php_version_detector: $container->get(\Reli\Lib\PhpProcessReader\PhpVersionDetector::class),
-            memory_dumper: $container->get(\Reli\Inspector\MemoryDump\MemoryDumper::class),
-            call_trace_reader: $container->get(\Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            heap_stats_reader: $container->get(\Reli\Inspector\Watch\HeapStatsReader::class),
-            rss_reader: $container->get(\Reli\Inspector\Watch\RssReader::class),
-            process_stopper: $container->get(\Reli\Lib\Process\ProcessStopper\ProcessStopper::class),
+            php_globals_finder: $container->get(\Phossil\Lib\PhpProcessReader\PhpGlobalsFinder::class),
+            php_version_detector: $container->get(\Phossil\Lib\PhpProcessReader\PhpVersionDetector::class),
+            memory_dumper: $container->get(\Phossil\Inspector\MemoryDump\MemoryDumper::class),
+            call_trace_reader: $container->get(\Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            heap_stats_reader: $container->get(\Phossil\Inspector\Watch\HeapStatsReader::class),
+            rss_reader: $container->get(\Phossil\Inspector\Watch\RssReader::class),
+            process_stopper: $container->get(\Phossil\Lib\Process\ProcessStopper\ProcessStopper::class),
             disk_tracker: new DiskUsageTracker(0),
             output_dir: $output_dir,
             include_binary: false,
@@ -149,7 +149,7 @@ class SidecarCommandIntegrationTest extends BaseTestCase
         // Verify dump file
         $this->assertFileExists($response->path);
         $magic = file_get_contents($response->path, false, null, 0, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
         $this->tmp_files[] = $response->path;
 
         // Verify .meta.json
@@ -199,13 +199,13 @@ class SidecarCommandIntegrationTest extends BaseTestCase
         $this->startTargetProcess($docker_image_name);
 
         $handler = new SidecarDumpHandler(
-            php_globals_finder: $container->get(\Reli\Lib\PhpProcessReader\PhpGlobalsFinder::class),
-            php_version_detector: $container->get(\Reli\Lib\PhpProcessReader\PhpVersionDetector::class),
-            memory_dumper: $container->get(\Reli\Inspector\MemoryDump\MemoryDumper::class),
-            call_trace_reader: $container->get(\Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            heap_stats_reader: $container->get(\Reli\Inspector\Watch\HeapStatsReader::class),
-            rss_reader: $container->get(\Reli\Inspector\Watch\RssReader::class),
-            process_stopper: $container->get(\Reli\Lib\Process\ProcessStopper\ProcessStopper::class),
+            php_globals_finder: $container->get(\Phossil\Lib\PhpProcessReader\PhpGlobalsFinder::class),
+            php_version_detector: $container->get(\Phossil\Lib\PhpProcessReader\PhpVersionDetector::class),
+            memory_dumper: $container->get(\Phossil\Inspector\MemoryDump\MemoryDumper::class),
+            call_trace_reader: $container->get(\Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            heap_stats_reader: $container->get(\Phossil\Inspector\Watch\HeapStatsReader::class),
+            rss_reader: $container->get(\Phossil\Inspector\Watch\RssReader::class),
+            process_stopper: $container->get(\Phossil\Lib\Process\ProcessStopper\ProcessStopper::class),
             disk_tracker: new DiskUsageTracker(0),
             output_dir: sys_get_temp_dir(),
             include_binary: false,
@@ -224,19 +224,19 @@ class SidecarCommandIntegrationTest extends BaseTestCase
 
     public function testSidecarServerRejectsUnknownCommand(): void
     {
-        $socket_path = tempnam(sys_get_temp_dir(), 'reli_sock_');
+        $socket_path = tempnam(sys_get_temp_dir(), 'phossil_sock_');
         unlink($socket_path);
         $this->tmp_files[] = $socket_path;
 
         $container = $this->createContainer();
         $handler = new SidecarDumpHandler(
-            php_globals_finder: $container->get(\Reli\Lib\PhpProcessReader\PhpGlobalsFinder::class),
-            php_version_detector: $container->get(\Reli\Lib\PhpProcessReader\PhpVersionDetector::class),
-            memory_dumper: $container->get(\Reli\Inspector\MemoryDump\MemoryDumper::class),
-            call_trace_reader: $container->get(\Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            heap_stats_reader: $container->get(\Reli\Inspector\Watch\HeapStatsReader::class),
-            rss_reader: $container->get(\Reli\Inspector\Watch\RssReader::class),
-            process_stopper: $container->get(\Reli\Lib\Process\ProcessStopper\ProcessStopper::class),
+            php_globals_finder: $container->get(\Phossil\Lib\PhpProcessReader\PhpGlobalsFinder::class),
+            php_version_detector: $container->get(\Phossil\Lib\PhpProcessReader\PhpVersionDetector::class),
+            memory_dumper: $container->get(\Phossil\Inspector\MemoryDump\MemoryDumper::class),
+            call_trace_reader: $container->get(\Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            heap_stats_reader: $container->get(\Phossil\Inspector\Watch\HeapStatsReader::class),
+            rss_reader: $container->get(\Phossil\Inspector\Watch\RssReader::class),
+            process_stopper: $container->get(\Phossil\Lib\Process\ProcessStopper\ProcessStopper::class),
             disk_tracker: new DiskUsageTracker(0),
             output_dir: sys_get_temp_dir(),
             include_binary: false,
@@ -277,19 +277,19 @@ class SidecarCommandIntegrationTest extends BaseTestCase
 
     public function testSidecarServerRejectsInvalidJson(): void
     {
-        $socket_path = tempnam(sys_get_temp_dir(), 'reli_sock_');
+        $socket_path = tempnam(sys_get_temp_dir(), 'phossil_sock_');
         unlink($socket_path);
         $this->tmp_files[] = $socket_path;
 
         $container = $this->createContainer();
         $handler = new SidecarDumpHandler(
-            php_globals_finder: $container->get(\Reli\Lib\PhpProcessReader\PhpGlobalsFinder::class),
-            php_version_detector: $container->get(\Reli\Lib\PhpProcessReader\PhpVersionDetector::class),
-            memory_dumper: $container->get(\Reli\Inspector\MemoryDump\MemoryDumper::class),
-            call_trace_reader: $container->get(\Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
-            heap_stats_reader: $container->get(\Reli\Inspector\Watch\HeapStatsReader::class),
-            rss_reader: $container->get(\Reli\Inspector\Watch\RssReader::class),
-            process_stopper: $container->get(\Reli\Lib\Process\ProcessStopper\ProcessStopper::class),
+            php_globals_finder: $container->get(\Phossil\Lib\PhpProcessReader\PhpGlobalsFinder::class),
+            php_version_detector: $container->get(\Phossil\Lib\PhpProcessReader\PhpVersionDetector::class),
+            memory_dumper: $container->get(\Phossil\Inspector\MemoryDump\MemoryDumper::class),
+            call_trace_reader: $container->get(\Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class),
+            heap_stats_reader: $container->get(\Phossil\Inspector\Watch\HeapStatsReader::class),
+            rss_reader: $container->get(\Phossil\Inspector\Watch\RssReader::class),
+            process_stopper: $container->get(\Phossil\Lib\Process\ProcessStopper\ProcessStopper::class),
             disk_tracker: new DiskUsageTracker(0),
             output_dir: sys_get_temp_dir(),
             include_binary: false,

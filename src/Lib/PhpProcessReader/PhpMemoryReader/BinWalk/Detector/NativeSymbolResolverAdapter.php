@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
 
-use Reli\Lib\Dwarf\NativeSymbolResolver;
+use Phossil\Lib\Dwarf\NativeSymbolResolver;
 
 /**
- * {@see SymbolResolverInterface} backed by reli's call-trace
+ * {@see SymbolResolverInterface} backed by phossil's call-trace
  * {@see NativeSymbolResolver}. Reuses the same ELF symbol-table
  * parser, per-binary cache, and base-address calculation that the
  * native trace path already paid the engineering cost for.

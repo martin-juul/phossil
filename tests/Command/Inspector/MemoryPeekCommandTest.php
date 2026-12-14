@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\BaseTestCase;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class MemoryPeekCommandTest extends BaseTestCase
@@ -24,7 +24,7 @@ class MemoryPeekCommandTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->rdump_path = tempnam(sys_get_temp_dir(), 'reli_peek_test_') . '.rdump';
+        $this->rdump_path = tempnam(sys_get_temp_dir(), 'phossil_peek_test_') . '.rdump';
     }
 
     protected function tearDown(): void
@@ -72,7 +72,7 @@ class MemoryPeekCommandTest extends BaseTestCase
 
     public function testReadsSliceFromRdumpRegion(): void
     {
-        $payload = "Hello, reli! " . str_repeat("\x41", 64);
+        $payload = "Hello, phossil! " . str_repeat("\x41", 64);
         $this->writeMinimalRdump([
             ['address' => 0x7f0000000000, 'data' => $payload],
         ]);
@@ -85,9 +85,9 @@ class MemoryPeekCommandTest extends BaseTestCase
         $this->assertSame(0, $rc);
         $display = $tester->getDisplay();
         $this->assertStringContainsString(sprintf('%d bytes from 0x7f0000000000', strlen($payload)), $display);
-        // The "Hello, reli! " prefix lands in the ASCII gutter of the
-        // first hexdump row.
-        $this->assertStringContainsString('|Hello, reli! AAA', $display);
+        // The "Hello, phossil! " prefix is exactly 16 bytes, so it fills the
+        // ASCII gutter of the first hexdump row on its own.
+        $this->assertStringContainsString('|Hello, phossil! |', $display);
     }
 
     public function testReadsMidRegionSlice(): void
@@ -147,7 +147,7 @@ class MemoryPeekCommandTest extends BaseTestCase
             $this->fail('failed to open rdump tmp');
         }
         try {
-            fwrite($fp, "RDUMP\0\0\0");
+            fwrite($fp, "PDUMP\0\0\0");
             // version = 2
             fwrite($fp, pack('V', 2));
             // php_version (length-prefixed string)

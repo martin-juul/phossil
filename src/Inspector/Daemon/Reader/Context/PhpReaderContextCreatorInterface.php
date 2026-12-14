@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Context;
+namespace Phossil\Inspector\Daemon\Reader\Context;
 
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
 
 interface PhpReaderContextCreatorInterface
 {

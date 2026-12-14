@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,26 +11,26 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Parser;
+namespace Phossil\Lib\Elf\Parser;
 
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\ByteStream\ByteReaderInterface;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Structure\Elf64\Elf64DynamicStructure;
-use Reli\Lib\Elf\Structure\Elf64\Elf64DynamicStructureArray;
-use Reli\Lib\Elf\Structure\Elf64\Elf64GnuHashTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64Header;
-use Reli\Lib\Elf\Structure\Elf64\Elf64Note;
-use Reli\Lib\Elf\Structure\Elf64\Elf64ProgramHeaderEntry;
-use Reli\Lib\Elf\Structure\Elf64\Elf64ProgramHeaderTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64PrStatus;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SectionHeaderEntry;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SectionHeaderTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64StringTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
-use Reli\Lib\Elf\Structure\Elf64\NtFileEntry;
-use Reli\Lib\Integer\UInt64;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\ByteStream\ByteReaderInterface;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64DynamicStructure;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64DynamicStructureArray;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64GnuHashTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64Header;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64Note;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64ProgramHeaderEntry;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64ProgramHeaderTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64PrStatus;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SectionHeaderEntry;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SectionHeaderTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64StringTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
+use Phossil\Lib\Elf\Structure\Elf64\NtFileEntry;
+use Phossil\Lib\Integer\UInt64;
 
 final class Elf64Parser
 {

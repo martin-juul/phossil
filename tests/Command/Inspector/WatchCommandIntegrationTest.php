@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\TargetPhpVmProvider;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -52,7 +52,7 @@ class WatchCommandIntegrationTest extends BaseTestCase
 
     private function makeTmpLogFile(): string
     {
-        $tmp = tempnam(sys_get_temp_dir(), 'reli-watch-log-');
+        $tmp = tempnam(sys_get_temp_dir(), 'phossil-watch-log-');
         if ($tmp === false) {
             throw new \RuntimeException('tempnam failed');
         }
@@ -213,10 +213,10 @@ class WatchCommandIntegrationTest extends BaseTestCase
         [$ready, $seen] = TargetPhpVmProvider::waitForMarkerLine($pipes[1], 'ready');
         $this->assertTrue($ready, "child did not print 'ready'. Got: " . var_export($seen, true));
 
-        // Run reli as a subprocess (not CommandTester) because
+        // Run phossil as a subprocess (not CommandTester) because
         // daemon mode uses Amphp EventLoop + async futures that
         // don't work well with CommandTester's synchronous execute().
-        $reli_cmd = sprintf(
+        $phossil_cmd = sprintf(
             'timeout 30 php %s inspector:watch'
             . ' --target-regex=source'
             . ' --memory-usage=1M'
@@ -226,11 +226,11 @@ class WatchCommandIntegrationTest extends BaseTestCase
             . ' --cooldown=0'
             . ' --php-version=%s'
             . ' 2>&1',
-            escapeshellarg(__DIR__ . '/../../../reli'),
+            escapeshellarg(__DIR__ . '/../../../phossil'),
             escapeshellarg($php_version),
         );
 
-        $output = shell_exec($reli_cmd);
+        $output = shell_exec($phossil_cmd);
         $this->assertNotNull($output);
         $this->assertStringContainsString(
             '[TRIGGERED]',

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
 use PhpCast\Cast;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\PeriodicGroup;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\PeriodicGroup;
 
 /**
  * Surface periodic same-shape allocation runs detected by the bin walker.

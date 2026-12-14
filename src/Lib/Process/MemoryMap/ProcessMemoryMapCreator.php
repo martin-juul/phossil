@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\MemoryMap;
+namespace Phossil\Lib\Process\MemoryMap;
 
-use Reli\Lib\File\NativeFileReader;
-use Reli\Lib\String\LineFetcher;
+use Phossil\Lib\File\NativeFileReader;
+use Phossil\Lib\String\LineFetcher;
 
 final class ProcessMemoryMapCreator implements ProcessMemoryMapCreatorInterface
 {

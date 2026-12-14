@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\DebugFileLocator;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\File\FileReaderInterface;
-use Reli\Lib\File\NativeFileReader;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\DebugFileLocator;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\File\FileReaderInterface;
+use Phossil\Lib\File\NativeFileReader;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
 
 final class ModuleEhFrameCache
 {

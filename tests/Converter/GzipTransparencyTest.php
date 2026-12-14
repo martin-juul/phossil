@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,22 +11,22 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter;
+namespace Phossil\Converter;
 
-use Reli\BaseTestCase;
-use Reli\Converter\BinaryTrace\BinaryTraceException;
-use Reli\Converter\BinaryTrace\BinaryTraceReader;
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
-use Reli\Converter\BinaryTrace\FoldedStacksFormatter;
-use Reli\Converter\BinaryTrace\PprofEncoder;
+use Phossil\BaseTestCase;
+use Phossil\Converter\Magband\MagbandException;
+use Phossil\Converter\Magband\MagbandReader;
+use Phossil\Converter\Magband\MagbandWriter;
+use Phossil\Converter\Magband\FoldedStacksFormatter;
+use Phossil\Converter\Magband\PprofEncoder;
 
 final class GzipTransparencyTest extends BaseTestCase
 {
-    private function createRbtData(): string
+    private function createMagbandData(): string
     {
         $stream = fopen('php://memory', 'r+');
         assert($stream !== false);
-        $writer = new BinaryTraceWriter($stream, 10000);
+        $writer = new MagbandWriter($stream, 10000);
         $writer->writeHeader();
         $trace = new ParsedCallTrace(
             new ParsedCallFrame('App\\Controller::index', '/app/Controller.php', 42),
@@ -44,9 +44,9 @@ final class GzipTransparencyTest extends BaseTestCase
         return $data;
     }
 
-    public function testDecompressRawRbt(): void
+    public function testDecompressRawMagband(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $stream = fopen('php://memory', 'r+');
         assert($stream !== false);
         fwrite($stream, $raw);
@@ -60,9 +60,9 @@ final class GzipTransparencyTest extends BaseTestCase
         $this->assertSame($raw, $content);
     }
 
-    public function testDecompressGzippedRbt(): void
+    public function testDecompressGzippedMagband(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $compressed = gzencode($raw);
         assert($compressed !== false);
 
@@ -79,9 +79,9 @@ final class GzipTransparencyTest extends BaseTestCase
         $this->assertSame($raw, $content);
     }
 
-    public function testTraceInputReaderReadsGzippedRbt(): void
+    public function testTraceInputReaderReadsGzippedMagband(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $compressed = gzencode($raw);
         assert($compressed !== false);
 
@@ -101,9 +101,9 @@ final class GzipTransparencyTest extends BaseTestCase
         );
     }
 
-    public function testTraceInputReaderReadsRawRbt(): void
+    public function testTraceInputReaderReadsRawMagband(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $stream = fopen('php://memory', 'r+');
         assert($stream !== false);
         fwrite($stream, $raw);
@@ -116,9 +116,9 @@ final class GzipTransparencyTest extends BaseTestCase
         $this->assertCount(3, $results);
     }
 
-    public function testGzippedRbtToFolded(): void
+    public function testGzippedMagbandToFolded(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $compressed = gzencode($raw);
         assert($compressed !== false);
 
@@ -136,9 +136,9 @@ final class GzipTransparencyTest extends BaseTestCase
         $this->assertStringContainsString(' 3', $result);
     }
 
-    public function testGzippedRbtToPprof(): void
+    public function testGzippedMagbandToPprof(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $compressed = gzencode($raw);
         assert($compressed !== false);
 
@@ -155,9 +155,9 @@ final class GzipTransparencyTest extends BaseTestCase
         $this->assertNotEmpty($data);
     }
 
-    public function testGzippedRbtRecovery(): void
+    public function testGzippedMagbandRecovery(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $compressed = gzencode($raw);
         assert($compressed !== false);
 
@@ -167,7 +167,7 @@ final class GzipTransparencyTest extends BaseTestCase
         rewind($stream);
 
         $decompressed = StreamDecompressor::decompressIfNeeded($stream);
-        $reader = new BinaryTraceReader();
+        $reader = new MagbandReader();
         $results = iterator_to_array($reader->readWithRecovery($decompressed));
         fclose($stream);
         fclose($decompressed);
@@ -177,7 +177,7 @@ final class GzipTransparencyTest extends BaseTestCase
 
     public function testRawAndGzipDecodeResultsMatch(): void
     {
-        $raw = $this->createRbtData();
+        $raw = $this->createMagbandData();
         $compressed = gzencode($raw);
         assert($compressed !== false);
 
@@ -223,7 +223,7 @@ final class GzipTransparencyTest extends BaseTestCase
         fwrite($stream, "\x1f\x8b\x08\x00corrupt_garbage_data");
         rewind($stream);
 
-        $this->expectException(BinaryTraceException::class);
+        $this->expectException(MagbandException::class);
         $this->expectExceptionMessage('Failed to decompress gzip input');
         StreamDecompressor::decompressIfNeeded($stream);
     }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 /**
  * One row of the region-map delta — the design's B.2 deliverable.
@@ -20,7 +20,7 @@ namespace Reli\Inspector\Output\MemoryOutput\Comparison;
  * "other side" size is 0 (the region only exists on one side); for GROWN /
  * SHRUNK rows both sizes are non-zero and the delta is `target - baseline`.
  *
- * Region maps come from {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionMap}
+ * Region maps come from {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionMap}
  * and are persisted to rmem at analyze time so this delta works on the
  * rmem-only workflow without needing both rdumps in hand.
  */

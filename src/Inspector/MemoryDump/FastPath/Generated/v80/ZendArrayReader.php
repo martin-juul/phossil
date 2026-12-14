@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v80;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v80;
 
 function zendarray_gc_refcount(string $buf, int $off): int
 {

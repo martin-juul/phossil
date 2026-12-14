@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\BinaryFormat;
+namespace Phossil\Inspector\Output\MemoryOutput\BinaryFormat;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
-use Reli\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportGenerator;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\FfiCsrGraphSubstrate;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendMmChunkMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
-use Reli\Lib\Process\MemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
+use Phossil\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportGenerator;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\FfiCsrGraphSubstrate;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MemoryLocations;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendMmChunkMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Lib\Process\MemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
 
 class BinaryFormatRoundTripTest extends TestCase
 {
@@ -36,7 +36,7 @@ class BinaryFormatRoundTripTest extends TestCase
     #[\Override]
     protected function setUp(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_test_');
         self::assertNotFalse($path);
         $this->rmem_path = $path . '.rmem';
     }

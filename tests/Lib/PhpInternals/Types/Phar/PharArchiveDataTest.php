@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Phar;
+namespace Phossil\Lib\PhpInternals\Types\Phar;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 class PharArchiveDataTest extends TestCase
 {

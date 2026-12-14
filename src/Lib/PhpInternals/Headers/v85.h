@@ -2268,7 +2268,7 @@ typedef struct lexbor_mraw {
 
 /* lxb_unicode_normalizer_t — see php-8.5.5/ext/lexbor/lexbor/unicode/base.h.
  * The decomposition/composition fields are typed pointers in the upstream
- * source; we declare them as void* here because reli only checks pointer
+ * source; we declare them as void* here because phossil only checks pointer
  * residency in [r-xp] segments and doesn't invoke them. Field order and
  * sizes match upstream exactly; offsets in LexborTlsScanner depend on it. */
 typedef struct lxb_unicode_normalizer {

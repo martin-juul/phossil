@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,25 +11,25 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader;
+namespace Phossil\Lib\PhpProcessReader;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
-use Reli\Lib\PhpInternals\Types\Zend\ZendModuleEntry;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\RemoteProcessDereferencer;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendModuleEntry;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\RemoteProcessDereferencer;
+use Phossil\Lib\Process\ProcessSpecifier;
 use Webmozart\Assert\Assert;
 
 /** @psalm-suppress ClassMustBeFinal */
@@ -120,7 +120,7 @@ class PhpVersionDetector
             // NOT cache this fallback: the host PHP version has nothing
             // to do with the target, and persisting it would poison every
             // subsequent run on the same binary (e.g. resolving a PHP 8.3
-            // FrankenPHP target as v84 because reli itself runs on 8.4,
+            // FrankenPHP target as v84 because phossil itself runs on 8.4,
             // which then mis-reads ZendMmChunk layouts and breaks
             // memory:dump). The user can override with --php-version.
             /** @var value-of<ZendTypeReader::ALL_SUPPORTED_VERSIONS> $version */

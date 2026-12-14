@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\BinaryFormat;
+namespace Phossil\Inspector\Output\MemoryOutput\BinaryFormat;
 
 /**
  * Constants for the .rmem.derived sidecar cache format.
@@ -23,7 +23,7 @@ namespace Reli\Inspector\Output\MemoryOutput\BinaryFormat;
  */
 final class DerivedCacheFormat
 {
-    public const MAGIC = "RMDC";
+    public const MAGIC = "PMDC";
     public const VERSION = 2;
 
     public const HEADER_SIZE = 32;

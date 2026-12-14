@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use PhpCast\Cast;
-use Reli\Inspector\MemoryDump\MemoryDumpNormalizer;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\MemoryDump\MemoryDumpNormalizer;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Normalize an RDUMP dump file by merging overlapping regions into
+ * Normalize a PDUMP dump file by merging overlapping regions into
  * a disjoint set. Older dumps may contain duplicate region entries
  * that force the analyzer into O(n) linear scans; this command
  * rewrites them so binary search always works.
  */
-final class MemoryDumpNormalizeCommand extends ReliCommand
+final class MemoryDumpNormalizeCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -39,7 +39,7 @@ final class MemoryDumpNormalizeCommand extends ReliCommand
     public function configure(): void
     {
         $this->setName('inspector:memory:normalize-dump')
-            ->setDescription('Rewrite an RDUMP dump with merged disjoint regions')
+            ->setDescription('Rewrite a PDUMP dump with merged disjoint regions')
             ->addArgument(
                 'input',
                 InputArgument::REQUIRED,

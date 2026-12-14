@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,41 +11,41 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Worker;
+namespace Phossil\Inspector\Watch\Daemon\Worker;
 
-use Reli\Inspector\Watch\CooldownManager;
-use Reli\Inspector\Watch\CpuUsageReader;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchDetachMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTraceNotifyMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerExitMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\PhpWatchWorkerProtocolInterface;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\HeapStatsReader;
-use Reli\Inspector\Watch\RssReader;
-use Reli\Inspector\Watch\TraceSession;
-use Reli\Inspector\Watch\TriggerPhase;
-use Reli\Inspector\Watch\TriggerStateTracker;
-use Reli\Inspector\Watch\VariableReader;
-use Reli\Inspector\Watch\VariableSpec;
-use Reli\Inspector\Watch\Trigger\CpuUsageTrigger;
-use Reli\Inspector\Watch\Trigger\FunctionDetectionTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryGrowthRateTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryUsageTrigger;
-use Reli\Inspector\Watch\Trigger\MemoryPeakTrigger;
-use Reli\Inspector\Watch\Trigger\RssUsageTrigger;
-use Reli\Inspector\Watch\Trigger\TraceDepthTrigger;
-use Reli\Inspector\Watch\Trigger\TriggerInterface;
-use Reli\Inspector\Watch\Trigger\VariableValueTrigger;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Amphp\WorkerEntryPointInterface;
-use Reli\Lib\Directory\AppDirectory;
-use Reli\Lib\Log\Log;
-use Reli\Lib\Loop\LoopCondition\InfiniteLoopCondition;
-use Reli\Lib\Loop\LoopCondition\LoopConditionInterface;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Watch\CooldownManager;
+use Phossil\Inspector\Watch\CpuUsageReader;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchDetachMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTraceNotifyMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerExitMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\PhpWatchWorkerProtocolInterface;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\HeapStatsReader;
+use Phossil\Inspector\Watch\RssReader;
+use Phossil\Inspector\Watch\TraceSession;
+use Phossil\Inspector\Watch\TriggerPhase;
+use Phossil\Inspector\Watch\TriggerStateTracker;
+use Phossil\Inspector\Watch\VariableReader;
+use Phossil\Inspector\Watch\VariableSpec;
+use Phossil\Inspector\Watch\Trigger\CpuUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\FunctionDetectionTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryGrowthRateTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\MemoryPeakTrigger;
+use Phossil\Inspector\Watch\Trigger\RssUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\TraceDepthTrigger;
+use Phossil\Inspector\Watch\Trigger\TriggerInterface;
+use Phossil\Inspector\Watch\Trigger\VariableValueTrigger;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Amphp\WorkerEntryPointInterface;
+use Phossil\Lib\Directory\AppDirectory;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\Loop\LoopCondition\InfiniteLoopCondition;
+use Phossil\Lib\Loop\LoopCondition\LoopConditionInterface;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class PhpWatchEntryPoint implements WorkerEntryPointInterface
 {
@@ -133,8 +133,8 @@ final class PhpWatchEntryPoint implements WorkerEntryPointInterface
             Log::debug('watch worker: attached', ['pid' => $descriptor->pid]);
 
             $process_specifier = new ProcessSpecifier($descriptor->pid);
-            /** @var \Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings */
-            $target_php_settings = new \Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings(
+            /** @var \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_php_settings */
+            $target_php_settings = new \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings(
                 php_regex: '/.+/',
                 libpthread_regex: '/.+/',
                 php_version: $descriptor->php_version,
@@ -147,7 +147,7 @@ final class PhpWatchEntryPoint implements WorkerEntryPointInterface
             $consecutive_failures = 0;
             $max_consecutive_failures = 10;
 
-            // Per-process trace session (worker-local .rbt file)
+            // Per-process trace session (worker-local .magband file)
             $trace_session = $has_continuous_trace
                 ? new TraceSession(
                     $watch_settings->action_output_dir,
@@ -276,7 +276,7 @@ final class PhpWatchEntryPoint implements WorkerEntryPointInterface
                                 // Notify controller so it can execute on-exit actions
                                 $this->protocol->sendTriggerExit(new WatchTriggerExitMessage(
                                     pid: $descriptor->pid,
-                                    event: new \Reli\Inspector\Watch\TriggerEvent(
+                                    event: new \Phossil\Inspector\Watch\TriggerEvent(
                                         trigger_name: $trigger->name(),
                                         description: 'condition cleared',
                                         timestamp: $now,
@@ -358,7 +358,7 @@ final class PhpWatchEntryPoint implements WorkerEntryPointInterface
     /**
      * @return list<TriggerInterface>
      */
-    private function buildTriggers(\Reli\Inspector\Settings\WatchSettings\WatchSettings $settings): array
+    private function buildTriggers(\Phossil\Inspector\Settings\WatchSettings\WatchSettings $settings): array
     {
         $triggers = [];
 

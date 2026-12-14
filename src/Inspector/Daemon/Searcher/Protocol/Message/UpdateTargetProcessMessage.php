@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Searcher\Protocol\Message;
+namespace Phossil\Inspector\Daemon\Searcher\Protocol\Message;
 
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessList;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessList;
 
 final class UpdateTargetProcessMessage
 {

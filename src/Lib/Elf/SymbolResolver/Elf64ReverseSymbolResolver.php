@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\SymbolResolver;
+namespace Phossil\Lib\Elf\SymbolResolver;
 
-use Reli\Lib\ByteStream\ByteReaderInterface;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Structure\Elf64\Elf64StringTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTable;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
+use Phossil\Lib\ByteStream\ByteReaderInterface;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64StringTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTable;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
 
 final class Elf64ReverseSymbolResolver
 {
@@ -67,7 +67,7 @@ final class Elf64ReverseSymbolResolver
      * Try to build a resolver from the binary's `.symtab` section
      * (full symbol table, includes static / non-exported entries —
      * notably C++ vtables and the `B`/`D`-typed `std_object_handlers`
-     * style globals reli's FunctionPointerDetector wants to label).
+     * style globals phossil's FunctionPointerDetector wants to label).
      *
      * Returns null when the binary is stripped (no `.symtab`). The
      * caller should then try the separate debug file before falling

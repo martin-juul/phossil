@@ -15,7 +15,7 @@ Supported databases:
 ### SQLite (local file)
 
 ```bash
-sudo ./reli inspector:memory -p <pid> -f sqlite3 -o memory.db
+sudo ./phossil inspector:memory -p <pid> -f sqlite3 -o memory.db
 sqlite3 memory.db "SELECT * FROM location_types_summary ORDER BY memory_usage DESC"
 ```
 
@@ -23,20 +23,20 @@ sqlite3 memory.db "SELECT * FROM location_types_summary ORDER BY memory_usage DE
 
 ```bash
 # Create the database first
-mysql -u root -e "CREATE DATABASE reli_memory"
+mysql -u root -e "CREATE DATABASE phossil_memory"
 
-sudo ./reli inspector:memory -p <pid> -f mysql --db-name reli_memory --db-user root
-mysql -u root reli_memory -e "SELECT * FROM location_types_summary ORDER BY memory_usage DESC"
+sudo ./phossil inspector:memory -p <pid> -f mysql --db-name phossil_memory --db-user root
+mysql -u root phossil_memory -e "SELECT * FROM location_types_summary ORDER BY memory_usage DESC"
 ```
 
 ### PostgreSQL
 
 ```bash
 # Create the database first
-createdb reli_memory
+createdb phossil_memory
 
-sudo ./reli inspector:memory -p <pid> -f postgresql --db-name reli_memory --db-user postgres
-psql reli_memory -c "SELECT * FROM location_types_summary ORDER BY memory_usage DESC"
+sudo ./phossil inspector:memory -p <pid> -f postgresql --db-name phossil_memory --db-user postgres
+psql phossil_memory -c "SELECT * FROM location_types_summary ORDER BY memory_usage DESC"
 ```
 
 ## Command Options
@@ -285,10 +285,10 @@ For large databases, the `v_node_paths` view (recursive CTE) can be slow. The `i
 
 ```bash
 # Materialize all runs
-./reli inspector:optimize-memory-db memory.db
+./phossil inspector:optimize-memory-db memory.db
 
 # Materialize a specific run only
-./reli inspector:optimize-memory-db memory.db --run-id=1
+./phossil inspector:optimize-memory-db memory.db --run-id=1
 ```
 
 This creates a `node_paths` table with the same schema as the `v_node_paths` view, plus an index on `(run_id, depth)`. After materialization, you can query `node_paths` directly instead of `v_node_paths`.

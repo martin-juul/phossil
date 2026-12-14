@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceFormatter\Templated;
+namespace Phossil\Inspector\Output\TraceFormatter\Templated;
 
 use Mockery;
 use Noodlehaus\Config;
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class TemplatePathResolverTest extends BaseTestCase
 {

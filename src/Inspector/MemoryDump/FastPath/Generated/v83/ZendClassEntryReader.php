@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v83;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v83;
 
 /** @psalm-suppress PossiblyInvalidArrayAccess */
 function zendclassentry_name(string $buf, int $off): int

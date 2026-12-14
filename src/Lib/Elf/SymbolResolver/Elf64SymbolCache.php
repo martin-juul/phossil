@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\SymbolResolver;
+namespace Phossil\Lib\Elf\SymbolResolver;
 
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
 
 final class Elf64SymbolCache
 {

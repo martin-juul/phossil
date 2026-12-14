@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Worker;
+namespace Phossil\Inspector\Daemon\Reader\Worker;
 
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Lib\Loop\AsyncLoop;
-use Reli\Lib\Loop\AsyncLoopBuilder;
-use Reli\Lib\Loop\AsyncLoopMiddleware\ExitLoopOnSpecificExceptionMiddlewareAsync;
-use Reli\Lib\Loop\AsyncLoopMiddleware\CallableMiddlewareAsync;
-use Reli\Lib\Loop\AsyncLoopMiddleware\NanoSleepMiddlewareAsync;
-use Reli\Lib\Loop\AsyncLoopMiddleware\RetryOnExceptionMiddlewareAsync;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\ProcessNotFoundException;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Lib\Loop\AsyncLoop;
+use Phossil\Lib\Loop\AsyncLoopBuilder;
+use Phossil\Lib\Loop\AsyncLoopMiddleware\ExitLoopOnSpecificExceptionMiddlewareAsync;
+use Phossil\Lib\Loop\AsyncLoopMiddleware\CallableMiddlewareAsync;
+use Phossil\Lib\Loop\AsyncLoopMiddleware\NanoSleepMiddlewareAsync;
+use Phossil\Lib\Loop\AsyncLoopMiddleware\RetryOnExceptionMiddlewareAsync;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\ProcessNotFoundException;
 
 final class ReaderLoopProvider
 {

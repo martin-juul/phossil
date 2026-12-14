@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Process;
+namespace Phossil\Lib\Elf\Process;
 
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolver;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\Elf\SymbolResolver\SymbolResolverCreatorInterface;
-use Reli\Lib\File\FileReaderInterface;
-use Reli\Lib\Integer\UInt64;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolver;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\Elf\SymbolResolver\SymbolResolverCreatorInterface;
+use Phossil\Lib\File\FileReaderInterface;
+use Phossil\Lib\Integer\UInt64;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 final class Elf64LazyParseSymbolResolver implements Elf64SymbolResolver
 {

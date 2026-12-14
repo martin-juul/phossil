@@ -13,14 +13,14 @@ LARAVEL_DIR="${LARAVEL_DIR:-/tmp/bench-laravel}"
 ITERS="${ITERS:-2000}"
 
 PHPSPY=/usr/local/bin/phpspy
-RELI_PHP=/usr/bin/php8.5
-RELI=/home/user/reli-prof/reli
+PHOSSIL_PHP=/usr/bin/php8.5
+PHOSSIL=/home/user/phossil/phossil
 
 JIT_FLAGS="-dzend_extension=${EXTDIR}/opcache.so -dopcache.enable_cli=1 -dopcache.jit=tracing -dopcache.jit_buffer_size=64M"
 LARAVEL_EXTS="-dextension=curl -dextension=zip -dextension=mbstring -dextension=iconv -dextension=tokenizer -dextension=phar -dextension=dom -dextension=xml -dextension=simplexml -dextension=xmlwriter -dextension=ctype -dextension=fileinfo -dextension=pdo -dextension=pdo_sqlite -dextension=sqlite3 -dextension=sockets -dextension=intl -dextension=ffi"
 
 # Clean leftover outputs.
-rm -f /tmp/outsize-*.{rbt,out,txt} /tmp/outsize-cachegrind.* /tmp/outsize-spx*.json
+rm -f /tmp/outsize-*.{magband,out,txt} /tmp/outsize-cachegrind.* /tmp/outsize-spx*.json
 rm -rf /tmp/outsize-spx-dir && mkdir -p /tmp/outsize-spx-dir
 
 echo "tool,workload,bytes,format"
@@ -95,41 +95,41 @@ wait "$tpid" 2>/dev/null || true
 kill "$spid" 2>/dev/null; wait "$spid" 2>/dev/null || true
 echo "phpspy,laravel-route-${ITERS}@200hz,$(stat -c %s /tmp/outsize-phpspy.out 2>/dev/null || echo 0),phpspy text"
 
-# ---- reli at 200 Hz, plain rbt ----
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 5000000 -f rbt \
-    -o /tmp/outsize-reli.rbt \
+# ---- phossil at 200 Hz, plain magband ----
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 5000000 -f magband \
+    -o /tmp/outsize-phossil.magband \
     -- /usr/bin/php8.4 -n $JIT_FLAGS $LARAVEL_EXTS \
     "${SCRIPTS_DIR}/laravel-route.php" "$ITERS" "$LARAVEL_DIR" >/dev/null 2>&1 || true
-echo "reli-200hz,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-reli.rbt 2>/dev/null || echo 0),rbt binary"
+echo "phossil-200hz,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-phossil.magband 2>/dev/null || echo 0),magband binary"
 
-# ---- reli at 200 Hz, compressed rbt (--rbt-compress) ----
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 5000000 -f rbt --rbt-compress \
-    -o /tmp/outsize-reli-z.rbt \
+# ---- phossil at 200 Hz, compressed magband (--magband-compress) ----
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 5000000 -f magband --magband-compress \
+    -o /tmp/outsize-phossil-z.magband \
     -- /usr/bin/php8.4 -n $JIT_FLAGS $LARAVEL_EXTS \
     "${SCRIPTS_DIR}/laravel-route.php" "$ITERS" "$LARAVEL_DIR" >/dev/null 2>&1 || true
-echo "reli-200hz-z,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-reli-z.rbt 2>/dev/null || echo 0),rbt binary (gzip)"
+echo "phossil-200hz-z,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-phossil-z.magband 2>/dev/null || echo 0),magband binary (gzip)"
 
 # ---- -S variants for stable size measurement.
 # `--pause-process` extends target wall but ensures every requested
-# sample lands and reli's --rbt-compress flush completes (the FFI race
-# we hit on non-`-S` reli runs against fast-mutating zend_strings can
+# sample lands and phossil's --magband-compress flush completes (the FFI race
+# we hit on non-`-S` phossil runs against fast-mutating zend_strings can
 # leave a 0-byte gzip output).
 
-# reli plain rbt with -S
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 5000000 -S -f rbt \
-    -o /tmp/outsize-reli-S.rbt \
+# phossil plain magband with -S
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 5000000 -S -f magband \
+    -o /tmp/outsize-phossil-S.magband \
     -- /usr/bin/php8.4 -n $JIT_FLAGS $LARAVEL_EXTS \
     "${SCRIPTS_DIR}/laravel-route.php" "$ITERS" "$LARAVEL_DIR" >/dev/null 2>&1 || true
-echo "reli-200hz-S,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-reli-S.rbt 2>/dev/null || echo 0),rbt binary -S"
+echo "phossil-200hz-S,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-phossil-S.magband 2>/dev/null || echo 0),magband binary -S"
 
-# reli --rbt-compress with -S
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 5000000 -S -f rbt --rbt-compress \
-    -o /tmp/outsize-reli-zS.rbt \
+# phossil --magband-compress with -S
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 5000000 -S -f magband --magband-compress \
+    -o /tmp/outsize-phossil-zS.magband \
     -- /usr/bin/php8.4 -n $JIT_FLAGS $LARAVEL_EXTS \
     "${SCRIPTS_DIR}/laravel-route.php" "$ITERS" "$LARAVEL_DIR" >/dev/null 2>&1 || true
-echo "reli-200hz-zS,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-reli-zS.rbt 2>/dev/null || echo 0),rbt binary --rbt-compress -S"
+echo "phossil-200hz-zS,laravel-route-${ITERS},$(stat -c %s /tmp/outsize-phossil-zS.magband 2>/dev/null || echo 0),magband binary --magband-compress -S"
 
-# phpspy with -S (for parity with reli -S above)
+# phpspy with -S (for parity with phossil -S above)
 /usr/bin/php8.4 -n $JIT_FLAGS $LARAVEL_EXTS \
     "${SCRIPTS_DIR}/laravel-route.php" "$ITERS" "$LARAVEL_DIR" \
     >/dev/null 2>/tmp/outsize-tgt.err &

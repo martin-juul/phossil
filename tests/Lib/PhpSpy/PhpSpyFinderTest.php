@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpSpy;
+namespace Phossil\Lib\PhpSpy;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class PhpSpyFinderTest extends BaseTestCase
 {
@@ -76,12 +76,12 @@ class PhpSpyFinderTest extends BaseTestCase
     {
         $path = PhpSpyFinder::getDefaultInstallPath();
         $this->assertStringEndsWith('/phpspy', $path);
-        $this->assertStringContainsString('.reli/bin', $path);
+        $this->assertStringContainsString('.phossil/bin', $path);
     }
 
     public function testGetDefaultInstallDir(): void
     {
         $dir = PhpSpyFinder::getDefaultInstallDir();
-        $this->assertStringEndsWith('.reli/bin', $dir);
+        $this->assertStringEndsWith('.phossil/bin', $dir);
     }
 }

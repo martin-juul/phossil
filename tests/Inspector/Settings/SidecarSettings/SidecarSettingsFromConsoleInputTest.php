@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\SidecarSettings;
+namespace Phossil\Inspector\Settings\SidecarSettings;
 
 use Mockery;
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 use Symfony\Component\Console\Input\InputInterface;
 
 class SidecarSettingsFromConsoleInputTest extends BaseTestCase
@@ -18,7 +18,7 @@ class SidecarSettingsFromConsoleInputTest extends BaseTestCase
         parent::setUp();
         $xdg = getenv('XDG_RUNTIME_DIR');
         $this->xdgBackup = is_string($xdg) ? $xdg : null;
-        $this->xdgScratch = sys_get_temp_dir() . '/reli-sidecar-default-' . getmypid() . '-' . mt_rand();
+        $this->xdgScratch = sys_get_temp_dir() . '/phossil-sidecar-default-' . getmypid() . '-' . mt_rand();
         mkdir($this->xdgScratch, 0o700);
         putenv('XDG_RUNTIME_DIR=' . $this->xdgScratch);
     }
@@ -48,7 +48,7 @@ class SidecarSettingsFromConsoleInputTest extends BaseTestCase
         $settings = (new SidecarSettingsFromConsoleInput())->createSettings($input);
 
         $this->assertSame(
-            $this->xdgScratch . '/reli/sidecar.sock',
+            $this->xdgScratch . '/phossil/sidecar.sock',
             $settings->socket_path,
         );
         $this->assertSame('.', $settings->output_dir);

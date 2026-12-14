@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Formatter\JsonReportFormatter;
-use Reli\Inspector\Output\MemoryOutput\Report\Formatter\TextReportFormatter;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportGenerator;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\LinkCacheMode;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Lib\File\LibcFileReader;
-use Reli\Lib\Log\Log;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\Report\Formatter\JsonReportFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Formatter\TextReportFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportGenerator;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\LinkCacheMode;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Lib\File\LibcFileReader;
+use Phossil\Lib\Log\Log;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class MemoryReportCommand extends ReliCommand
+final class MemoryReportCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
 
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
 
 /**
  * The php_stdio_stream_data abstract block backing an STDIO stream
  * (pointed to by php_stream->abstract for streams whose ops->label is
- * "STDIO"). Reli only declares the leading 32 bytes for FFI deref (up
+ * "STDIO"). Phossil only declares the leading 32 bytes for FFI deref (up
  * to temp_name), but the registered range covers the full allocation
  * as found on a typical Linux x86_64 build (192 bytes: leading 32 +
  * HAVE_MMAP last_mapped_addr/len + struct stat). Alpine/musl builds

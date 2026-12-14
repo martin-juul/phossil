@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Trigger;
+namespace Phossil\Inspector\Watch\Trigger;
 
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
 
 final class MemoryUsageTrigger implements TriggerInterface
 {

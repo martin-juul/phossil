@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Sidecar;
+namespace Phossil\Inspector\Sidecar;
 
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Sidecar\Protocol\SidecarRequest;
-use Reli\Inspector\Sidecar\Protocol\SidecarResponse;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\Inspector\Watch\HeapStatsReader;
-use Reli\Inspector\Watch\RssReader;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Sidecar\Protocol\SidecarRequest;
+use Phossil\Inspector\Sidecar\Protocol\SidecarResponse;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\Inspector\Watch\HeapStatsReader;
+use Phossil\Inspector\Watch\RssReader;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 final class SidecarDumpHandler
 {
@@ -219,7 +219,7 @@ final class SidecarDumpHandler
     }
 
     /**
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      * @return list<string>
      */
     private function readTrace(
@@ -300,10 +300,10 @@ final class SidecarDumpHandler
      * null when the dump should proceed.
      *
      * This is a best-effort early reject, not a hard guarantee that the
-     * dump will succeed. {@see \Reli\Inspector\MemoryDump\MemoryDumper}
+     * dump will succeed. {@see \Phossil\Inspector\MemoryDump\MemoryDumper}
      * also collects opcache SHM, the VM stack, the compiler arena, and
      * (when `--include-binary` is set) read-only binary segments, none
-     * of which {@see \Reli\Inspector\Watch\HeapStatsReader} reports.
+     * of which {@see \Phossil\Inspector\Watch\HeapStatsReader} reports.
      * The check therefore catches the common case — the target's
      * ZendMM heap is bigger than the sidecar can possibly hold — but a
      * dump can still OOM the sidecar later if the non-heap regions

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Tls;
+namespace Phossil\Lib\Elf\Tls;
 
-use Reli\Lib\ByteStream\CDataByteReader;
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderInterface;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\System\Architecture;
+use Phossil\Lib\ByteStream\CDataByteReader;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderInterface;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\System\Architecture;
 
 /**
  * This class uses some debugging symbols from libpthread.so,

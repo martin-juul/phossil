@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,25 +11,25 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Worker;
+namespace Phossil\Inspector\Daemon\Reader\Worker;
 
 use Hamcrest\Matchers;
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\DetachWorkerMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\AttachMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\SetSettingsMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\PhpReaderWorkerProtocolInterface;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings;
-use Reli\Inspector\Settings\OutputSettings\OutputSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Lib\Loop\LoopCondition\LoopConditionInterface;
-use Reli\Lib\Loop\LoopCondition\OnlyOnceCondition;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\DetachWorkerMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\AttachMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\SetSettingsMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\PhpReaderWorkerProtocolInterface;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Lib\Loop\LoopCondition\LoopConditionInterface;
+use Phossil\Lib\Loop\LoopCondition\OnlyOnceCondition;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 class PhpReaderEntryPointTest extends BaseTestCase
 {
@@ -128,7 +128,7 @@ class PhpReaderEntryPointTest extends BaseTestCase
         // The trace loop yields a real frame, then an empty CallTrace
         // (the idle ride-through marker), then another real frame.
         // The empty one must NOT reach sendTrace — dropping it here
-        // keeps templates free of blank lines and rbt streams free of
+        // keeps templates free of blank lines and magband streams free of
         // misleading zero-frame "idle" samples.
         $php_reader_task->shouldReceive('run')
             ->andReturns(
@@ -162,18 +162,18 @@ class PhpReaderEntryPointTest extends BaseTestCase
     {
         // A daemon worker that never receives an attach message — i.e.
         // -T is larger than the live target count — must not leave a
-        // zero-byte worker_<pid>.rbt behind in the output directory.
+        // zero-byte worker_<pid>.magband behind in the output directory.
         // The output stream is opened lazily on first attach, so an
         // idle worker drops out via shouldContinue() without creating
         // any file.
-        $tmpdir = \sys_get_temp_dir() . '/reli-test-idle-worker-' . \getmypid();
+        $tmpdir = \sys_get_temp_dir() . '/phossil-test-idle-worker-' . \getmypid();
         @\mkdir($tmpdir, 0755, true);
         try {
             $output_settings = new OutputSettings(
-                output_format: 'rbt',
+                output_format: 'magband',
                 output_path: $tmpdir,
-                rbt_timestamps: 'delta',
-                rbt_compress: false,
+                magband_timestamps: 'delta',
+                magband_compress: false,
             );
             $settings = new SetSettingsMessage(
                 new TraceLoopSettings(1, 'q', 10, false),
@@ -200,7 +200,7 @@ class PhpReaderEntryPointTest extends BaseTestCase
             $this->assertSame(
                 [],
                 $files === false ? [] : $files,
-                'idle worker must not create any rbt file',
+                'idle worker must not create any magband file',
             );
         } finally {
             $files = \glob($tmpdir . '/*');
@@ -218,18 +218,18 @@ class PhpReaderEntryPointTest extends BaseTestCase
         // A daemon worker that *does* receive an attach but observes
         // only the trace loop's idle ride-through markers (empty
         // CallTrace) for the entire attach must not leave behind a
-        // header+metadata-only worker_<pid>.rbt segment. Header,
+        // header+metadata-only worker_<pid>.magband segment. Header,
         // metadata, writer construction, and stream open are all
         // deferred to the first non-empty trace, so an attach that
         // never produces a real sample also produces no artifact.
-        $tmpdir = \sys_get_temp_dir() . '/reli-test-empty-attach-' . \getmypid();
+        $tmpdir = \sys_get_temp_dir() . '/phossil-test-empty-attach-' . \getmypid();
         @\mkdir($tmpdir, 0755, true);
         try {
             $output_settings = new OutputSettings(
-                output_format: 'rbt',
+                output_format: 'magband',
                 output_path: $tmpdir,
-                rbt_timestamps: 'delta',
-                rbt_compress: false,
+                magband_timestamps: 'delta',
+                magband_compress: false,
             );
             $settings = new SetSettingsMessage(
                 new TraceLoopSettings(1, 'q', 10, false),
@@ -274,7 +274,7 @@ class PhpReaderEntryPointTest extends BaseTestCase
             $this->assertSame(
                 [],
                 $files === false ? [] : $files,
-                'attach with only empty traces must not create any rbt artifact',
+                'attach with only empty traces must not create any magband artifact',
             );
         } finally {
             $files = \glob($tmpdir . '/*');

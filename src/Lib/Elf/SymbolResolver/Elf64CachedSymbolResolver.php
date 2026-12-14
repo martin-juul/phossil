@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\SymbolResolver;
+namespace Phossil\Lib\Elf\SymbolResolver;
 
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprint;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
-use Reli\Lib\Integer\UInt64;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprint;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SymbolTableEntry;
+use Phossil\Lib\Integer\UInt64;
 
 final class Elf64CachedSymbolResolver implements Elf64SymbolResolver
 {

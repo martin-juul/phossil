@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceFormatter\Compat;
+namespace Phossil\Inspector\Output\TraceFormatter\Compat;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\Opcodes\OpcodeV80;
-use Reli\Lib\PhpInternals\Types\Zend\Opline;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\Opcodes\OpcodeV80;
+use Phossil\Lib\PhpInternals\Types\Zend\Opline;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 class CompatCallTraceFormatterTest extends BaseTestCase
 {

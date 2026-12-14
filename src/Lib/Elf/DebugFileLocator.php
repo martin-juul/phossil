@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf;
+namespace Phossil\Lib\Elf;
 
-use Reli\Lib\ByteStream\ByteReaderInterface;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Structure\Elf64\Elf64Note;
-use Reli\Lib\Elf\Structure\Elf64\Elf64SectionHeaderTable;
+use Phossil\Lib\ByteStream\ByteReaderInterface;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64Note;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64SectionHeaderTable;
 
 final class DebugFileLocator
 {

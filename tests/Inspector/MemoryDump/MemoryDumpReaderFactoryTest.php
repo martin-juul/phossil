@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 class MemoryDumpReaderFactoryTest extends TestCase
 {
@@ -26,7 +26,7 @@ class MemoryDumpReaderFactoryTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmp_file = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $this->tmp_file = tempnam(sys_get_temp_dir(), 'phossil_test_');
         if ($this->tmp_file === false) {
             $this->fail('failed to create temp file');
         }
@@ -82,7 +82,7 @@ class MemoryDumpReaderFactoryTest extends TestCase
     #[Test]
     public function testInvalidMagicThrows(): void
     {
-        file_put_contents($this->tmp_file, "NOTRDUMP\0\0");
+        file_put_contents($this->tmp_file, "NOTPDUMP\0\0");
 
         $factory = new MemoryDumpReaderFactory(new ContainerBuilder());
 
@@ -111,7 +111,7 @@ class MemoryDumpReaderFactoryTest extends TestCase
         $fp = fopen($this->tmp_file, 'rb');
         $this->assertNotFalse($fp);
         try {
-            $this->assertSame("RDUMP\0\0\0", fread($fp, 8));
+            $this->assertSame("PDUMP\0\0\0", fread($fp, 8));
             $this->assertSame(3, unpack('Vval', fread($fp, 4))['val']);
             // skip php_version, pid, eg, cg, rss
             $len = unpack('Vval', fread($fp, 4))['val'];
@@ -155,7 +155,7 @@ class MemoryDumpReaderFactoryTest extends TestCase
         // Hand-assemble a minimal v2 header. We can't go through the
         // writer because it always emits v3 now; this test pins down
         // the parser's backward-compat path.
-        $buf = "RDUMP\0\0\0";
+        $buf = "PDUMP\0\0\0";
         $buf .= pack('V', 2);             // format version
         $buf .= pack('V', 3) . 'v84';     // php_version
         $buf .= pack('P', 1234);          // pid

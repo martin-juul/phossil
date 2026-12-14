@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Libc\Sys\Ptrace;
+namespace Phossil\Lib\Libc\Sys\Ptrace;
 
 use FFI\CData;
 use FFI\CInteger;
-use Reli\Lib\FFI\CannotAllocateBufferException;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\Libc\Addressable;
+use Phossil\Lib\FFI\CannotAllocateBufferException;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\Libc\Addressable;
 
 final class PtraceAarch64 implements Ptrace
 {

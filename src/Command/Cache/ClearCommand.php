@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Cache;
+namespace Phossil\Command\Cache;
 
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class ClearCommand extends ReliCommand
+final class ClearCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

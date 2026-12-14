@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer\BinaryContextTreeSink;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
 
 /**
  * Tests the MCP server's JSON-RPC protocol handling by spawning
@@ -34,7 +34,7 @@ class RmemMcpCommandTest extends TestCase
     {
         $this->project_root = dirname(__DIR__, 3);
 
-        $path = tempnam(sys_get_temp_dir(), 'reli_mcp_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_mcp_test_');
         self::assertNotFalse($path);
         $this->rmem_path = $path . '.rmem';
 
@@ -83,7 +83,7 @@ class RmemMcpCommandTest extends TestCase
     private function withMcpProcess(callable $callback, array $extraArgs = []): void
     {
         $cmd = array_merge(
-            [PHP_BINARY, $this->project_root . '/reli', 'rmem:mcp', '--rmem=' . $this->rmem_path],
+            [PHP_BINARY, $this->project_root . '/phossil', 'rmem:mcp', '--rmem=' . $this->rmem_path],
             $extraArgs,
         );
         $descriptors = [
@@ -186,7 +186,7 @@ class RmemMcpCommandTest extends TestCase
 
             $result = $response['result'];
             $this->assertSame('2024-11-05', $result['protocolVersion']);
-            $this->assertSame('reli-rmem', $result['serverInfo']['name']);
+            $this->assertSame('phossil-rmem', $result['serverInfo']['name']);
             $this->assertSame('1.0.0', $result['serverInfo']['version']);
             $this->assertArrayHasKey('capabilities', $result);
             $this->assertArrayHasKey('instructions', $result);

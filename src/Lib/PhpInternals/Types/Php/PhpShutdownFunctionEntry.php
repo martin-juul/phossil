@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Php;
+namespace Phossil\Lib\PhpInternals\Types\Php;
 
 use FFI\PhpInternals\php_shutdown_function_entry;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 final class PhpShutdownFunctionEntry implements CDataDereferencable
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath;
+namespace Phossil\Inspector\MemoryDump\FastPath;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -75,7 +75,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalValuePtr(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $ptr = 0x7F00DEADBEEF;
@@ -89,7 +89,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalValueLval(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $lval = 42;
@@ -103,7 +103,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalValueDval(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $rawBits = 0x4045000000000000; // 42.0 in IEEE 754
@@ -117,7 +117,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalU1TypeInfo(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $typeInfo = 0x00040005;
@@ -131,7 +131,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalU1VType(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $buf = $this->buildBuffer(256);
@@ -145,7 +145,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalU1VTypeFlags(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $buf = $this->buildBuffer(256);
@@ -159,7 +159,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZvalU2Next(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $next = 0x12345678;
@@ -177,7 +177,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testBucketValValuePtr(string $version): void
     {
         $this->requireReader($version, 'BucketReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\BucketLayout';
 
         $ptr = 0xDEADBEEF0000;
@@ -191,7 +191,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testBucketValU1VType(string $version): void
     {
         $this->requireReader($version, 'BucketReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\BucketLayout';
 
         $buf = $this->buildBuffer(256);
@@ -205,7 +205,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testBucketValU1VTypeFlags(string $version): void
     {
         $this->requireReader($version, 'BucketReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\BucketLayout';
 
         $buf = $this->buildBuffer(256);
@@ -219,7 +219,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testBucketValU1TypeInfo(string $version): void
     {
         $this->requireReader($version, 'BucketReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\BucketLayout';
 
         $typeInfo = 0x00040006;
@@ -233,7 +233,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testBucketH(string $version): void
     {
         $this->requireReader($version, 'BucketReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\BucketLayout';
 
         $h = 0x123456789ABCDEF0;
@@ -247,7 +247,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testBucketKey(string $version): void
     {
         $this->requireReader($version, 'BucketReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\BucketLayout';
 
         $ptr = 0xCAFEBABE0000;
@@ -265,7 +265,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayGcRefcount(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_REFCOUNT => pack('V', 3)]);
@@ -278,7 +278,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayGcTypeInfo(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_TYPE_INFO => pack('V', 0x0107)]);
@@ -291,7 +291,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayFlags(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_FLAGS => pack('V', 0x0A)]);
@@ -304,7 +304,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayNTableMask(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $mask = 0x0000FFF8;
@@ -318,7 +318,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayArData(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $ptr = 0xABCD00001234;
@@ -332,7 +332,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayNNumUsed(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_N_NUM_USED => pack('V', 42)]);
@@ -345,7 +345,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayNNumOfElements(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_N_NUM_OF_ELEMENTS => pack('V', 10)]);
@@ -358,7 +358,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendArrayNTableSize(string $version): void
     {
         $this->requireReader($version, 'ZendArrayReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendArrayLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_N_TABLE_SIZE => pack('V', 8)]);
@@ -375,7 +375,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendStringGcRefcount(string $version): void
     {
         $this->requireReader($version, 'ZendStringReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendStringLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_REFCOUNT => pack('V', 7)]);
@@ -388,7 +388,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendStringGcTypeInfo(string $version): void
     {
         $this->requireReader($version, 'ZendStringReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendStringLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_TYPE_INFO => pack('V', 0x0106)]);
@@ -401,7 +401,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendStringH(string $version): void
     {
         $this->requireReader($version, 'ZendStringReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendStringLayout';
 
         $h = 0x0123456789ABCDEF;
@@ -415,7 +415,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendStringLen(string $version): void
     {
         $this->requireReader($version, 'ZendStringReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendStringLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_LEN => pack('P', 42)]);
@@ -428,7 +428,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendStringValOffset(string $version): void
     {
         $this->requireReader($version, 'ZendStringReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendStringLayout';
 
         $buf = $this->buildBuffer(256);
@@ -446,7 +446,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectGcRefcount(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_REFCOUNT => pack('V', 2)]);
@@ -459,7 +459,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectGcTypeInfo(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_TYPE_INFO => pack('V', 0x0108)]);
@@ -472,7 +472,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectHandle(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_HANDLE => pack('V', 99)]);
@@ -485,7 +485,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectCe(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $ptr = 0x7F0011223344;
@@ -499,7 +499,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectHandlers(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $ptr = 0x7F00AABBCCDD;
@@ -513,7 +513,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectPropertiesTable(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $ptr = 0x7F0055443322;
@@ -527,7 +527,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendObjectProperties(string $version): void
     {
         $this->requireReader($version, 'ZendObjectReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendObjectLayout';
 
         $ptr = 0x7F0099887766;
@@ -545,7 +545,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendClassEntryName(string $version): void
     {
         $this->requireReader($version, 'ZendClassEntryReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendClassEntryLayout';
 
         $ptr = 0x7F00ABCDEF01;
@@ -559,7 +559,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendClassEntryDefaultPropertiesCount(string $version): void
     {
         $this->requireReader($version, 'ZendClassEntryReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendClassEntryLayout';
 
         $buf = $this->buildBuffer(512, [$layout::OFFSET_DEFAULT_PROPERTIES_COUNT => pack('l', 5)]);
@@ -576,7 +576,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendRefcountedGcRefcount(string $version): void
     {
         $this->requireReader($version, 'ZendRefcountedReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendRefcountedLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_REFCOUNT => pack('V', 11)]);
@@ -589,7 +589,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendRefcountedGcTypeInfo(string $version): void
     {
         $this->requireReader($version, 'ZendRefcountedReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendRefcountedLayout';
 
         $buf = $this->buildBuffer(256, [$layout::OFFSET_GC_TYPE_INFO => pack('V', 0x0205)]);
@@ -605,7 +605,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     #[DataProvider('versionProvider')]
     public function testLayoutSizeConstants(string $version): void
     {
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
 
         $layouts = [
             'ZvalLayout',
@@ -638,7 +638,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
         $this->requireReader($version, 'ZendClassEntryReader.php');
         $this->requireReader($version, 'ZendRefcountedReader.php');
 
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $off = 64;
 
         // Zval: write type=7 at (off + OFFSET_U1_V_TYPE)
@@ -694,7 +694,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testZendClassEntryNegativeDefaultPropertiesCount(string $version): void
     {
         $this->requireReader($version, 'ZendClassEntryReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZendClassEntryLayout';
 
         $buf = $this->buildBuffer(512, [$layout::OFFSET_DEFAULT_PROPERTIES_COUNT => pack('l', -1)]);
@@ -711,7 +711,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
     public function testSingleByteMaxValue(string $version): void
     {
         $this->requireReader($version, 'ZvalReader.php');
-        $ns = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
+        $ns = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}";
         $layout = $ns . '\\ZvalLayout';
 
         $buf = $this->buildBuffer(256);

@@ -27,17 +27,17 @@ phpspy-1khz-jit        mandelbrot-500            10    0.427s    0.431s    0.444
 phpspy-1khz-jit        depth-30-2M               10    0.458s    0.506s    0.511s    10.5%    0.99x
 phpspy-1khz-jit        depth-100-1M              10    0.643s    0.647s    0.651s     1.2%    1.01x
 
-reli-1khz-jit          fib-37                    10    0.367s    0.370s    0.372s     1.2%    1.01x
-reli-1khz-jit          sort-100k-x100            10    2.292s    2.303s    2.310s     0.7%    1.01x
-reli-1khz-jit          mandelbrot-500            10    0.425s    0.429s    0.433s     1.8%    1.01x
-reli-1khz-jit          depth-30-2M               10    0.504s    0.512s    0.516s     2.2%    1.00x
-reli-1khz-jit          depth-100-1M              10    0.614s    0.642s    0.649s     5.5%    1.01x
+phossil-1khz-jit          fib-37                    10    0.367s    0.370s    0.372s     1.2%    1.01x
+phossil-1khz-jit          sort-100k-x100            10    2.292s    2.303s    2.310s     0.7%    1.01x
+phossil-1khz-jit          mandelbrot-500            10    0.425s    0.429s    0.433s     1.8%    1.01x
+phossil-1khz-jit          depth-30-2M               10    0.504s    0.512s    0.516s     2.2%    1.00x
+phossil-1khz-jit          depth-100-1M              10    0.614s    0.642s    0.649s     5.5%    1.01x
 
-reli-1khz-relijit      fib-37                    10    0.370s    0.372s    0.377s     1.7%    1.01x
-reli-1khz-relijit      sort-100k-x100            10    2.241s    2.298s    2.323s     3.6%    1.00x
-reli-1khz-relijit      mandelbrot-500            10    0.348s    0.419s    0.428s    19.0%    0.98x
-reli-1khz-relijit      depth-30-2M               10    0.409s    0.504s    0.513s    20.8%    0.98x
-reli-1khz-relijit      depth-100-1M              10    0.639s    0.640s    0.642s     0.4%    1.00x
+phossil-1khz-relijit      fib-37                    10    0.370s    0.372s    0.377s     1.7%    1.01x
+phossil-1khz-relijit      sort-100k-x100            10    2.241s    2.298s    2.323s     3.6%    1.00x
+phossil-1khz-relijit      mandelbrot-500            10    0.348s    0.419s    0.428s    19.0%    0.98x
+phossil-1khz-relijit      depth-30-2M               10    0.409s    0.504s    0.513s    20.8%    0.98x
+phossil-1khz-relijit      depth-100-1M              10    0.639s    0.640s    0.642s     0.4%    1.00x
 
 
 === Heavy/short configs vs baseline-jit-short (JIT-on, n=3 heavy / n=10 baseline) ===

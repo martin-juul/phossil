@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Rmem\Explore\RmemModel;
-use Reli\Rmem\Serve\RmemQueryService;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Rmem\Explore\RmemModel;
+use Phossil\Rmem\Serve\RmemQueryService;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -27,7 +27,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 /**
  * Headless query server for .rmem files over Unix domain socket.
  */
-final class RmemServeCommand extends ReliCommand
+final class RmemServeCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -223,9 +223,9 @@ final class RmemServeCommand extends ReliCommand
     {
         $runtimeDir = getenv('XDG_RUNTIME_DIR');
         if ($runtimeDir !== false && $runtimeDir !== '') {
-            $dir = $runtimeDir . '/reli/rmem-serve';
+            $dir = $runtimeDir . '/phossil/rmem-serve';
         } else {
-            $dir = sys_get_temp_dir() . '/reli-rmem-serve';
+            $dir = sys_get_temp_dir() . '/phossil-rmem-serve';
         }
         $id = bin2hex(random_bytes(4));
         return "{$dir}/{$id}.sock";

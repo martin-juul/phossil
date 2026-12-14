@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -26,7 +26,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 /**
  * Query a .rmem binary file for node details and tree paths.
  */
-final class RmemQueryCommand extends ReliCommand
+final class RmemQueryCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -329,7 +329,7 @@ final class RmemQueryCommand extends ReliCommand
     private function printNodeLocations(
         OutputInterface $output,
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $node_id,
     ): void {
         if (!$reader->hasSection(Format::SECTION_LOCATIONS)) {
@@ -395,7 +395,7 @@ final class RmemQueryCommand extends ReliCommand
     private function printNodeAttributes(
         OutputInterface $output,
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $node_id,
     ): void {
         if (!$reader->hasSection(Format::SECTION_ATTRIBUTES)) {
@@ -436,7 +436,7 @@ final class RmemQueryCommand extends ReliCommand
     private function printPathToRoot(
         OutputInterface $output,
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $node_id,
     ): void {
         if (!$reader->hasSection(Format::SECTION_EDGES)) {
@@ -507,7 +507,7 @@ final class RmemQueryCommand extends ReliCommand
     private function printChildren(
         OutputInterface $output,
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
         int $node_id,
     ): void {
         if (!$reader->hasSection(Format::SECTION_EDGES)) {

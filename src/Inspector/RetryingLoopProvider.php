@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector;
+namespace Phossil\Inspector;
 
-use Reli\Lib\Loop\LoopBuilder;
-use Reli\Lib\Loop\LoopMiddleware\CallableMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\NanoSleepMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\RetryOnExceptionMiddleware;
+use Phossil\Lib\Loop\LoopBuilder;
+use Phossil\Lib\Loop\LoopMiddleware\CallableMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\NanoSleepMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\RetryOnExceptionMiddleware;
 
 final class RetryingLoopProvider
 {

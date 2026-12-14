@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Dispatcher;
+namespace Phossil\Inspector\Daemon\Dispatcher;
 
-use Reli\Inspector\Daemon\Reader\Context\PhpReaderContextCreatorInterface;
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings;
-use Reli\Inspector\Settings\OutputSettings\OutputSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Inspector\Daemon\Reader\Context\PhpReaderContextCreatorInterface;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
 
 use function array_fill;
 use function array_keys;

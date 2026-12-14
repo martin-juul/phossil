@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\SqliteRaw;
+namespace Phossil\Inspector\Output\MemoryOutput\SqliteRaw;
 
 /**
  * Page-level reader for a SQLite database file.
@@ -170,7 +170,7 @@ final class Reader
      * Walks the full b-tree rather than assuming page 1 is a leaf:
      * shard files (≤ 4 tables) fit in one leaf and used to motivate
      * the original single-leaf shortcut, but a re-ingest into an
-     * already-populated reli main DB has 24+ sqlite_master entries,
+     * already-populated phossil main DB has 24+ sqlite_master entries,
      * pushing page 1 to interior (type 0x05). The interior walk only
      * fires when the schema actually grew past one leaf, so the fast
      * path for shard files is unchanged in practice.

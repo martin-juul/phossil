@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Formatter;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Formatter;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportResult;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportResult;
 
 class TextReportFormatterTest extends BaseTestCase
 {
@@ -27,7 +27,7 @@ class TextReportFormatterTest extends BaseTestCase
         $formatter = new TextReportFormatter();
         $output = $formatter->format($result);
 
-        $this->assertStringContainsString('reli-prof Memory Analysis Report', $output);
+        $this->assertStringContainsString('phossil Memory Analysis Report', $output);
     }
 
     public function testFormatShowsOverview(): void
@@ -76,14 +76,14 @@ class TextReportFormatterTest extends BaseTestCase
                 kind: 'call_stack',
                 severity: FindingSeverity::Info,
                 confidence: FindingConfidence::High,
-                summary: 'Call stack: Reli\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114',
+                summary: 'Call stack: Phossil\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114',
                 facts: [
-                    'frames' => ['Reli\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114'],
+                    'frames' => ['Phossil\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114'],
                     'depth' => 1,
                     'stack_kind' => 'capture_shutdown',
                     'header' => 'Captured inside shutdown handler:',
                 ],
-                hypothesis: '#0 Reli\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114',
+                hypothesis: '#0 Phossil\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114',
             ),
         ]);
         $formatter = new TextReportFormatter();
@@ -95,7 +95,7 @@ class TextReportFormatterTest extends BaseTestCase
         $this->assertStringContainsString('    #1 <main>:3', $output);
         $this->assertStringContainsString('Captured inside shutdown handler:', $output);
         $this->assertStringContainsString(
-            '    #0 Reli\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114',
+            '    #0 Phossil\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114',
             $output,
         );
 
@@ -222,7 +222,7 @@ class TextReportFormatterTest extends BaseTestCase
         $formatter = new TextReportFormatter();
         $output = $formatter->format($result);
 
-        $this->assertStringContainsString('reli-prof Memory Analysis Report', $output);
+        $this->assertStringContainsString('phossil Memory Analysis Report', $output);
         $this->assertStringNotContainsString('=== Findings ===', $output);
     }
 

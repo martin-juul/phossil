@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
 
 class CallStackPassTest extends BaseTestCase
 {
@@ -24,7 +24,7 @@ class CallStackPassTest extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->db_path = tempnam(sys_get_temp_dir(), 'reli_call_stack_test_') . '.db';
+        $this->db_path = tempnam(sys_get_temp_dir(), 'phossil_call_stack_test_') . '.db';
     }
 
     protected function tearDown(): void
@@ -104,7 +104,7 @@ class CallStackPassTest extends BaseTestCase
             root_node_id: 2,
             link_name: 'call_frames',
             frames: [
-                ['fn' => 'Reli\\Sidecar\\Client\\MemoryLimitHandler::{closure}', 'line' => '114'],
+                ['fn' => 'Phossil\\Sidecar\\Client\\MemoryLimitHandler::{closure}', 'line' => '114'],
             ],
             first_frame_id: 200,
         );
@@ -129,7 +129,7 @@ class CallStackPassTest extends BaseTestCase
             $findings[1]->facts['stack_kind'],
         );
         $this->assertSame(
-            ['Reli\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114'],
+            ['Phossil\\Sidecar\\Client\\MemoryLimitHandler::{closure}:114'],
             $findings[1]->facts['frames'],
         );
     }

@@ -8,14 +8,14 @@ analysis. The dump file (`.rdump` format) can later be analyzed with
 
 ```bash
 # Dump a running PHP process
-sudo php ./reli inspector:memory:dump --pid=<pid> --output=snapshot.rdump
+sudo php ./phossil inspector:memory:dump --pid=<pid> --output=snapshot.rdump
 
 # Analyze the dump (.rmem is the fastest format; every analyser reads it)
-php ./reli inspector:memory:analyze snapshot.rdump -f rmem -o snapshot.rmem
+php ./phossil inspector:memory:analyze snapshot.rdump -f rmem -o snapshot.rmem
 
 # Browse or report on the graph
-php ./reli rmem:explore snapshot.rmem
-php ./reli inspector:memory:report snapshot.rmem
+php ./phossil rmem:explore snapshot.rmem
+php ./phossil inspector:memory:report snapshot.rmem
 ```
 
 `-f sqlite3` is also supported by `inspector:memory:analyze` / `inspector:memory:report` /
@@ -54,7 +54,7 @@ that the dump may contain inconsistent state.
 --exclude-heap                     Exclude [heap] and anonymous mmap regions (see below)
 ```
 
-`./reli inspector:memory:dump --help` is the source of truth for the
+`./phossil inspector:memory:dump --help` is the source of truth for the
 full flag list and defaults.
 
 ## `--exclude-heap`
@@ -82,19 +82,19 @@ can still resolve class names and function signatures.
 
 ```bash
 # To .rmem (recommended — fastest, consumed by every analyser)
-php ./reli inspector:memory:analyze snapshot.rdump \
+php ./phossil inspector:memory:analyze snapshot.rdump \
     -f rmem -o snapshot.rmem
 
 # To SQLite (for SQL tooling; inspector:memory:report / inspector:memory:compare accept either)
-php ./reli inspector:memory:analyze snapshot.rdump \
+php ./phossil inspector:memory:analyze snapshot.rdump \
     -f sqlite3 -o snapshot.sqlite
 
 # To JSON
-php ./reli inspector:memory:analyze snapshot.rdump \
+php ./phossil inspector:memory:analyze snapshot.rdump \
     -f json -o snapshot.json
 
 # With dependency root for binary fallback (when --include-binary was not used)
-php ./reli inspector:memory:analyze snapshot.rdump \
+php ./phossil inspector:memory:analyze snapshot.rdump \
     -f rmem -o snapshot.rmem \
     -r /path/to/target/root
 ```
@@ -102,7 +102,7 @@ php ./reli inspector:memory:analyze snapshot.rdump \
 ## Capturing from inside the process (ext-rdump)
 
 `inspector:memory:dump` attaches from the *outside* via `ptrace` /
-`process_vm_readv`. The [ext-rdump](https://github.com/reliforp/ext-rdump)
+`process_vm_readv`. The [ext-rdump](https://github.com/phossil/ext-rdump)
 extension writes the same dump from *inside* the target, either with a single
 call or automatically when `memory_limit` is exceeded:
 

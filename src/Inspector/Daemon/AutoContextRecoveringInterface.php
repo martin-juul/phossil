@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon;
+namespace Phossil\Inspector\Daemon;
 
-use Reli\Lib\Amphp\ContextInterface;
-use Reli\Lib\Amphp\MessageProtocolInterface;
+use Phossil\Lib\Amphp\ContextInterface;
+use Phossil\Lib\Amphp\MessageProtocolInterface;
 
 /** @template T of MessageProtocolInterface */
 interface AutoContextRecoveringInterface

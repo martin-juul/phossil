@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Docker;
+namespace Phossil\Command\Docker;
 
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
-use Reli\ReliProfiler;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
+use Phossil\PhossilProfiler;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class PrintWrapperCommand extends ReliCommand
+final class PrintWrapperCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -33,7 +33,7 @@ final class PrintWrapperCommand extends ReliCommand
     {
         $this->setName('docker:print-wrapper')
             ->setDescription(
-                'emit a shell function that runs reli via docker '
+                'emit a shell function that runs phossil via docker '
                 . '(eval the output to install)'
             )
             ->addOption(
@@ -47,7 +47,7 @@ final class PrintWrapperCommand extends ReliCommand
                 'name',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'shell function name (default: reli for full, reli-view for minimal)',
+                'shell function name (default: phossil for full, phossil-view for minimal)',
             )
             ->addOption(
                 'image',
@@ -81,8 +81,8 @@ final class PrintWrapperCommand extends ReliCommand
         }
 
         $name = (string)($input->getOption('name') ?? match ($profile) {
-            DockerProfile::Full => 'reli',
-            DockerProfile::Minimal => 'reli-view',
+            DockerProfile::Full => 'phossil',
+            DockerProfile::Minimal => 'phossil-view',
         });
 
         $image = (string)($input->getOption('image') ?? $this->defaultImage());
@@ -93,14 +93,14 @@ final class PrintWrapperCommand extends ReliCommand
 
     private function defaultImage(): string
     {
-        $version = ReliProfiler::getVersion();
+        $version = PhossilProfiler::getVersion();
         // Prefer a concrete semver-looking tag; fall back to 'latest' for
         // any dev / branch / unknown variant since those don't correspond
         // to a published image.
         $isDev = $version === 'unknown'
             || str_contains(strtolower($version), 'dev');
         $tag = $isDev ? 'latest' : $version;
-        return "reliforp/reli-prof:{$tag}";
+        return "phossil/phossil:{$tag}";
     }
 
     private function renderWrapper(DockerProfile $profile, string $name, string $image): string
@@ -114,20 +114,20 @@ final class PrintWrapperCommand extends ReliCommand
     private function renderFull(string $name, string $image): string
     {
         $template = <<<'SHELL'
-# reli docker wrapper (full profile)
-# Runs reli in a container with the capabilities needed to attach to host
+# phossil docker wrapper (full profile)
+# Runs phossil in a container with the capabilities needed to attach to host
 # PHP processes (ptrace, pid=host, network=host). Files written by the
 # container to bind-mounted paths are owned by the host user via --user.
 #
 # --entrypoint selects the setcap'd PHP binary baked into the image
 # (see Dockerfile). When --user is non-root the kernel zeroes the effective
 # capability set at exec, so --cap-add=SYS_PTRACE alone would still leave
-# ptrace returning EPERM; the file capability on /opt/reli/php-ptrace/php
+# ptrace returning EPERM; the file capability on /opt/phossil/php-ptrace/php
 # raises CAP_SYS_PTRACE back into the effective set on each invocation.
-# The basename is `php` (not `php-ptrace`) so reli's default --php-regex
+# The basename is `php` (not `php-ptrace`) so phossil's default --php-regex
 # still matches /proc/<pid>/maps lines for processes started from this
-# binary — important when one wrapper-launched reli attaches to another.
-# Overriding the entrypoint also drops the image's `php /app/reli`
+# binary — important when one wrapper-launched phossil attaches to another.
+# Overriding the entrypoint also drops the image's `php /app/phossil`
 # ENTRYPOINT, so we re-supply the absolute script path explicitly below.
 # Absolute path matters because `-w "$PWD"` puts the container CWD at the
 # host's working dir, and PHP CLI does not search PATH for script args.
@@ -142,9 +142,9 @@ final class PrintWrapperCommand extends ReliCommand
     # assumed permissions.
     local scratch
     if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "$XDG_RUNTIME_DIR" ]; then
-        scratch="${XDG_RUNTIME_DIR}/reli-docker"
+        scratch="${XDG_RUNTIME_DIR}/phossil-docker"
     elif [ -n "${HOME:-}" ] && [ -d "$HOME" ]; then
-        scratch="${HOME}/.cache/reli-docker"
+        scratch="${HOME}/.cache/phossil-docker"
     else
         echo "{{NAME}}: neither XDG_RUNTIME_DIR nor HOME is set; refusing to start" >&2
         return 2
@@ -161,13 +161,13 @@ final class PrintWrapperCommand extends ReliCommand
     mkdir -m 0700 -p "$scratch/runtime" "$scratch/state" "$scratch/cache" \
         || return $?
     local reason
-    if ! reason=$(reli_assert_scratch_safe "$scratch"); then
+    if ! reason=$(phossil_assert_scratch_safe "$scratch"); then
         echo "{{NAME}}: scratch dir $scratch failed safety check: $reason" >&2
         return 2
     fi
 
     docker run --rm -i ${tty} \
-        --entrypoint /opt/reli/php-ptrace/php \
+        --entrypoint /opt/phossil/php-ptrace/php \
         --cap-add=SYS_PTRACE \
         --security-opt=apparmor=unconfined \
         --pid=host \
@@ -179,11 +179,11 @@ final class PrintWrapperCommand extends ReliCommand
         -e XDG_STATE_HOME="${scratch}/state" \
         -e XDG_CACHE_HOME="${scratch}/cache" \
         -e XDG_RUNTIME_DIR="${scratch}/runtime" \
-        ${RELI_DOCKER_EXTRA_ARGS:-} \
-        {{IMAGE}} /app/reli "$@"
+        ${PHOSSIL_DOCKER_EXTRA_ARGS:-} \
+        {{IMAGE}} /app/phossil "$@"
 }
 
-reli_assert_scratch_safe() {
+phossil_assert_scratch_safe() {
     # Host-side check. `stat` flag syntax differs between GNU (-c) and
     # BSD (-f) userland; we try both so the function works on Linux
     # bash, macOS zsh, and WSL bash alike.
@@ -216,7 +216,7 @@ SHELL;
         $allowlist = $this->buildMinimalAllowlist();
 
         $template = <<<'SHELL'
-# reli docker wrapper (minimal profile)
+# phossil docker wrapper (minimal profile)
 # No ptrace, no host pid / network namespace sharing, no apparmor changes.
 # Suitable for viewer / converter commands that operate on local files.
 # If a command fails unexpectedly, reinstall with --profile=full.
@@ -229,7 +229,7 @@ SHELL;
         --read-only \
         --tmpfs /tmp:rw,nosuid,nodev,size=64m \
         -v "$PWD":"$PWD" -w "$PWD" \
-        ${RELI_DOCKER_EXTRA_ARGS:-} \
+        ${PHOSSIL_DOCKER_EXTRA_ARGS:-} \
         {{IMAGE}} "$@"
 }
 
@@ -252,7 +252,7 @@ SHELL;
         foreach ($application->all() as $registeredName => $cmd) {
             $registeredName = (string)$registeredName;
             if (
-                $cmd instanceof ReliCommand
+                $cmd instanceof PhossilCommand
                 && $cmd::getDockerProfile() === DockerProfile::Minimal
                 && !str_starts_with($registeredName, '_')
             ) {
@@ -264,7 +264,7 @@ SHELL;
 
         if ($names === []) {
             return '# (no commands are currently classified as Minimal-safe;'
-                . ' reli commands have not yet adopted the DockerProfile enum)';
+                . ' phossil commands have not yet adopted the DockerProfile enum)';
         }
 
         return "# Commands classified as Minimal-safe:\n#   "

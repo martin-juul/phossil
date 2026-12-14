@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\WatchSettings;
+namespace Phossil\Inspector\Settings\WatchSettings;
 
 use PhpCast\NullableCast;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\Trigger\MemoryGrowthRateTrigger;
-use Reli\Lib\Directory\AppDirectory;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\Trigger\MemoryGrowthRateTrigger;
+use Phossil\Lib\Directory\AppDirectory;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;

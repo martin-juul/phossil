@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\CoreDumpReader;
+namespace Phossil\Inspector\CoreDumpReader;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\System\Architecture;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettings;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\System\Architecture;
+use Phossil\TargetPhpVmProvider;
 
 #[Group('target-version')]
 #[Group('coredump')]
@@ -121,7 +121,7 @@ class CoreDumpReaderIntegrationTest extends BaseTestCase
         $core_dump_reader = $factory->createFromPath($this->core_file, $path_mapping);
 
         // Run full memory analysis with JSON output
-        $this->output_file = tempnam('/tmp/reli-test', 'coredump-test-output-');
+        $this->output_file = tempnam('/tmp/phossil-test', 'coredump-test-output-');
         $target_php_settings = new TargetPhpSettings(
             php_version: $php_version,
         );
@@ -241,7 +241,7 @@ class CoreDumpReaderIntegrationTest extends BaseTestCase
 
         // Output format: rmem (.rmem binary) — exercises the
         // createBinaryStreamingSink / finalizeStreaming path.
-        $this->output_file = tempnam('/tmp/reli-test', 'coredump-test-rmem-');
+        $this->output_file = tempnam('/tmp/phossil-test', 'coredump-test-rmem-');
         $target_php_settings = new TargetPhpSettings(
             php_version: $php_version,
         );
@@ -259,7 +259,7 @@ class CoreDumpReaderIntegrationTest extends BaseTestCase
         );
 
         // Verify the output is a real .rmem file: non-empty, starts
-        // with the RMEM magic. Full structural validation is covered
+        // with the PMEM magic. Full structural validation is covered
         // by the BinaryFormat reader tests; here we just guard against
         // a zero-byte file or a regression to "BinaryMemoryOutput
         // does not support the non-streaming output() path".
@@ -269,7 +269,7 @@ class CoreDumpReaderIntegrationTest extends BaseTestCase
         $this->assertGreaterThan(0, $size);
 
         $magic = file_get_contents($this->output_file, false, null, 0, 4);
-        $this->assertSame('RMEM', $magic);
+        $this->assertSame('PMEM', $magic);
     }
 
     private function takeCoreDump(int $pid): string
@@ -278,7 +278,7 @@ class CoreDumpReaderIntegrationTest extends BaseTestCase
         // for symbol resolution from read-only segments like .dynamic, .got, etc.)
         @file_put_contents("/proc/{$pid}/coredump_filter", '0x7f');
 
-        $core_prefix = '/tmp/reli-test/coredump-test-core';
+        $core_prefix = '/tmp/phossil-test/coredump-test-core';
         $command = sprintf('gcore -o %s %d 2>&1', escapeshellarg($core_prefix), $pid);
         exec($command, $output, $exit_code);
         if ($exit_code !== 0) {

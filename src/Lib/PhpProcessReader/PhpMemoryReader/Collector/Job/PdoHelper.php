@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,35 +11,35 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\PhpInternals\Types\C\RawString;
-use Reli\Lib\PhpInternals\Types\Php\MysqlndRes;
-use Reli\Lib\PhpInternals\Types\Php\MysqlndResBuffered;
-use Reli\Lib\PhpInternals\Types\Php\PdoColumnData;
-use Reli\Lib\PhpInternals\Types\Php\PdoMysqlDbHandle;
-use Reli\Lib\PhpInternals\Types\Php\PdoMysqlStmt;
-use Reli\Lib\PhpInternals\Types\Php\PdoPgsqlDbHandle;
-use Reli\Lib\PhpInternals\Types\Php\PdoPgsqlStmt;
-use Reli\Lib\PhpInternals\Types\Php\PdoSqliteDbHandle;
-use Reli\Lib\PhpInternals\Types\Php\PdoSqliteStmt;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MysqlndMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PdoDbhMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PdoDriverDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PdoStatementColumnsMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableOverheadMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\PhpInternals\Types\C\RawString;
+use Phossil\Lib\PhpInternals\Types\Php\MysqlndRes;
+use Phossil\Lib\PhpInternals\Types\Php\MysqlndResBuffered;
+use Phossil\Lib\PhpInternals\Types\Php\PdoColumnData;
+use Phossil\Lib\PhpInternals\Types\Php\PdoMysqlDbHandle;
+use Phossil\Lib\PhpInternals\Types\Php\PdoMysqlStmt;
+use Phossil\Lib\PhpInternals\Types\Php\PdoPgsqlDbHandle;
+use Phossil\Lib\PhpInternals\Types\Php\PdoPgsqlStmt;
+use Phossil\Lib\PhpInternals\Types\Php\PdoSqliteDbHandle;
+use Phossil\Lib\PhpInternals\Types\Php\PdoSqliteStmt;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MysqlndMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PdoDbhMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PdoDriverDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PdoStatementColumnsMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayTableOverheadMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ObjectContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Helper methods for PDO-related memory tracking.

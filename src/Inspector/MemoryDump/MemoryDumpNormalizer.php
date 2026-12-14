@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
 
 /**
- * Reads an RDUMP dump, merges overlapping regions (last-writer-wins
+ * Reads a PDUMP dump, merges overlapping regions (last-writer-wins
  * for overlapping byte ranges), and writes a new dump whose region
  * list is strictly disjoint. This lets DumpFileMemoryReader always
  * use the binary-search fast path.
  */
 final class MemoryDumpNormalizer
 {
-    private const MAGIC = "RDUMP\0\0\0";
+    private const MAGIC = "PDUMP\0\0\0";
 
     /**
      * @return array{original_count: int, merged_count: int, total_bytes: int}

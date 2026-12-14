@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
 
 class MemoryDumpRoundtripTest extends TestCase
 {
@@ -25,7 +25,7 @@ class MemoryDumpRoundtripTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmp_file = tempnam(sys_get_temp_dir(), 'reli_roundtrip_');
+        $this->tmp_file = tempnam(sys_get_temp_dir(), 'phossil_roundtrip_');
         if ($this->tmp_file === false) {
             $this->fail('failed to create temp file');
         }
@@ -127,7 +127,7 @@ class MemoryDumpRoundtripTest extends TestCase
 
         // Skip header
         $magic = fread($fp, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
 
         // version
         $ver = unpack('Vval', fread($fp, 4));

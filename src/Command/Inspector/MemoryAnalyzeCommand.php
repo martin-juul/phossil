@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use PhpCast\NullableCast;
-use Reli\Inspector\MemoryDump\MemoryDumpReaderFactory;
-use Reli\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettingsFromConsoleInput;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Log\Log;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\MemoryDump\MemoryDumpReaderFactory;
+use Phossil\Inspector\Settings\MemoryProfilerSettings\MemoryProfilerSettingsFromConsoleInput;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Log\Log;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class MemoryAnalyzeCommand extends ReliCommand
+final class MemoryAnalyzeCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

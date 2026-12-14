@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\OutputSettings;
+namespace Phossil\Inspector\Settings\OutputSettings;
 
 use Mockery;
 use Noodlehaus\Config;
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 use Symfony\Component\Console\Input\InputInterface;
 
 class OutputSettingsFromConsoleInputTest extends BaseTestCase
@@ -26,8 +26,8 @@ class OutputSettingsFromConsoleInputTest extends BaseTestCase
         $input->expects()->getOption('output-format')->andReturns('template:test');
         $input->allows()->getOption('template')->andReturns(null);
         $input->expects()->getOption('output')->andReturns(null);
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
@@ -41,8 +41,8 @@ class OutputSettingsFromConsoleInputTest extends BaseTestCase
         $input->expects()->getOption('output-format')->andReturns(null);
         $input->expects()->getOption('template')->andReturns('test');
         $input->expects()->getOption('output')->andReturns(null);
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
@@ -56,8 +56,8 @@ class OutputSettingsFromConsoleInputTest extends BaseTestCase
         $input->expects()->getOption('output-format')->andReturns(null);
         $input->expects()->getOption('template')->andReturns(null);
         $input->allows()->getOption('output')->andReturns(null);
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
         $config->expects()->get('output.template.default')->andReturns('test');
 
@@ -91,111 +91,111 @@ class OutputSettingsFromConsoleInputTest extends BaseTestCase
         (new OutputSettingsFromConsoleInput($config))->createSettings($input);
     }
 
-    public function testCreateSettingsRbt(): void
+    public function testCreateSettingsMagband(): void
     {
         $input = Mockery::mock(InputInterface::class);
-        $input->expects()->getOption('output-format')->andReturns('rbt');
+        $input->expects()->getOption('output-format')->andReturns('magband');
         $input->allows()->getOption('template')->andReturns(null);
         $input->expects()->getOption('output')->andReturns(null);
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
-        $this->assertTrue($settings->isBinaryTrace());
+        $this->assertTrue($settings->isMagband());
         $this->assertFalse($settings->isTemplate());
     }
 
-    public function testCreateSettingsRbtBundled(): void
+    public function testCreateSettingsMagbandBundled(): void
     {
         $input = Mockery::mock(InputInterface::class);
-        $input->expects()->getOption('output-format')->andReturns('rbt-bundled');
+        $input->expects()->getOption('output-format')->andReturns('magband-bundled');
         $input->allows()->getOption('template')->andReturns(null);
         $input->expects()->getOption('output')->andReturns(null);
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
-        $this->assertTrue($settings->isBinaryTraceBundled());
+        $this->assertTrue($settings->isMagbandBundled());
         $this->assertFalse($settings->isTemplate());
     }
 
-    public function testCreateSettingsAutoDetectsRbtFromOutputExtension(): void
+    public function testCreateSettingsAutoDetectsMagbandFromOutputExtension(): void
     {
         $input = Mockery::mock(InputInterface::class);
         $input->expects()->getOption('output-format')->andReturns(null);
         $input->expects()->getOption('template')->andReturns(null);
-        $input->expects()->getOption('output')->andReturns('/tmp/trace.rbt');
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->expects()->getOption('output')->andReturns('/tmp/trace.magband');
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
-        $this->assertSame('rbt', $settings->output_format);
-        $this->assertTrue($settings->isBinaryTrace());
+        $this->assertSame('magband', $settings->output_format);
+        $this->assertTrue($settings->isMagband());
         $this->assertFalse($settings->isTemplate());
-        $this->assertSame('/tmp/trace.rbt', $settings->output_path);
+        $this->assertSame('/tmp/trace.magband', $settings->output_path);
     }
 
-    public function testCreateSettingsAutoDetectsRbtExtensionCaseInsensitive(): void
+    public function testCreateSettingsAutoDetectsMagbandExtensionCaseInsensitive(): void
     {
         $input = Mockery::mock(InputInterface::class);
         $input->expects()->getOption('output-format')->andReturns(null);
         $input->expects()->getOption('template')->andReturns(null);
         $input->expects()->getOption('output')->andReturns('/tmp/Trace.RBT');
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
-        $this->assertTrue($settings->isBinaryTrace());
+        $this->assertTrue($settings->isMagband());
     }
 
-    public function testCreateSettingsExplicitFormatWinsOverRbtExtension(): void
+    public function testCreateSettingsExplicitFormatWinsOverMagbandExtension(): void
     {
         $input = Mockery::mock(InputInterface::class);
         $input->expects()->getOption('output-format')->andReturns('template:phpspy');
         $input->allows()->getOption('template')->andReturns(null);
-        $input->expects()->getOption('output')->andReturns('/tmp/trace.rbt');
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->expects()->getOption('output')->andReturns('/tmp/trace.magband');
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
         $this->assertSame('template:phpspy', $settings->output_format);
-        $this->assertFalse($settings->isBinaryTrace());
+        $this->assertFalse($settings->isMagband());
     }
 
-    public function testCreateSettingsRbtGzExtensionDoesNotAutoDetect(): void
+    public function testCreateSettingsMagbandGzExtensionDoesNotAutoDetect(): void
     {
         $input = Mockery::mock(InputInterface::class);
         $input->expects()->getOption('output-format')->andReturns(null);
         $input->expects()->getOption('template')->andReturns(null);
-        $input->expects()->getOption('output')->andReturns('/tmp/trace.rbt.gz');
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->expects()->getOption('output')->andReturns('/tmp/trace.magband.gz');
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
         $config->expects()->get('output.template.default')->andReturns('phpspy');
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
         $this->assertSame('template:phpspy', $settings->output_format);
-        $this->assertFalse($settings->isBinaryTrace());
+        $this->assertFalse($settings->isMagband());
     }
 
-    public function testCreateSettingsNonRbtExtensionFallsThroughToConfigDefault(): void
+    public function testCreateSettingsNonMagbandExtensionFallsThroughToConfigDefault(): void
     {
         $input = Mockery::mock(InputInterface::class);
         $input->expects()->getOption('output-format')->andReturns(null);
         $input->expects()->getOption('template')->andReturns(null);
         $input->expects()->getOption('output')->andReturns('/tmp/trace.txt');
-        $input->allows()->getOption('rbt-timestamps')->andReturns('none');
-        $input->allows()->getOption('rbt-compress')->andReturns(false);
+        $input->allows()->getOption('magband-timestamps')->andReturns('none');
+        $input->allows()->getOption('magband-compress')->andReturns(false);
         $config = Mockery::mock(Config::class);
         $config->expects()->get('output.template.default')->andReturns('phpspy');
 
         $settings = (new OutputSettingsFromConsoleInput($config))->createSettings($input);
         $this->assertSame('template:phpspy', $settings->output_format);
-        $this->assertFalse($settings->isBinaryTrace());
+        $this->assertFalse($settings->isMagband());
     }
 }

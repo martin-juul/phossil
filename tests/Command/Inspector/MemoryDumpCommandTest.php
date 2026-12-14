@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -19,10 +19,10 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\MemoryDump\MemoryDumpReaderFactory;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\MemoryDump\MemoryDumpReaderFactory;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\TargetPhpVmProvider;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
@@ -65,7 +65,7 @@ class MemoryDumpCommandTest extends BaseTestCase
 
     private function createTmpFile(): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_dump_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_dump_test_');
         assert($path !== false);
         $this->tmp_files[] = $path;
         return $path;
@@ -145,7 +145,7 @@ class MemoryDumpCommandTest extends BaseTestCase
         $this->assertFileExists($output_path);
         $this->assertGreaterThan(0, filesize($output_path));
         $magic = file_get_contents($output_path, false, null, 0, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
 
         // Verify the dump can be parsed back via MemoryDumpReaderFactory
         $reader_factory = $container->make(MemoryDumpReaderFactory::class);
@@ -185,7 +185,7 @@ class MemoryDumpCommandTest extends BaseTestCase
         // Verify valid dump file
         $this->assertGreaterThan(0, filesize($output_path));
         $magic = file_get_contents($output_path, false, null, 0, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
     }
 
     #[DataProviderExternal(TargetPhpVmProvider::class, 'allSupported')]
@@ -311,7 +311,7 @@ class MemoryDumpCommandTest extends BaseTestCase
         $reader_factory = $container->make(MemoryDumpReaderFactory::class);
         $reader = $reader_factory->createFromPath($output_path, []);
         $this->assertInstanceOf(
-            \Reli\Inspector\MemoryDump\MemoryDumpReader::class,
+            \Phossil\Inspector\MemoryDump\MemoryDumpReader::class,
             $reader,
         );
     }

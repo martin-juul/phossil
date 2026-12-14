@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Worker;
+namespace Phossil\Inspector\Daemon\Reader\Worker;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Inspector\Watch\VariableReaderInterface;
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Libc\Sys\Ptrace\Ptrace;
-use Reli\Lib\Loop\AsyncLoopBuilder;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Inspector\Watch\VariableReaderInterface;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Libc\Sys\Ptrace\Ptrace;
+use Phossil\Lib\Loop\AsyncLoopBuilder;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 class PhpReaderTraceLoopTest extends BaseTestCase
 {

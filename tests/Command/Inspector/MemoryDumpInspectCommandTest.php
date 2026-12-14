@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\MemoryDump\MemoryDumpWriter;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Inspector\MemoryDump\MemoryDumpWriter;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
@@ -27,7 +27,7 @@ class MemoryDumpInspectCommandTest extends TestCase
 
     protected function setUp(): void
     {
-        $tmp = tempnam(sys_get_temp_dir(), 'reli_inspect_test_');
+        $tmp = tempnam(sys_get_temp_dir(), 'phossil_inspect_test_');
         if ($tmp === false) {
             $this->fail('failed to create temp file');
         }
@@ -213,7 +213,7 @@ class MemoryDumpInspectCommandTest extends TestCase
     public function testNonExistentFileThrowsException(): void
     {
         $command = new MemoryDumpInspectCommand();
-        $input = new ArrayInput(['dump-file' => '/tmp/nonexistent_reli_dump_' . uniqid()]);
+        $input = new ArrayInput(['dump-file' => '/tmp/nonexistent_phossil_dump_' . uniqid()]);
         $output = new BufferedOutput();
 
         $this->expectException(\RuntimeException::class);

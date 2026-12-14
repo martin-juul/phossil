@@ -69,7 +69,7 @@ INDEX it replaces. Three meaningful followups, in priority order:
      `unsigned char[4096]` plus direct offset writes via
      `FFI::memcpy` would drop this to linear. Same for
      `buildInteriorPage`. Same trick is already used in
-     `Reli\Lib\File\NativeFileReader` so the pattern fits.
+     `Phossil\Lib\File\NativeFileReader` so the pattern fits.
 
   3. **Skip the per-shard SQLite SELECT for sort-run dumps**.
      Workers currently `SELECT key, rowid FROM table ORDER BY …`

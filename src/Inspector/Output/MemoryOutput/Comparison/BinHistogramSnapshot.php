@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 /**
  * Decode the JSON-serialised `bin_walk` summary entry written by
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\BinWalkResult::toSummaryHistogramArray}.
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\BinWalkResult::toSummaryHistogramArray}.
  *
  * Lives here (and not in the BinWalk namespace) because it is purely a
  * comparison-layer concern — analyze writes the raw payload, and only

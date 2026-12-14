@@ -2,7 +2,7 @@
 // Summarise docs/bench/results/cpu.csv into a per-(profiler, depth) view
 // of *sampler-side CPU*, where "sampler-side" means:
 //   - phpspy: the phpspy process directly (separate process).
-//   - reli, Excimer, Datadog, baseline: the (combined) target+sampler
+//   - phossil, Excimer, Datadog, baseline: the (combined) target+sampler
 //     process. We back out an estimate of the sampler's own cost by
 //     subtracting baseline.
 //

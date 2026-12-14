@@ -150,5 +150,5 @@ either.
 ### `--rebuild-derived-cache`
 
 Ignore the existing sidecar and recompute + rewrite it. Useful after
-a reli upgrade that changed the sidecar schema, or when a sidecar
+a phossil upgrade that changed the sidecar schema, or when a sidecar
 was generated against a now-removed `.rmem.derived` schema.

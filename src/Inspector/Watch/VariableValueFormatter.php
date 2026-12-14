@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 /**
  * Renders a VariableValue into a single-line, line-safe string.
  *
  * Used by inspector:trace --trace-var to produce annotation values that are
  * embedded in phpspy text output (as `# key = value` comment lines) and in
- * rbt SAMPLE_ANNOTATION events. A single renderer keeps both formats in
+ * magband SAMPLE_ANNOTATION events. A single renderer keeps both formats in
  * lockstep.
  *
  * Output shape:

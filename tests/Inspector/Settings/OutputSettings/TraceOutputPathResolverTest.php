@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\OutputSettings;
+namespace Phossil\Inspector\Settings\OutputSettings;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 class TraceOutputPathResolverTest extends BaseTestCase
 {
     public function testExplicitPathIsUsedAsIs(): void
     {
-        $tmp = sys_get_temp_dir() . '/reli_test_explicit_' . getmypid();
+        $tmp = sys_get_temp_dir() . '/phossil_test_explicit_' . getmypid();
         try {
-            $result = TraceOutputPathResolver::resolveRbtOutputDir($tmp);
+            $result = TraceOutputPathResolver::resolveMagbandOutputDir($tmp);
             $this->assertSame($tmp, $result);
             $this->assertTrue(is_dir($tmp));
         } finally {
@@ -33,14 +33,14 @@ class TraceOutputPathResolverTest extends BaseTestCase
 
     public function testDefaultPathUsesXdgStateHome(): void
     {
-        $tmp_state = sys_get_temp_dir() . '/reli_test_xdg_' . getmypid();
+        $tmp_state = sys_get_temp_dir() . '/phossil_test_xdg_' . getmypid();
         $original = getenv('XDG_STATE_HOME');
         try {
             putenv('XDG_STATE_HOME=' . $tmp_state);
 
-            $result = TraceOutputPathResolver::resolveRbtOutputDir(null);
+            $result = TraceOutputPathResolver::resolveMagbandOutputDir(null);
 
-            $this->assertStringStartsWith($tmp_state . '/reli/daemon-traces/', $result);
+            $this->assertStringStartsWith($tmp_state . '/phossil/daemon-traces/', $result);
             $this->assertTrue(is_dir($result));
 
             // Session directory name contains a timestamp-like pattern
@@ -71,17 +71,17 @@ class TraceOutputPathResolverTest extends BaseTestCase
 
     public function testDefaultPathFallsBackToHome(): void
     {
-        $tmp_home = sys_get_temp_dir() . '/reli_test_home_' . getmypid();
+        $tmp_home = sys_get_temp_dir() . '/phossil_test_home_' . getmypid();
         $original_xdg = getenv('XDG_STATE_HOME');
         $original_home = getenv('HOME');
         try {
             putenv('XDG_STATE_HOME=');
             putenv('HOME=' . $tmp_home);
 
-            $result = TraceOutputPathResolver::resolveRbtOutputDir(null);
+            $result = TraceOutputPathResolver::resolveMagbandOutputDir(null);
 
             $this->assertStringStartsWith(
-                $tmp_home . '/.local/state/reli/daemon-traces/',
+                $tmp_home . '/.local/state/phossil/daemon-traces/',
                 $result
             );
             $this->assertTrue(is_dir($result));
@@ -111,16 +111,16 @@ class TraceOutputPathResolverTest extends BaseTestCase
 
     public function testSessionDirsAreUnique(): void
     {
-        $tmp = sys_get_temp_dir() . '/reli_test_unique_' . getmypid();
+        $tmp = sys_get_temp_dir() . '/phossil_test_unique_' . getmypid();
         $original = getenv('XDG_STATE_HOME');
         try {
             putenv('XDG_STATE_HOME=' . $tmp);
 
-            $result1 = TraceOutputPathResolver::resolveRbtOutputDir(null);
+            $result1 = TraceOutputPathResolver::resolveMagbandOutputDir(null);
             // Slightly different timestamp or PID means different name.
             // Since we're in the same process and same second, they should
             // still be the same. Test that the path is at least deterministic.
-            $result2 = TraceOutputPathResolver::resolveRbtOutputDir(null);
+            $result2 = TraceOutputPathResolver::resolveMagbandOutputDir(null);
 
             $this->assertSame($result1, $result2);
         } finally {

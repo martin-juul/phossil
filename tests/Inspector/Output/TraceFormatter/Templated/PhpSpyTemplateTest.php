@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceFormatter\Templated;
+namespace Phossil\Inspector\Output\TraceFormatter\Templated;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 /**
  * Exercises the real `resources/templates/phpspy.php` and
@@ -102,7 +102,7 @@ class PhpSpyTemplateTest extends BaseTestCase
     public function testPhpSpyAnnotationLinesAreParsedAsComments(): void
     {
         // Round-trip: the annotated output must still be parseable by
-        // reli-prof's own phpspy parser (which treats `#` lines as
+        // phossil's own phpspy parser (which treats `#` lines as
         // comments). This guards the CommentParser:47 contract.
         $formatter = $this->buildFormatter('phpspy');
         $annotations = ['global::$x' => '(int) 7'];
@@ -113,7 +113,7 @@ class PhpSpyTemplateTest extends BaseTestCase
         fwrite($stream, $text);
         rewind($stream);
 
-        $parser = new \Reli\Converter\PhpSpyCompatibleParser();
+        $parser = new \Phossil\Converter\PhpSpyCompatibleParser();
         $traces = iterator_to_array($parser->parseFile($stream));
 
         $this->assertCount(1, $traces);

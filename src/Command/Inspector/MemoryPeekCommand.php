@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use FFI;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -31,12 +31,12 @@ use Symfony\Component\Console\Output\OutputInterface;
  * `dd if=/proc/<pid>/mem | od -A x -t x1z` recipe with a self-contained
  * command that also works against rdump files for offline analysis.
  */
-final class MemoryPeekCommand extends ReliCommand
+final class MemoryPeekCommand extends PhossilCommand
 {
     /** Hard cap on read length to prevent runaway dumps. */
     private const MAX_LENGTH = 64 * 1024;
 
-    private const RDUMP_MAGIC = "RDUMP\0\0\0";
+    private const PDUMP_MAGIC = "PDUMP\0\0\0";
 
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -206,7 +206,7 @@ final class MemoryPeekCommand extends ReliCommand
     private function readSliceFromRdump($fp, int $address, int $length): string
     {
         $magic = fread($fp, 8);
-        if ($magic !== self::RDUMP_MAGIC) {
+        if ($magic !== self::PDUMP_MAGIC) {
             throw new \RuntimeException('not an rdump file');
         }
         $version = $this->readUint32($fp);

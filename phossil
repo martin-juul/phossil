@@ -1,0 +1,75 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * This file is part of the phossil/phossil package.
+ *
+ * (c) sji <sji@sj-i.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+use DI\ContainerBuilder;
+use Phossil\Command\CommandEnumerator;
+use Phossil\Lib\Log\Log;
+use Phossil\PhossilProfiler;
+use Psr\Log\LoggerInterface;
+use Phossil\Lib\Log\StateCollector\StateCollector;
+use Symfony\Component\Console\Application;
+use Symfony\Component\Console\Command\Command;
+
+$not_loaded = true;
+foreach ([__DIR__ . '/vendor/autoload.php', __DIR__ . '/../../autoload.php'] as $autoload) {
+    if (file_exists($autoload)) {
+        require $autoload;
+        $not_loaded = false;
+        break;
+    }
+}
+
+if ($not_loaded) {
+    echo 'Autoloader was not loaded.', PHP_EOL;
+    exit(1);
+}
+
+$application = new Application();
+$container = (new ContainerBuilder())->addDefinitions(__DIR__ . '/config/di.php')->build();
+
+// Legacy option names from before the magband rename. Rewrite them in argv
+// before Symfony parses input so old scripts keep working. Only the long
+// forms exist; `--opt=value` and `--opt value` are both preserved.
+$legacy_option_map = [
+    '--rbt-timestamps' => '--magband-timestamps',
+    '--rbt-compress' => '--magband-compress',
+];
+foreach ($argv as $i => $arg) {
+    if (!is_string($arg) || !str_starts_with($arg, '--')) {
+        continue;
+    }
+    $eq = strpos($arg, '=');
+    $name = $eq === false ? $arg : substr($arg, 0, $eq);
+    if (isset($legacy_option_map[$name])) {
+        $argv[$i] = $legacy_option_map[$name] . ($eq === false ? '' : substr($arg, $eq));
+    }
+}
+
+$application->setName(PhossilProfiler::TOOL_NAME);
+$application->setVersion(PhossilProfiler::getVersion());
+
+Log::initializeLogger(
+    $container->make(LoggerInterface::class),
+    $container->make(StateCollector::class),
+);
+
+/** @var iterable<class-string> $command_enumerator */
+$command_enumerator = new CommandEnumerator(new GlobIterator(__DIR__. '/src/Command/*/*Command.php'));
+foreach ($command_enumerator as $command_class) {
+    /** @var Command $command */
+    $command = $container->make($command_class);
+    $application->addCommand($command);
+}
+
+$application->run();

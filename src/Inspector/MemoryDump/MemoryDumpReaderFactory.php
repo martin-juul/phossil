@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,30 +11,30 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
 use DI\Container;
 use DI\ContainerBuilder;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\File\PathResolver\MappedPathResolver;
-use Reli\Lib\File\PathResolver\ProcessPathResolver;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\Inspector\MemoryDump\FastPath\FastPathReader;
-use Reli\Inspector\MemoryDump\FastPath\RegionByteProvider;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\File\PathResolver\MappedPathResolver;
+use Phossil\Lib\File\PathResolver\ProcessPathResolver;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\MemoryDump\FastPath\FastPathReader;
+use Phossil\Inspector\MemoryDump\FastPath\RegionByteProvider;
 
 use function DI\autowire;
 
 final class MemoryDumpReaderFactory
 {
-    private const MAGIC = "RDUMP\0\0\0";
+    private const MAGIC = "PDUMP\0\0\0";
 
     public function __construct(
         private ContainerBuilder $container_builder,
@@ -100,13 +100,13 @@ final class MemoryDumpReaderFactory
             ->build()
         ;
 
-        /** @var value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version */
+        /** @var value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version */
         $php_version = $parsed['php_version'];
 
         // Build FastPathReader for dump analysis
         $fast_path = null;
         /** @var class-string<FastPathReader> $fast_path_class */
-        $fast_path_class = "Reli\\Inspector\\MemoryDump\\FastPath\\Generated\\{$php_version}\\FastPathReader";
+        $fast_path_class = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$php_version}\\FastPathReader";
         if (!$disable_fast_path && class_exists($fast_path_class)) {
             $fast_fp = fopen($file_path, 'rb');
             if ($fast_fp !== false) {
@@ -152,7 +152,7 @@ final class MemoryDumpReaderFactory
 
     /**
      * @param array<string, int> $module_globals
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      */
     private function resolveModuleRegistryAddress(
         array $module_globals,
@@ -166,7 +166,7 @@ final class MemoryDumpReaderFactory
         try {
             /** @var PhpGlobalsFinder $finder */
             $finder = $container->get(PhpGlobalsFinder::class);
-            /** @var TargetPhpSettings<'auto'|value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $settings */
+            /** @var TargetPhpSettings<'auto'|value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $settings */
             $settings = new TargetPhpSettings(php_version: $php_version);
             return $finder->findModuleRegistry(new ProcessSpecifier($pid), $settings);
         } catch (\Throwable $e) {
@@ -177,7 +177,7 @@ final class MemoryDumpReaderFactory
 
     /**
      * @param array<string, int> $module_globals
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      */
     private function resolveTsrmLsCacheAddress(
         array $module_globals,
@@ -191,7 +191,7 @@ final class MemoryDumpReaderFactory
         try {
             /** @var PhpGlobalsFinder $finder */
             $finder = $container->get(PhpGlobalsFinder::class);
-            /** @var TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $settings */
+            /** @var TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $settings */
             $settings = new TargetPhpSettings(php_version: $php_version);
             return $finder->findTsrmLsCache(new ProcessSpecifier($pid), $settings);
         } catch (\Throwable $e) {
@@ -211,7 +211,7 @@ final class MemoryDumpReaderFactory
      * pre-v3 baseline.
      *
      * @param array<string, int> $module_globals
-     * @param value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
+     * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      */
     private function resolveBgAddress(
         array $module_globals,
@@ -226,7 +226,7 @@ final class MemoryDumpReaderFactory
         try {
             /** @var PhpGlobalsFinder $finder */
             $finder = $container->get(PhpGlobalsFinder::class);
-            /** @var TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_settings */
+            /** @var TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $target_settings */
             $target_settings = new TargetPhpSettings(php_version: $php_version);
             return $finder->findBasicGlobals(
                 new ProcessSpecifier($pid),

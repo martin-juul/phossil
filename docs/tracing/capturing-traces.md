@@ -1,8 +1,8 @@
 # Capturing call traces
 
-How to attach reli to a PHP process (or spawn one) and capture call
+How to attach phossil to a PHP process (or spawn one) and capture call
 stacks. For analysing the result, see
-[rbt-analyze-and-explore.md](rbt-analyze-and-explore.md); for the
+[magband-analyze-and-explore.md](magband-analyze-and-explore.md); for the
 on-disk format, [binary-trace-format.md](binary-trace-format.md);
 for opcode / native-frame / JIT captures,
 [advanced-capture.md](advanced-capture.md); for using phpspy as the
@@ -17,11 +17,11 @@ tracing backend, [phpspy-hybrid.md](phpspy-hybrid.md).
 | `inspector:top` | UNIX-`top`-style live aggregated view across matching processes |
 | `inspector:eg_address` | Just the EG address (e.g. to feed phpspy manually) |
 
-All four require `CAP_SYS_PTRACE` on the reli process (running as
+All four require `CAP_SYS_PTRACE` on the phossil process (running as
 root is usually enough).
 
 Every option listed below exists on the actual CLI — run
-`./reli <command> --help` for the complete flag set and the default
+`./phossil <command> --help` for the complete flag set and the default
 values. The CLI help is the source of truth.
 
 ## `inspector:trace`
@@ -30,19 +30,19 @@ Sample a single process, either by attaching or by spawning:
 
 ```bash
 # Attach to a running process
-sudo php ./reli inspector:trace -p <pid>
+sudo php ./phossil inspector:trace -p <pid>
 
 # Spawn and trace a new process
-./reli inspector:trace -- php script.php
+./phossil inspector:trace -- php script.php
 
-# Capture to the compact .rbt binary format (recommended for later
-# analysis with rbt:explore / rbt:analyze / converter:*)
-sudo php ./reli inspector:trace -p <pid> -o trace.rbt
+# Capture to the compact .magband binary format (recommended for later
+# analysis with magband:explore / magband:analyze / converter:*)
+sudo php ./phossil inspector:trace -p <pid> -o trace.magband
 ```
 
 Useful flags:
 
-- `-f/--output-format=rbt|rbt-bundled|template:phpspy|template:phpspy_with_opcode|template:json_lines`
+- `-f/--output-format=magband|magband-bundled|template:phpspy|template:phpspy_with_opcode|template:json_lines`
 - `-o/--output <path>` — file path (default: stdout)
 - `-d/--depth <N>` — max stack depth
 - `-s/--sleep-ns <N>` — sleep between samples (default ~10 ms)
@@ -53,7 +53,7 @@ Useful flags:
 ### What the output looks like
 
 Pick the format with `-f`. If `-f` is omitted, the format is chosen
-from the output destination: writing to a `.rbt` file picks the
+from the output destination: writing to a `.magband` file picks the
 binary format, anything else (including stdout) falls back to the
 configured default template — phpspy text out of the box.
 
@@ -77,38 +77,38 @@ One block per sample, blank-line separated. Each line is
 
 Convenient for eyeballing live and for piping into any
 phpspy-compatible tool. Note that the phpspy text format is **much
-larger** than `.rbt` for the same trace — for anything beyond a
-quick look, capture to `.rbt` instead.
+larger** than `.magband` for the same trace — for anything beyond a
+quick look, capture to `.magband` instead.
 
-#### Binary (`-f rbt`, auto-selected for `-o *.rbt`)
+#### Binary (`-f magband`, auto-selected for `-o *.magband`)
 
 Compact append-only binary — typically a few bytes per sample after
 string interning and run-length encoding. Not human-readable;
 inspect or convert it with:
 
 ```bash
-./reli rbt:explore   trace.rbt          # interactive TUI
-./reli rbt:analyze < trace.rbt          # one-shot text report
-./reli converter:phpspy < trace.rbt     # decode back to phpspy text
-./reli converter:speedscope < trace.rbt # speedscope JSON
-./reli converter:pprof < trace.rbt      # pprof
-./reli converter:flamegraph < trace.rbt # flamegraph SVG (via Brendan Gregg's tool)
+./phossil magband:explore   trace.magband          # interactive TUI
+./phossil magband:analyze < trace.magband          # one-shot text report
+./phossil converter:phpspy < trace.magband     # decode back to phpspy text
+./phossil converter:speedscope < trace.magband # speedscope JSON
+./phossil converter:pprof < trace.magband      # pprof
+./phossil converter:flamegraph < trace.magband # flamegraph SVG (via Brendan Gregg's tool)
 ```
 
-Recommended for any capture beyond a few seconds: `.rbt` files stay
+Recommended for any capture beyond a few seconds: `.magband` files stay
 small enough to keep around, the analysers above all expect this
-format, and every other text/visualisation format reli supports is
+format, and every other text/visualisation format phossil supports is
 reachable via `converter:*`. See [binary-trace-format.md](binary-trace-format.md)
 for the format spec.
 
 #### Choosing
 
-| Criterion | `template:phpspy` (default on stdout) | `rbt` (auto-selected for `-o *.rbt`) |
+| Criterion | `template:phpspy` (default on stdout) | `magband` (auto-selected for `-o *.magband`) |
 |---|---|---|
 | File size | large (text per sample) | small (interned, RLE) |
-| Human-readable | yes | no — use `rbt:analyze` / `rbt:explore` |
+| Human-readable | yes | no — use `magband:analyze` / `magband:explore` |
 | Live tail (`tail -f`, `less`) | yes | no |
-| Works with `rbt:analyze` / `rbt:explore` | no — convert with `converter:rbt` first | yes |
+| Works with `magband:analyze` / `magband:explore` | no — convert with `converter:magband` first | yes |
 | Per-sample annotations (`--trace-var`) | yes (`#` comment lines) | yes |
 | Per-sample timestamps, segment markers | no | yes |
 | Long captures (minutes+) | not recommended | recommended |
@@ -120,10 +120,10 @@ Trace every process whose command line matches a regex. Common for
 
 ```bash
 # Live view (phpspy-style text output per worker)
-sudo php ./reli inspector:daemon -P "^/usr/sbin/httpd"
+sudo php ./phossil inspector:daemon -P "^/usr/sbin/httpd"
 
-# Per-worker .rbt files (zero IPC overhead between workers)
-sudo php ./reli inspector:daemon -P "^php-fpm" -f rbt -o ./traces/
+# Per-worker .magband files (zero IPC overhead between workers)
+sudo php ./phossil inspector:daemon -P "^php-fpm" -f magband -o ./traces/
 ```
 
 Useful flags (in addition to the `inspector:trace` set):
@@ -131,20 +131,20 @@ Useful flags (in addition to the `inspector:trace` set):
 - `-P/--target-regex <regex>` (required)
 - `-T/--threads <N>` — worker pool size (default 8)
 
-Output modes for `.rbt` come in two flavours: per-worker files
-(`-f rbt -o <dir>/`) which each worker writes independently, or a
+Output modes for `.magband` come in two flavours: per-worker files
+(`-f magband -o <dir>/`) which each worker writes independently, or a
 single bundled stream. See [binary-trace-format.md](binary-trace-format.md).
 
 ### Sizing `-T`
 
-Workers are reli's tracer threads, not target threads. Match `-T`
+Workers are phossil's tracer threads, not target threads. Match `-T`
 roughly to the number of target processes you expect the regex to
 match concurrently:
 
 - **Workers > matched targets**: idle workers stay parked. With
-  `-f rbt -o <dir>/` the per-worker output stream is opened lazily on
+  `-f magband -o <dir>/` the per-worker output stream is opened lazily on
   the first attach, so workers that never get assigned a target leave
-  no `worker_<pid>.rbt` artifact behind. Extra workers are therefore a
+  no `worker_<pid>.magband` artifact behind. Extra workers are therefore a
   scheduling/resource concern only, not an output-cleanup concern.
 - **Workers < matched targets**: surplus matches share workers
   round-robin. Each worker can sample multiple targets, but the
@@ -162,10 +162,10 @@ Useful as a quick "what is this pool doing right now?" check:
 
 ```bash
 # Across a pool of processes
-sudo php ./reli inspector:top -P "^php-fpm"
+sudo php ./phossil inspector:top -P "^php-fpm"
 
 # Or against a single PID — same output, no regex needed
-sudo php ./reli inspector:top -p <pid>
+sudo php ./phossil inspector:top -p <pid>
 ```
 
 `-p` and `-P` are interchangeable target selectors here (the `--help`
@@ -182,7 +182,7 @@ itself with an EG address (which phpspy alone cannot resolve for
 ZTS):
 
 ```bash
-$ sudo php ./reli inspector:eg_address -p <pid>
+$ sudo php ./phossil inspector:eg_address -p <pid>
 0x555ae7825d80
 ```
 
@@ -192,8 +192,8 @@ the EG lookup and the phpspy launch into one command.
 
 ## See also
 
-- [rbt-analyze-and-explore.md](rbt-analyze-and-explore.md) — read the captured trace
-- [binary-trace-format.md](binary-trace-format.md) — `.rbt` format spec, converters, `rbt:recover`
+- [magband-analyze-and-explore.md](magband-analyze-and-explore.md) — read the captured trace
+- [binary-trace-format.md](binary-trace-format.md) — `.magband` format spec, converters, `magband:recover`
 - [advanced-capture.md](advanced-capture.md) — opcodes, native traces, JIT
 - [phpspy-hybrid.md](phpspy-hybrid.md) — phpspy as the tracer backend, ZTS-aware
 - [frankenphp.md](frankenphp.md) — profiling FrankenPHP (embedded PHP in Caddy)

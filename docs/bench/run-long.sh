@@ -14,10 +14,10 @@ PROFILERS_DIR="$(cd "$(dirname "$0")" && pwd)/profilers"
 RUNS="${RUNS:-10}"
 
 PHPSPY=/usr/local/bin/phpspy
-RELI_PHP=/usr/bin/php8.5
-RELI=/home/user/reli-prof/reli
+PHOSSIL_PHP=/usr/bin/php8.5
+PHOSSIL=/home/user/phossil/phossil
 PHPSPY_RATE_HZ=1000
-RELI_SLEEP_NS=1000000
+PHOSSIL_SLEEP_NS=1000000
 
 # In-process configs: same as run.sh but only the cheap ones.
 # "name|env_vars|extra-php-flags"
@@ -58,8 +58,8 @@ for cfg in "${INPROC_CONFIGS[@]}"; do
 done
 
 # External samplers.
-echo "# priming reli cache..." >&2
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 10000000 -f rbt -o /tmp/bench-reli-prime.rbt \
+echo "# priming phossil cache..." >&2
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 10000000 -f magband -o /tmp/bench-phossil-prime.magband \
     -- /usr/bin/php8.4 -n -r 'usleep(500000);' >/dev/null 2>&1 || true
 
 for b in "${BENCHES[@]}"; do
@@ -79,11 +79,11 @@ for b in "${BENCHES[@]}"; do
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
         echo "phpspy-1khz,${bname},${i},${secs:-NA}"
 
-        # reli: launch target itself
-        "$RELI_PHP" "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" -f rbt \
-            -o /tmp/bench-reli.rbt \
+        # phossil: launch target itself
+        "$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" -f magband \
+            -o /tmp/bench-phossil.magband \
             -- /usr/bin/php8.4 -n "${SCRIPTS_DIR}/${script}" $args 2>/tmp/bench-tgt.err
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
-        echo "reli-1khz,${bname},${i},${secs:-NA}"
+        echo "phossil-1khz,${bname},${i},${secs:-NA}"
     done
 done

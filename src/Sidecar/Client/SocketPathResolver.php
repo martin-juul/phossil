@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Sidecar\Client;
+namespace Phossil\Sidecar\Client;
 
 use RuntimeException;
 
@@ -20,7 +20,7 @@ use RuntimeException;
  * that the chosen location has sane per-user permissions before binding.
  *
  * Resolution rules for {@see self::resolveDefault()}:
- *   - `$XDG_RUNTIME_DIR/reli/sidecar.sock` when `$XDG_RUNTIME_DIR` is set
+ *   - `$XDG_RUNTIME_DIR/phossil/sidecar.sock` when `$XDG_RUNTIME_DIR` is set
  *     (systemd exposes `/run/user/$UID` with mode 0700 there).
  *   - Otherwise, throw with an instructive message. No `/tmp` fallback:
  *     `/tmp` is world-writable and a concurrent user could pre-create
@@ -36,7 +36,7 @@ use RuntimeException;
  */
 final class SocketPathResolver
 {
-    public const DIR_NAME = 'reli';
+    public const DIR_NAME = 'phossil';
     public const FILE_NAME = 'sidecar.sock';
 
     public static function resolveDefault(): string
@@ -50,7 +50,7 @@ final class SocketPathResolver
 
         throw new RuntimeException(
             'Cannot resolve default sidecar socket path: XDG_RUNTIME_DIR is not set or not a directory.'
-            . ' Pass --socket explicitly (or set RELI_SIDECAR_SOCKET) to a user-owned 0700 parent dir.'
+            . ' Pass --socket explicitly (or set PHOSSIL_SIDECAR_SOCKET) to a user-owned 0700 parent dir.'
         );
     }
 

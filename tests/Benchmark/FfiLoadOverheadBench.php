@@ -10,8 +10,8 @@
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
 
 $iterations = (int)($argv[1] ?? 1000);
 echo "iterations: {$iterations}\n\n";

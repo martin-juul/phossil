@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\OutputSettings;
+namespace Phossil\Inspector\Settings\OutputSettings;
 
 final class TraceOutputPathResolver
 {
     /**
-     * Resolve the output directory for per-worker rbt mode.
+     * Resolve the output directory for per-worker magband mode.
      *
      * If the user specified -o, use that path.
      * Otherwise, create a session directory under XDG_STATE_HOME.
      *
      * @return string Absolute path to the output directory (created if needed)
      */
-    public static function resolveRbtOutputDir(?string $user_path): string
+    public static function resolveMagbandOutputDir(?string $user_path): string
     {
         if ($user_path !== null) {
             if (!is_dir($user_path)) {
@@ -43,7 +43,7 @@ final class TraceOutputPathResolver
 
         $pid = getmypid();
         $session_name = gmdate('Y-m-d\THis\Z') . '_' . ($pid !== false ? $pid : 0);
-        $dir = $state_home . '/reli/daemon-traces/' . $session_name;
+        $dir = $state_home . '/phossil/daemon-traces/' . $session_name;
 
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);

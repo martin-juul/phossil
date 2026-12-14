@@ -2,7 +2,7 @@
 
 ## Motivation
 
-Reli's current memory analysis can pinpoint leaks whose roots live inside
+Phossil's current memory analysis can pinpoint leaks whose roots live inside
 the PHP object graph (objects_store, function_table, class_table, symbol
 tables, etc.). It struggles when the leak is **C-extension-side emalloc'd
 memory that is not reachable from any of those roots**, because such
@@ -88,7 +88,7 @@ addresses preserved for drill-down.
 
 ### Inputs
 
-- `zend_mm_heap*` — already located by reli at cold-attach time
+- `zend_mm_heap*` — already located by phossil at cold-attach time
   (`PhpGlobalsFinder` / `findZendMmMainChunk`)
 - `zend_mm_chunk*` linked list — followed from `heap->main_chunk`
 
@@ -235,7 +235,7 @@ final class Detection
 final class DetectorContext
 {
     public function __construct(
-        public readonly SymbolMap $symbols,         // existing reli symbol map
+        public readonly SymbolMap $symbols,         // existing phossil symbol map
         public readonly MemoryReader $reader,       // can reach outside the slot
         public readonly ReachableAddressSet $reachable,
     ) {}

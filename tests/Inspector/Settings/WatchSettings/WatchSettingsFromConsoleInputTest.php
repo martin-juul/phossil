@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\WatchSettings;
+namespace Phossil\Inspector\Settings\WatchSettings;
 
 use Mockery;
-use Reli\BaseTestCase;
-use Reli\Lib\Directory\AppDirectory;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Directory\AppDirectory;
 use Symfony\Component\Console\Input\InputInterface;
 
 class WatchSettingsFromConsoleInputTest extends BaseTestCase
@@ -187,7 +187,7 @@ class WatchSettingsFromConsoleInputTest extends BaseTestCase
 
     public function testImplicitMemoryDumpWhenNothingSpecified(): void
     {
-        // Backward-compat: `reli inspector:watch -p X --memory-usage=256M`
+        // Backward-compat: `phossil inspector:watch -p X --memory-usage=256M`
         // (no --action, no lifecycle) still falls back to memory-dump.
         $settings = (new WatchSettingsFromConsoleInput())
             ->createSettings($this->makeInput());

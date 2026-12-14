@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli;
+namespace Phossil;
 
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 class BaseTestCase extends MockeryTestCase
 {
-    private const TRACE_LOG_PATH = '/tmp/reli-test/reli-test-trace.log';
+    private const TRACE_LOG_PATH = '/tmp/phossil-test/phossil-test-trace.log';
 
     /**
      * Append a test lifecycle marker to a shared trace file so that when

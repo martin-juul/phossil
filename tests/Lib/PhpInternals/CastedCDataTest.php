@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals;
+namespace Phossil\Lib\PhpInternals;
 
 use FFI;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\Types\Zend\ZendClassEntryInfo;
-use Reli\Lib\PhpInternals\Types\Zend\ZendOpArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObjectsStore;
-use Reli\Lib\PhpInternals\Types\Zend\ZendRefcountedH;
-use Reli\Lib\PhpInternals\Types\Zend\ZendValue;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendClassEntryInfo;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendOpArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObjectsStore;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendRefcountedH;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendValue;
 
 class CastedCDataTest extends BaseTestCase
 {

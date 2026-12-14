@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,46 +11,46 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use Amp\CancelledException;
 use Amp\DeferredCancellation;
-use Reli\Inspector\Daemon\Dispatcher\DispatchTable;
-use Reli\Inspector\Daemon\Dispatcher\WorkerPool;
-use Reli\Inspector\Daemon\Reader\Context\PhpReaderContextCreator;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
-use Reli\Inspector\Output\TopLike\TopLikeFormatter;
-use Reli\Inspector\Output\TopLike\TopLikeFormatterFactory;
-use Reli\Inspector\RetryingLoopProvider;
-use Reli\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Inspector\TraceLoopProvider;
-use Reli\Lib\Console\EchoBackCanceller;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Inspector\Daemon\Dispatcher\DispatchTable;
+use Phossil\Inspector\Daemon\Dispatcher\WorkerPool;
+use Phossil\Inspector\Daemon\Reader\Context\PhpReaderContextCreator;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
+use Phossil\Inspector\Output\TopLike\TopLikeFormatter;
+use Phossil\Inspector\Output\TopLike\TopLikeFormatterFactory;
+use Phossil\Inspector\RetryingLoopProvider;
+use Phossil\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Inspector\TraceLoopProvider;
+use Phossil\Lib\Console\EchoBackCanceller;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 use Revolt\EventLoop;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 use function Amp\async;
 use function Amp\Future\await;
-use function Reli\Lib\Defer\defer;
+use function Phossil\Lib\Defer\defer;
 
-final class TopLikeCommand extends ReliCommand
+final class TopLikeCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

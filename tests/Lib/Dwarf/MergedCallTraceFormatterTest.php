@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Dwarf;
+namespace Phossil\Lib\Dwarf;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\MergedCallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
-use Reli\Lib\PhpProcessReader\CallTraceReader\NativeCallFrame;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\TraceFormatter\MergedCallTraceFormatter;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\MergedCallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\MergedCallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\NativeCallFrame;
 
 class MergedCallTraceFormatterTest extends BaseTestCase
 {
@@ -111,7 +111,7 @@ class MergedCallTraceFormatterTest extends BaseTestCase
 
     public function testFormatAnnotationLinesRoundTripThroughPhpSpyParser(): void
     {
-        // reli's own parser must treat the annotation lines as comments
+        // phossil's own parser must treat the annotation lines as comments
         // so merged-output streams remain re-parseable after annotations
         // are added.
         $trace = new MergedCallTrace(
@@ -125,7 +125,7 @@ class MergedCallTraceFormatterTest extends BaseTestCase
         fwrite($stream, $text);
         rewind($stream);
 
-        $parser = new \Reli\Converter\PhpSpyCompatibleParser();
+        $parser = new \Phossil\Converter\PhpSpyCompatibleParser();
         $parsed = iterator_to_array($parser->parseFile($stream));
         fclose($stream);
 

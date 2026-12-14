@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
 
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
 
 /**
  * The php_netstream_data_t abstract block backing a transport socket
- * stream (tcp/udp/unix/udg). Reli only declares the leading
+ * stream (tcp/udp/unix/udg). Phossil only declares the leading
  * php_socket_t field for FFI deref, but the registered range covers
  * the full allocation as found on a typical Linux x86_64 build
  * (168 bytes: socket/addrlen/sockaddr_storage/is_blocked/timeval/

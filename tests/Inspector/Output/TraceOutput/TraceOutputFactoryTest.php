@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceOutput;
+namespace Phossil\Inspector\Output\TraceOutput;
 
-use Reli\BaseTestCase;
-use Reli\Inspector\Output\TraceFormatter\CallTraceFormatter;
-use Reli\Inspector\Output\TraceFormatter\Templated\TraceFormatterFactory;
-use Reli\Inspector\Settings\OutputSettings\OutputSettings;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Output\TraceFormatter\CallTraceFormatter;
+use Phossil\Inspector\Output\TraceFormatter\Templated\TraceFormatterFactory;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettings;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 use Symfony\Component\Console\Output\StreamOutput;
 
 class TraceOutputFactoryTest extends BaseTestCase
@@ -103,7 +103,7 @@ class TraceOutputFactoryTest extends BaseTestCase
         $this->assertSame('formatted', fread($buffer, 4096));
     }
 
-    public function testFromSettingsCreatesRbtOutput()
+    public function testFromSettingsCreatesMagbandOutput()
     {
         $buffer = fopen('php://memory', 'r+');
         assert($buffer !== false);
@@ -111,8 +111,8 @@ class TraceOutputFactoryTest extends BaseTestCase
         $trace_formatter_factory = \Mockery::mock(TraceFormatterFactory::class);
         $trace_output_factory = new TraceOutputFactory($trace_formatter_factory, $buffer);
 
-        $output_settings = new OutputSettings('rbt');
-        $loop_settings = new \Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings(
+        $output_settings = new OutputSettings('magband');
+        $loop_settings = new \Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings(
             10_000_000,
             'q',
             10,
@@ -125,10 +125,10 @@ class TraceOutputFactoryTest extends BaseTestCase
             $loop_settings,
         );
 
-        $this->assertInstanceOf(BinaryTraceOutput::class, $trace_output);
+        $this->assertInstanceOf(MagbandOutput::class, $trace_output);
     }
 
-    public function testFromSettingsCreatesCompressedRbtOutput()
+    public function testFromSettingsCreatesCompressedMagbandOutput()
     {
         $buffer = fopen('php://memory', 'r+');
         assert($buffer !== false);
@@ -136,8 +136,8 @@ class TraceOutputFactoryTest extends BaseTestCase
         $trace_formatter_factory = \Mockery::mock(TraceFormatterFactory::class);
         $trace_output_factory = new TraceOutputFactory($trace_formatter_factory, $buffer);
 
-        $output_settings = new OutputSettings('rbt', rbt_compress: true);
-        $loop_settings = new \Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings(
+        $output_settings = new OutputSettings('magband', magband_compress: true);
+        $loop_settings = new \Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings(
             10_000_000,
             'q',
             10,
@@ -150,7 +150,7 @@ class TraceOutputFactoryTest extends BaseTestCase
             $loop_settings,
         );
 
-        $this->assertInstanceOf(BinaryTraceOutput::class, $trace_output);
+        $this->assertInstanceOf(MagbandOutput::class, $trace_output);
 
         // Write a trace and finish — should produce gzip in the buffer
         $test_trace = new CallTrace(

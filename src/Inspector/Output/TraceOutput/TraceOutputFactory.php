@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceOutput;
+namespace Phossil\Inspector\Output\TraceOutput;
 
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
-use Reli\Inspector\Output\OutputChannel\StreamOutputChannel;
-use Reli\Inspector\Output\TraceFormatter\Templated\TraceFormatterFactory;
-use Reli\Inspector\Settings\OutputSettings\OutputSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Converter\Magband\MagbandWriter;
+use Phossil\Inspector\Output\OutputChannel\StreamOutputChannel;
+use Phossil\Inspector\Output\TraceFormatter\Templated\TraceFormatterFactory;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
 use Symfony\Component\Console\Output\OutputInterface;
 
 final class TraceOutputFactory
@@ -36,29 +36,29 @@ final class TraceOutputFactory
     ): TraceOutput {
         $stream = $this->resolveStream($output_settings);
 
-        if ($output_settings->isBinaryTrace() || $output_settings->isBinaryTraceBundled()) {
+        if ($output_settings->isMagband() || $output_settings->isMagbandBundled()) {
             $sampling_period_us = $this->deriveSamplingPeriodUs($loop_settings);
-            if ($output_settings->rbt_compress) {
-                // Write to temp buffer; BinaryTraceOutput gzips on finish()
+            if ($output_settings->magband_compress) {
+                // Write to temp buffer; MagbandOutput gzips on finish()
                 $buffer = fopen('php://temp', 'r+');
                 assert($buffer !== false);
-                $writer = new BinaryTraceWriter(
+                $writer = new MagbandWriter(
                     $buffer,
                     $sampling_period_us,
-                    has_timestamps: $output_settings->hasRbtTimestamps(),
+                    has_timestamps: $output_settings->hasMagbandTimestamps(),
                 );
-                return new BinaryTraceOutput(
+                return new MagbandOutput(
                     $writer,
                     write_buffer: $buffer,
                     compress_to: $stream,
                 );
             }
-            $writer = new BinaryTraceWriter(
+            $writer = new MagbandWriter(
                 $stream,
                 $sampling_period_us,
-                has_timestamps: $output_settings->hasRbtTimestamps(),
+                has_timestamps: $output_settings->hasMagbandTimestamps(),
             );
-            return new BinaryTraceOutput($writer);
+            return new MagbandOutput($writer);
         }
 
         // Direct stream I/O bypasses Symfony Console's Unicode
@@ -88,7 +88,7 @@ final class TraceOutputFactory
     private function resolveStream(OutputSettings $output_settings)
     {
         if ($output_settings->output_path !== null) {
-            $mode = $output_settings->isBinaryTrace() || $output_settings->isBinaryTraceBundled()
+            $mode = $output_settings->isMagband() || $output_settings->isMagbandBundled()
                 ? 'wb'
                 : 'w';
             $stream = fopen($output_settings->output_path, $mode, false);

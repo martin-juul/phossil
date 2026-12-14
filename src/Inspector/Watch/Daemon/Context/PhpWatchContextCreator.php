@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Context;
+namespace Phossil\Inspector\Watch\Daemon\Context;
 
-use Reli\Inspector\Daemon\AutoContextRecovering;
-use Reli\Inspector\Watch\Daemon\Controller\PhpWatchController;
-use Reli\Inspector\Watch\Daemon\Controller\PhpWatchControllerInterface;
-use Reli\Inspector\Watch\Daemon\Controller\PhpWatchControllerProtocol;
-use Reli\Inspector\Watch\Daemon\Worker\PhpWatchEntryPoint;
-use Reli\Inspector\Watch\Daemon\Worker\PhpWatchWorkerProtocol;
-use Reli\Lib\Amphp\ContextCreatorInterface;
+use Phossil\Inspector\Daemon\AutoContextRecovering;
+use Phossil\Inspector\Watch\Daemon\Controller\PhpWatchController;
+use Phossil\Inspector\Watch\Daemon\Controller\PhpWatchControllerInterface;
+use Phossil\Inspector\Watch\Daemon\Controller\PhpWatchControllerProtocol;
+use Phossil\Inspector\Watch\Daemon\Worker\PhpWatchEntryPoint;
+use Phossil\Inspector\Watch\Daemon\Worker\PhpWatchWorkerProtocol;
+use Phossil\Lib\Amphp\ContextCreatorInterface;
 
 final class PhpWatchContextCreator
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Trigger;
+namespace Phossil\Inspector\Watch\Trigger;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 class TraceDepthTriggerTest extends TestCase
 {

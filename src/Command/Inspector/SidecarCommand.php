@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,30 +11,30 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\Settings\SidecarSettings\SidecarSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Sidecar\SidecarDumpHandler;
-use Reli\Inspector\Sidecar\SidecarServer;
-use Reli\Sidecar\Client\SocketPathResolver;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\Inspector\Watch\HeapStatsReader;
-use Reli\Inspector\Watch\RssReader;
-use Reli\Lib\Directory\AppDirectory;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\Settings\SidecarSettings\SidecarSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Sidecar\SidecarDumpHandler;
+use Phossil\Inspector\Sidecar\SidecarServer;
+use Phossil\Sidecar\Client\SocketPathResolver;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\Inspector\Watch\HeapStatsReader;
+use Phossil\Inspector\Watch\RssReader;
+use Phossil\Lib\Directory\AppDirectory;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class SidecarCommand extends ReliCommand
+final class SidecarCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile

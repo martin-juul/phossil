@@ -2,7 +2,7 @@
 
 **Status:** Draft
 **Target command:** `inspector:trace`
-**Depends on:** existing `VariableReader` (watch/peek-var), `BinaryTraceWriter` `SAMPLE_ANNOTATION` support
+**Depends on:** existing `VariableReader` (watch/peek-var), `MagbandWriter` `SAMPLE_ANNOTATION` support
 
 ## Goal
 
@@ -15,7 +15,7 @@ consistent across the three commands.
 - **phpspy output**: emit `varpeek`-style comment lines in the sample block
   (matching phpspy's `# key = value` convention, which the existing
   `PhpSpyCompatibleParser` already ignores as comments).
-- **rbt output**: emit `SAMPLE_ANNOTATION` events (event type `0x0B`) that are
+- **magband output**: emit `SAMPLE_ANNOTATION` events (event type `0x0B`) that are
   already part of the binary-trace format spec and writer.
 
 ## Motivation
@@ -51,7 +51,7 @@ Add one repeatable option to `inspector:trace`:
 ```
 
 The expression grammar is **exactly** what `inspector:peek-var --var` accepts
-(parsed by `Reli\Inspector\Watch\VariableSpec::parse()`):
+(parsed by `Phossil\Inspector\Watch\VariableSpec::parse()`):
 
 | Scope | Syntax |
 |---|---|
@@ -120,7 +120,7 @@ renders each `VariableValue` into a phpspy-safe string.
 
 phpspy's varpeek convention is `# <name> = <value>` as a comment line
 emitted inside the sample block (before the trailing blank separator).
-reli-prof's existing `PhpSpyCompatibleParser` already skips lines where the
+phossil's existing `PhpSpyCompatibleParser` already skips lines where the
 first token is `#` (see `PhpSpyCompatibleParser::parsePhpSpyCompatible()`,
 `src/Converter/PhpSpyCompatibleParser.php:47`), so this is safe for
 round-tripping through `converter:*` commands.
@@ -185,7 +185,7 @@ extended to iterate a new `$annotations` variable supplied alongside
 Same edit is applied to `phpspy_with_opcode.php`. Templates receiving a
 missing `$annotations` continue to work (the `?? []` makes it no-op).
 
-## Output: rbt binary format
+## Output: magband binary format
 
 The binary trace format already defines `SAMPLE_ANNOTATION` (`0x0B`):
 
@@ -195,7 +195,7 @@ Payload:
   [key_string_id: varint] [value_string_id: varint]  × count
 ```
 
-`BinaryTraceWriter::writeTrace()` already accepts
+`MagbandWriter::writeTrace()` already accepts
 `?array<string,string> $annotations` as its third argument and emits the
 event after the `SAMPLE` / `COMPACT_SAMPLE`. The annotation values are
 interned through the segment's `STRING_DEF` table, so repeated values
@@ -242,8 +242,8 @@ This is documented in the command's help text and the new section of
 - `src/Inspector/Output/TraceOutput/FormattedTraceOutput.php`
   — pass `$annotations` through to the formatter (formatter interface gets a
   matching extension).
-- `src/Inspector/Output/TraceOutput/BinaryTraceOutput.php`
-  — forward `$annotations` into `BinaryTraceWriter::writeTrace(...)`
+- `src/Inspector/Output/TraceOutput/MagbandOutput.php`
+  — forward `$annotations` into `MagbandWriter::writeTrace(...)`
   (the writer already supports this; we just plumb it).
 - `src/Inspector/Output/TraceFormatter/CallTraceFormatter.php`
   — extend: `format(CallTrace $call_trace, ?array $annotations = null): string;`
@@ -274,13 +274,13 @@ Same for `VariableValueFormatter` once extracted.
 - `tests/Converter/PhpSpyCompatibleParserTest.php` — add a case where a
   sample block contains both frames and `# k = v` lines, confirming the
   parser still yields the expected `ParsedCallTrace` (comments skipped).
-- `tests/Converter/BinaryTrace/BinaryTraceRoundTripTest.php` — extend: write
+- `tests/Converter/Magband/MagbandRoundTripTest.php` — extend: write
   a sample with annotations, read it back, assert
-  `BinaryTraceSample::$annotations` round-trips.
+  `MagbandSample::$annotations` round-trips.
 - `tests/Command/Inspector/GetTraceCommandTest.php` (or closest existing)
   — end-to-end: run `inspector:trace --trace-var='global::$x'` against a
   fixture process, assert the output contains the expected `# global::$x = ...`
-  line in phpspy mode and a `SAMPLE_ANNOTATION` event in rbt mode.
+  line in phpspy mode and a `SAMPLE_ANNOTATION` event in magband mode.
 
 ## Daemon mode
 
@@ -353,10 +353,10 @@ The daemon has three output modes (see `DaemonCommand::execute`,
 `src/Command/Inspector/DaemonCommand.php:90`). Each needs a slightly
 different plumbing for annotations:
 
-#### (a) Per-worker `rbt` (`-f rbt`) — simplest
+#### (a) Per-worker `magband` (`-f magband`) — simplest
 
-The worker writes directly to its own `worker_<pid>.rbt` file via
-`PhpReaderEntryPoint::writeBinaryTrace()`
+The worker writes directly to its own `worker_<pid>.magband` file via
+`PhpReaderEntryPoint::writeMagband()`
 (`src/Inspector/Daemon/Reader/Worker/PhpReaderEntryPoint.php:152`).
 We extend that call:
 
@@ -368,17 +368,17 @@ $this->binary_writer->writeTrace(
 );
 ```
 
-`BinaryTraceWriter::writeTrace()` already accepts `?array $annotations`
+`MagbandWriter::writeTrace()` already accepts `?array $annotations`
 and handles the RLE break case. **Zero IPC changes** — the annotations
 never leave the worker. This is the cleanest path and the one I'd ship
 first.
 
-#### (b) Bundled `rbt-bundled` (`-f rbt-bundled`) — writer extension
+#### (b) Bundled `magband-bundled` (`-f magband-bundled`) — writer extension
 
 Workers send `TraceMessage` to the controller; the controller's
 `writeBundledTrace()`
 (`src/Command/Inspector/DaemonCommand.php:282`) writes `PID_SAMPLE` events
-via `BinaryTraceWriter::writePidTrace()`.
+via `MagbandWriter::writePidTrace()`.
 
 Two changes:
 
@@ -386,10 +386,10 @@ Two changes:
    (`src/Inspector/Daemon/Reader/Protocol/Message/TraceMessage.php`) —
    add `public ?array $annotations = null;` (serializable over the
    existing AMPHP IPC channel).
-2. **`BinaryTraceWriter::writePidTrace()`**
-   (`src/Converter/BinaryTrace/BinaryTraceWriter.php:193`) — accept
+2. **`MagbandWriter::writePidTrace()`**
+   (`src/Converter/Magband/MagbandWriter.php:193`) — accept
    `?array $annotations = null` and emit `SAMPLE_ANNOTATION` right after
-   `writePidSample()`. The rbt spec explicitly allows `SAMPLE_ANNOTATION`
+   `writePidSample()`. The magband spec explicitly allows `SAMPLE_ANNOTATION`
    to follow `PID_SAMPLE` (see `docs/tracing/binary-trace-format.md`
    §SAMPLE_ANNOTATION). `writePidSample()` does not participate in the
    RLE / run-length path, so the annotation logic is a straight append —
@@ -441,13 +441,13 @@ mode adds:
   `TraceMessage`. Respect `--trace-var-every` and
   `--trace-var-on-function` exactly like the single-process command.
 - **`src/Inspector/Daemon/Reader/Worker/PhpReaderEntryPoint.php`** — in
-  the per-worker rbt branch (line 104 area), pass
-  `$message->annotations` through to `writeBinaryTrace()`; extend that
+  the per-worker magband branch (line 104 area), pass
+  `$message->annotations` through to `writeMagband()`; extend that
   helper to forward into `writeTrace()`.
 - **`src/Command/Inspector/DaemonCommand.php`** — in the worker-dispatch
   async loop, pass `$result->annotations` into `writeBundledTrace()` or
   `$trace_output->output()` depending on mode.
-- **`src/Converter/BinaryTrace/BinaryTraceWriter.php`** — extend
+- **`src/Converter/Magband/MagbandWriter.php`** — extend
   `writePidTrace()` signature and body to emit `SAMPLE_ANNOTATION`
   when annotations are present.
 - **DI wiring** — `VariableReader` already exists as a shared service; it
@@ -499,7 +499,7 @@ sample. The worker then proceeds to the next attach cycle.
 
 ## Follow-ups / out of scope
 
-- **Numeric annotations in rbt**: the current spec stores annotations as
+- **Numeric annotations in magband**: the current spec stores annotations as
   string pairs. If we later want to store ints natively, that's a
   `SAMPLE_ANNOTATION` v2 event addition (backward compatible via unknown-
   event skip).
@@ -534,7 +534,7 @@ sample. The worker then proceeds to the next attach cycle.
 ## References
 
 - phpspy varpeek format — upstream `phpspy` emits `# key = value` comment
-  lines inside each sample block; reli-prof's parser already treats any
+  lines inside each sample block; phossil's parser already treats any
   `#`-prefixed token as a comment (`src/Converter/PhpSpyCompatibleParser.php:47`).
 - `docs/tracing/binary-trace-format.md` §SAMPLE_ANNOTATION — authoritative definition
   of event `0x0B`.

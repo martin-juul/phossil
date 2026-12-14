@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,38 +11,38 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader;
 
 use PHPUnit\Framework\Attributes\DataProviderExternal;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\LinkMapLoader;
-use Reli\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\File\CatFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
-use Reli\Lib\PhpProcessReader\TsrmGlobalsResolver;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer\LocationTypeAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
-use Reli\Lib\PhpProcessReader\PhpSymbolReaderCreator;
-use Reli\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\LinkMapLoader;
+use Phossil\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\File\CatFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpTsrmLsCacheFinder;
+use Phossil\Lib\PhpProcessReader\TsrmGlobalsResolver;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\LocationTypeAnalyzer\LocationTypeAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionAnalyzer;
+use Phossil\Lib\PhpProcessReader\PhpSymbolReaderCreator;
+use Phossil\Lib\PhpProcessReader\PhpZendMemoryManagerChunkFinder;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\TargetPhpVmProvider;
 
 #[Group('target-version')]
 #[Group('pdo_mysql')]
@@ -101,14 +101,14 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
             $this->markTestSkipped('pdo_mysql test not supported on ZTS images');
         }
 
-        // Derive pdo_mysql image name: reli-test-php-mysql:7.4, reli-test-php-mysql:8.4, etc.
+        // Derive pdo_mysql image name: phossil-test-php-mysql:7.4, phossil-test-php-mysql:8.4, etc.
         // The version tag is extracted from the base image (e.g. "php:8.4-cli" -> "8.4")
         preg_match('/php:(\d+\.\d+)/', $base_docker_image_name, $m);
         $php_minor = $m[1] ?? '';
         if ($php_minor === '') {
             $this->markTestSkipped("Cannot determine PHP minor version from $base_docker_image_name");
         }
-        $docker_image_name = "reli-test-php-mysql:$php_minor";
+        $docker_image_name = "phossil-test-php-mysql:$php_minor";
 
         // Check if the pre-built image exists; if not, build it on-the-fly
         exec("docker image inspect $docker_image_name 2>/dev/null", $inspect_output, $inspect_exit);
@@ -128,19 +128,19 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
         }
 
         // Create Docker network
-        $this->docker_network = 'reli-test-mysql-' . uniqid();
+        $this->docker_network = 'phossil-test-mysql-' . uniqid();
         exec("docker network create {$this->docker_network} 2>&1", $output, $exit_code);
         if ($exit_code !== 0) {
             $this->markTestSkipped('Cannot create Docker network');
         }
 
         // Start MySQL container
-        $mysql_password = 'reli_test_pass';
-        $mysql_name = 'reli-mysql-' . uniqid();
+        $mysql_password = 'phossil_test_pass';
+        $mysql_name = 'phossil-mysql-' . uniqid();
         $cmd = sprintf(
             'docker run -d --network %s --name %s '
             . '-e MYSQL_ROOT_PASSWORD=%s '
-            . '-e MYSQL_DATABASE=reli_test '
+            . '-e MYSQL_DATABASE=phossil_test '
             . 'mysql:8.0 '
             . '--default-authentication-plugin=mysql_native_password 2>&1',
             escapeshellarg($this->docker_network),
@@ -184,7 +184,7 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
         $target_script = <<<CODE
             <?php
             \$db = new PDO(
-                'mysql:host={$mysql_ip};dbname=reli_test',
+                'mysql:host={$mysql_ip};dbname=phossil_test',
                 'root',
                 '{$mysql_password}',
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
@@ -201,9 +201,9 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
             CODE;
 
         // Run PHP in the same Docker network
-        $tmp_file = tempnam('/tmp/reli-test', 'reli-mysql-test');
-        $pid_writer = tempnam('/tmp/reli-test', 'reli-mysql-test-pw');
-        $pid_file = tempnam('/tmp/reli-test', 'reli-mysql-test-pid');
+        $tmp_file = tempnam('/tmp/phossil-test', 'phossil-mysql-test');
+        $pid_writer = tempnam('/tmp/phossil-test', 'phossil-mysql-test-pw');
+        $pid_file = tempnam('/tmp/phossil-test', 'phossil-mysql-test-pid');
         chmod($tmp_file, 0777);
         chmod($pid_writer, 0777);
         chmod($pid_file, 0777);
@@ -226,7 +226,7 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
             "-v$tmp_file:/source:rw",
             "-v$pid_writer:/pid-writer:rw",
             "-v$pid_file:/target-pid:rw",
-            "-v/tmp/reli-test:/tmp/reli-test:rw",
+            "-v/tmp/phossil-test:/tmp/phossil-test:rw",
             $docker_image_name,
             'php', '-dauto_prepend_file=/pid-writer', '/source',
         ];
@@ -277,7 +277,7 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
                 new LinkMapLoader($memory_reader, $integer_reader),
                 new ContainerAwarePathResolver(),
                 $binary_analysis_cache = new BinaryAnalysisCache(
-                    sys_get_temp_dir() . '/reli-test-' . uniqid()
+                    sys_get_temp_dir() . '/phossil-test-' . uniqid()
                 ),
             ),
             $process_memory_map_creator = ProcessMemoryMapCreator::create(),
@@ -342,9 +342,9 @@ class PdoMysqlMemoryCollectionIntegrationTest extends BaseTestCase
             new BinaryAnalysisCache(sys_get_temp_dir()),
             new ContainerAwarePathResolver(),
         );
-        $tmp_path = tempnam(sys_get_temp_dir(), 'reli_test_mysql_') . '.sqlite3';
-        $driver = new \Reli\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver($tmp_path);
-        $pdo_output = new \Reli\Inspector\Output\MemoryOutput\PdoMemoryOutput($driver);
+        $tmp_path = tempnam(sys_get_temp_dir(), 'phossil_test_mysql_') . '.sqlite3';
+        $driver = new \Phossil\Inspector\Output\MemoryOutput\PdoDriver\SqliteDriver($tmp_path);
+        $pdo_output = new \Phossil\Inspector\Output\MemoryOutput\PdoMemoryOutput($driver);
         [$sink, $run_id, $db] = $pdo_output->createStreamingSink();
 
         $collected_memories = $memory_locations_collector->collectAll(

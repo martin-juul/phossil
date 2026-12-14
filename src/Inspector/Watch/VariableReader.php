@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,26 +11,26 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
-use Reli\Lib\PhpInternals\Types\Zend\ZendClassEntry;
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendFunction;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\PhpInternals\VersionedPointedTypeResolver;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\Pointer;
-use Reli\Lib\Process\Pointer\RemoteProcessDereferencer;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCastedTypeProvider;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendClassEntry;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecutorGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendFunction;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpInternals\VersionedPointedTypeResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\Process\Pointer\RemoteProcessDereferencer;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 /**
  * Reads PHP variable values from a target process.
@@ -343,7 +343,7 @@ final class VariableReader implements VariableReaderInterface
      * Check if an execute_data frame matches the given function name.
      */
     private function frameMatchesFunction(
-        \Reli\Lib\PhpInternals\Types\Zend\ZendExecuteData $execute_data,
+        \Phossil\Lib\PhpInternals\Types\Zend\ZendExecuteData $execute_data,
         Dereferencer $dereferencer,
         ZendTypeReader $zend_type_reader,
         string $function_name,
@@ -414,7 +414,7 @@ final class VariableReader implements VariableReaderInterface
         $map_ptr_base = 0;
         if ($cg_address > 0) {
             $cg_pointer = new Pointer(
-                \Reli\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals::class,
+                \Phossil\Lib\PhpInternals\Types\Zend\ZendCompilerGlobals::class,
                 $cg_address,
                 $zend_type_reader->sizeOf('zend_compiler_globals'),
             );
@@ -557,7 +557,7 @@ final class VariableReader implements VariableReaderInterface
      */
     private static function buildMangledPropertyName(
         string $simple_name,
-        \Reli\Lib\PhpInternals\Types\Zend\ZendPropertyInfo $property_info,
+        \Phossil\Lib\PhpInternals\Types\Zend\ZendPropertyInfo $property_info,
         Dereferencer $dereferencer,
         bool $php74_or_later,
     ): string {
@@ -960,7 +960,7 @@ final class VariableReader implements VariableReaderInterface
             $table_size = $property_count
                 * $zend_type_reader->sizeOf(Zval::getCTypeName());
             $properties_table_pointer = new Pointer(
-                \Reli\Lib\PhpInternals\Types\Zend\ZvalArray::class,
+                \Phossil\Lib\PhpInternals\Types\Zend\ZvalArray::class,
                 $obj->getPointer()->address + $table_offset,
                 $table_size,
             );
@@ -972,9 +972,9 @@ final class VariableReader implements VariableReaderInterface
             $info_iter = $ce->properties_info->getItemIterator($dereferencer);
             foreach ($info_iter as $simple_name => $info_zval) {
                 $info_pointer = $info_zval->value->getAsPointer(
-                    \Reli\Lib\PhpInternals\Types\Zend\ZendPropertyInfo::class,
+                    \Phossil\Lib\PhpInternals\Types\Zend\ZendPropertyInfo::class,
                     $zend_type_reader->sizeOf(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendPropertyInfo::getCTypeName()
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendPropertyInfo::getCTypeName()
                     ),
                 );
                 $property_info = $dereferencer->deref($info_pointer);
@@ -1167,7 +1167,7 @@ final class VariableReader implements VariableReaderInterface
             } else {
                 // PHP 7.4-8.1: direct double pointer, deref once
                 $ptr_to_ht = new Pointer(
-                    \Reli\Lib\PhpInternals\Types\C\RawInt64::class,
+                    \Phossil\Lib\PhpInternals\Types\C\RawInt64::class,
                     $map_ptr_raw,
                     8,
                 );

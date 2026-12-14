@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpInternals\Types\Zend;
+namespace Phossil\Lib\PhpInternals\Types\Zend;
 
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\Process\Pointer\CDataDereferencable;
-use Reli\Lib\Process\Pointer\Dereferencer;
-use Reli\Lib\Process\Pointer\FieldReader;
-use Reli\Lib\Process\Pointer\LazyDereferencable;
-use Reli\Lib\Process\Pointer\PointedTypeResolver;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\Process\Pointer\CDataDereferencable;
+use Phossil\Lib\Process\Pointer\Dereferencer;
+use Phossil\Lib\Process\Pointer\FieldReader;
+use Phossil\Lib\Process\Pointer\LazyDereferencable;
+use Phossil\Lib\Process\Pointer\PointedTypeResolver;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /** @psalm-consistent-constructor */
 final class ZendMmHeap implements LazyDereferencable, CDataDereferencable
@@ -237,7 +237,7 @@ final class ZendMmHeap implements LazyDereferencable, CDataDereferencable
      * Returns an empty array if no eager CData is attached.
      *
      * The FFI Psalm stub for `zend_mm_heap` does not declare `free_slot`
-     * (the project's stubs cover only the reli-touched fields), so the
+     * (the project's stubs cover only the phossil-touched fields), so the
      * field-fetch + array-access here are necessarily mixed; suppress
      * narrowly rather than fattening the stub for one read site.
      *

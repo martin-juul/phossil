@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command;
+namespace Phossil\Command;
 
 use GlobIterator;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Enforces that every registered Reli command extends ReliCommand and
+ * Enforces that every registered Phossil command extends PhossilCommand and
  * classifies itself via getDockerProfile(). The abstract method on
- * ReliCommand already produces a class-load fatal for concrete
+ * PhossilCommand already produces a class-load fatal for concrete
  * subclasses that forget to implement it; this test catches the other
  * mode — a new command that extends Symfony's Command directly and
  * therefore sidesteps classification entirely.
@@ -43,11 +43,11 @@ class DockerProfileCoverageTest extends TestCase
      * @param class-string $commandClass
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('allCommandClasses')]
-    public function testCommandExtendsReliCommand(string $commandClass): void
+    public function testCommandExtendsPhossilCommand(string $commandClass): void
     {
         $this->assertTrue(
-            is_subclass_of($commandClass, ReliCommand::class),
-            "{$commandClass} must extend Reli\\Command\\ReliCommand"
+            is_subclass_of($commandClass, PhossilCommand::class),
+            "{$commandClass} must extend Phossil\\Command\\PhossilCommand"
             . " so that getDockerProfile() classification is enforced."
         );
     }
@@ -59,10 +59,10 @@ class DockerProfileCoverageTest extends TestCase
     public function testCommandClassificationIsAKnownDockerProfile(string $commandClass): void
     {
         $this->assertTrue(
-            is_subclass_of($commandClass, ReliCommand::class),
-            "{$commandClass} must extend ReliCommand (see other test)."
+            is_subclass_of($commandClass, PhossilCommand::class),
+            "{$commandClass} must extend PhossilCommand (see other test)."
         );
-        /** @var class-string<ReliCommand> $commandClass */
+        /** @var class-string<PhossilCommand> $commandClass */
         $profile = $commandClass::getDockerProfile();
         $this->assertContains(
             $profile,

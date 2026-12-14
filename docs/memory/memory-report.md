@@ -13,12 +13,12 @@ the same file with SQL tools.
 
 ```bash
 # .rmem (recommended)
-sudo ./reli inspector:memory -p <pid> -f rmem -o snapshot.rmem
-./reli inspector:memory:report snapshot.rmem
+sudo ./phossil inspector:memory -p <pid> -f rmem -o snapshot.rmem
+./phossil inspector:memory:report snapshot.rmem
 
 # SQLite (works identically here; useful if you also want SQL access)
-sudo ./reli inspector:memory -p <pid> -f sqlite3 -o snapshot.db
-./reli inspector:memory:report snapshot.db
+sudo ./phossil inspector:memory -p <pid> -f sqlite3 -o snapshot.db
+./phossil inspector:memory:report snapshot.db
 ```
 
 ### Inline with live capture
@@ -26,7 +26,7 @@ sudo ./reli inspector:memory -p <pid> -f sqlite3 -o snapshot.db
 Generate the report directly from a live process (captures internally):
 
 ```bash
-sudo ./reli inspector:memory -p <pid> -f report
+sudo ./phossil inspector:memory -p <pid> -f report
 ```
 
 ## Output Formats
@@ -34,16 +34,16 @@ sudo ./reli inspector:memory -p <pid> -f report
 ### Human-readable text (`report`)
 
 ```bash
-./reli inspector:memory:report snapshot.rmem
+./phossil inspector:memory:report snapshot.rmem
 # or
-sudo ./reli inspector:memory -p <pid> -f report
+sudo ./phossil inspector:memory -p <pid> -f report
 ```
 
 Example output:
 
 ```
 ======================================================================
- reli-prof Memory Analysis Report
+ phossil Memory Analysis Report
 ======================================================================
 
 === Overview ===
@@ -138,9 +138,9 @@ Example output:
 For programmatic consumption or AI-assisted analysis:
 
 ```bash
-./reli inspector:memory:report snapshot.rmem -f report-json
+./phossil inspector:memory:report snapshot.rmem -f report-json
 # or
-sudo ./reli inspector:memory -p <pid> -f report-json
+sudo ./phossil inspector:memory -p <pid> -f report-json
 ```
 
 Each finding includes machine-readable fields:
@@ -216,9 +216,9 @@ The perf-tuning flags below the basics matter when reports either OOM or run slo
 Generate a report directly from a live process:
 
 ```bash
-sudo ./reli inspector:memory -p <pid> -f report         # text
-sudo ./reli inspector:memory -p <pid> -f report-json    # JSON
-sudo ./reli inspector:memory -p <pid> -f report -o report.txt  # to file
+sudo ./phossil inspector:memory -p <pid> -f report         # text
+sudo ./phossil inspector:memory -p <pid> -f report-json    # JSON
+sudo ./phossil inspector:memory -p <pid> -f report -o report.txt  # to file
 ```
 
 ## Finding Types
@@ -368,26 +368,26 @@ The `inspector:memory:compare` command diffs two memory snapshot files
 
 ```bash
 # Capture baseline (.rmem is the fastest format and is what every analyser reads natively)
-sudo ./reli inspector:memory -p <pid> -f rmem -o before.rmem
+sudo ./phossil inspector:memory -p <pid> -f rmem -o before.rmem
 
 # ... deploy code change, trigger workload, etc.
 
 # Capture target
-sudo ./reli inspector:memory -p <pid> -f rmem -o after.rmem
+sudo ./phossil inspector:memory -p <pid> -f rmem -o after.rmem
 
 # Compare two files
-./reli inspector:memory:compare before.rmem after.rmem
+./phossil inspector:memory:compare before.rmem after.rmem
 
 # Compare run IDs within the same file (SQLite only — multi-run support
 # requires the relational schema)
-./reli inspector:memory:compare snapshot.db --run-id-baseline 1 --run-id-target 2
+./phossil inspector:memory:compare snapshot.db --run-id-baseline 1 --run-id-target 2
 ```
 
 ### Example Output
 
 ```
 ==============================================================================
- reli-prof Memory Comparison Report
+ phossil Memory Comparison Report
 ==============================================================================
 
   Baseline: 2026-04-01 10:00:00
@@ -464,7 +464,7 @@ Options:
 ### JSON Output
 
 ```bash
-./reli inspector:memory:compare before.rmem after.rmem -f report-json -o diff.json
+./phossil inspector:memory:compare before.rmem after.rmem -f report-json -o diff.json
 ```
 
 ```json
@@ -500,7 +500,7 @@ Use `--threshold` to suppress small changes (useful for noisy environments):
 
 ```bash
 # Only show changes >= 5%
-./reli inspector:memory:compare before.rmem after.rmem --threshold 5
+./phossil inspector:memory:compare before.rmem after.rmem --threshold 5
 ```
 
 This filters summary metric deltas, type breakdown deltas, and class memory changes below the given percentage.

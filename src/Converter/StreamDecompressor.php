@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter;
+namespace Phossil\Converter;
 
-use Reli\Converter\BinaryTrace\BinaryTraceException;
+use Phossil\Converter\Magband\MagbandException;
 
 /**
  * Transparent gzip decompression for input streams.
@@ -56,7 +56,7 @@ final class StreamDecompressor
 
         // Not gzip — prepend peeked bytes into a small buffer,
         // then copy only the remaining stream data.
-        // This is needed because most readers (BinaryTraceReader,
+        // This is needed because most readers (MagbandReader,
         // PhpSpyCompatibleParser) need seekable streams anyway.
         // But we avoid the full-copy by letting TraceInputReader
         // handle the peek+stream directly.
@@ -71,9 +71,9 @@ final class StreamDecompressor
      */
     private static function decompressConcatenatedGzip(string $peeked, $stream)
     {
-        $tmp = tempnam(sys_get_temp_dir(), 'reli_gz_');
+        $tmp = tempnam(sys_get_temp_dir(), 'phossil_gz_');
         if ($tmp === false) {
-            throw new BinaryTraceException(
+            throw new MagbandException(
                 'Failed to create temp file for gzip decompression'
             );
         }
@@ -93,7 +93,7 @@ final class StreamDecompressor
         $gz = gzopen($tmp, 'rb');
         if ($gz === false) {
             unlink($tmp);
-            throw new BinaryTraceException('Failed to decompress gzip input');
+            throw new MagbandException('Failed to decompress gzip input');
         }
 
         $out = fopen('php://temp', 'r+');
@@ -110,7 +110,7 @@ final class StreamDecompressor
 
         if (ftell($out) === 0) {
             fclose($out);
-            throw new BinaryTraceException('Failed to decompress gzip input');
+            throw new MagbandException('Failed to decompress gzip input');
         }
 
         rewind($out);

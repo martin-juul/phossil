@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Loop\LoopMiddleware;
+namespace Phossil\Lib\Loop\LoopMiddleware;
 
-use Reli\Lib\Loop\LoopMiddlewareInterface;
+use Phossil\Lib\Loop\LoopMiddlewareInterface;
 
 /**
  * Returns false from the loop on SIGINT / SIGTERM so callers can run their
- * usual end-of-loop finalization (e.g. BinaryTraceOutput::finish() to flush
+ * usual end-of-loop finalization (e.g. MagbandOutput::finish() to flush
  * the run-length-encoded sample buffer and write CHECKPOINT + SEGMENT_END).
  *
  * Without this, Ctrl-C / `kill <pid>` exits PHP before destructors run and
- * the .rbt file is left as just header + definitions with zero samples on
+ * the .magband file is left as just header + definitions with zero samples on
  * disk.
  */
 final class SignalCancelMiddleware implements LoopMiddlewareInterface

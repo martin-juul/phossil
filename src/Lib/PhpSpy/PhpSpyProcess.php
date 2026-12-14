@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpSpy;
+namespace Phossil\Lib\PhpSpy;
 
-use Reli\Inspector\Settings\PhpSpySettings\PhpSpySettings;
+use Phossil\Inspector\Settings\PhpSpySettings\PhpSpySettings;
 
 final class PhpSpyProcess
 {
@@ -43,7 +43,7 @@ final class PhpSpyProcess
         int $depth,
         PhpSpySettings $settings,
     ): array {
-        // phpspy uses -1 for unlimited depth; reli uses PHP_INT_MAX
+        // phpspy uses -1 for unlimited depth; phossil uses PHP_INT_MAX
         $phpspy_depth = ($depth >= PHP_INT_MAX) ? -1 : $depth;
         $args = [
             '-p', (string)$pid,

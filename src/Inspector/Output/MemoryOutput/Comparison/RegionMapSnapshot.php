@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 /**
  * Decode the JSON-serialised `region_map` summary entry written by
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionMap::toSummaryArray}.
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionMap::toSummaryArray}.
  *
  * Companion to {@see BinHistogramSnapshot} — the comparison data
  * providers JSON-encode non-scalar summary values, so a typed

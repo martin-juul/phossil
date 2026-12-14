@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\File\PathResolver\MappedPathResolver;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryAddressNotInDumpException;
+use Phossil\Lib\File\PathResolver\MappedPathResolver;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryAddressNotInDumpException;
 
 class DumpFileMemoryReaderTest extends TestCase
 {
@@ -27,7 +27,7 @@ class DumpFileMemoryReaderTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmp_file = tempnam(sys_get_temp_dir(), 'reli_dfmr_');
+        $this->tmp_file = tempnam(sys_get_temp_dir(), 'phossil_dfmr_');
         if ($this->tmp_file === false) {
             $this->fail('failed to create temp file');
         }
@@ -65,7 +65,7 @@ class DumpFileMemoryReaderTest extends TestCase
         // in the dump file.
         $fp = fopen($this->tmp_file, 'rb') ?: $this->fail('open failed');
         $magic = fread($fp, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
         // format version (4) + php_version (4 len + body) + pid (8) +
         // eg (8) + cg (8) + rss_bytes (8, v2) +
         // module_globals_count (4, v3; entries follow if non-zero) +
@@ -269,7 +269,7 @@ class DumpFileMemoryReaderTest extends TestCase
         $this->assertTrue(
             is_subclass_of(
                 MemoryAddressNotInDumpException::class,
-                \Reli\Lib\Process\MemoryReader\MemoryReaderException::class,
+                \Phossil\Lib\Process\MemoryReader\MemoryReaderException::class,
             ),
         );
     }

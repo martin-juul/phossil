@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
 
 /**
  * Detect HashTable Bucket headers (32 B slots).
@@ -137,7 +137,7 @@ final class BucketDetector implements ShapeDetector
         // (V70 → V85). Bytes ≥ 11 differ per PHP version (e.g. PHP 8.x
         // has IS_INDIRECT=12 / IS_PTR=13 / IS_ALIAS_PTR=14, while
         // V73/V74 have IS_INDIRECT=13 / IS_PTR=14 / IS_ALIAS_PTR=15)
-        // — see {@see \Reli\Lib\PhpInternals\Types\Zend\V73\ZvalU1}
+        // — see {@see \Phossil\Lib\PhpInternals\Types\Zend\V73\ZvalU1}
         // and friends. Without a PHP-version-aware DetectorContext we
         // can't pick the right label, so labels for 11+ stay as the
         // raw `zval_type=N` digit. Misnaming an internal type is worse

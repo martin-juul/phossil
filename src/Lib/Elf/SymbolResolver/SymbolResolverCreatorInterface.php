@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\SymbolResolver;
+namespace Phossil\Lib\Elf\SymbolResolver;
 
-use Reli\Lib\Elf\Parser\ElfParserException;
-use Reli\Lib\Process\MemoryMap\ProcessModuleMemoryMapInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Elf\Parser\ElfParserException;
+use Phossil\Lib\Process\MemoryMap\ProcessModuleMemoryMapInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 interface SymbolResolverCreatorInterface
 {

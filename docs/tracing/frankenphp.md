@@ -4,7 +4,7 @@
 (Go) web server. A FrankenPHP process is a single OS process with
 many threads: Caddy's Go runtime threads (the majority) plus a
 handful of PHP worker threads that actually host the Zend VM.
-reli can profile FrankenPHP, but three things differ from a vanilla
+phossil can profile FrankenPHP, but three things differ from a vanilla
 `php` target:
 
 1. PHP is loaded as `libphp.so`, not as the main binary.
@@ -34,12 +34,12 @@ discovers FrankenPHP workers automatically and skips Caddy / Go
 runtime threads:
 
 ```bash
-sudo php ./reli inspector:daemon \
+sudo php ./phossil inspector:daemon \
     -P frankenphp \
     --target-thread-regex='^php-[0-9a-f]+$' \
     --php-regex='.*/libphp\.so$' \
     --libpthread-regex='.*/libc\.so.*' \
-    -f rbt -o ./traces/
+    -f magband -o ./traces/
 ```
 
 The same flags work with `inspector:top` for a live view and with
@@ -59,7 +59,7 @@ ps -L -p "$(pgrep -o frankenphp)" -o tid,comm |
 #   12345 php-1abc34de
 #   12346 php-2bcd45ef
 
-sudo php ./reli inspector:trace -p 12345 \
+sudo php ./phossil inspector:trace -p 12345 \
     --php-regex='.*/libphp\.so$' \
     --libpthread-regex='.*/libc\.so.*'
 ```
@@ -70,14 +70,14 @@ A few realities on FrankenPHP that the snippet above is built around:
   bootstrap thread: FrankenPHP's `php_main` initialises the TSRM
   subsystem itself but never calls `ts_resource(0)` for the
   bootstrap thread, and `php-main` does not service requests
-  that would populate TSRM later. The exact error reli prints
+  that would populate TSRM later. The exact error phossil prints
   depends on the FrankenPHP / PHP build:
   - On current builds (verified against `dunglas/frankenphp:latest`
     PHP 8.5 and `dunglas/frankenphp:php8.3` as of 2026-04), the
     brute-force TLS scan returns nothing and the call fails at
     TSRM resolution with `_tsrm_ls_cache slot is uninitialized
     -- typical of an idle FrankenPHP worker`.
-  - On older builds where reli's scan happened to land on a
+  - On older builds where phossil's scan happened to land on a
     neighbouring thread's TLS pattern, the call progressed past
     TSRM and failed downstream with `failed to find ZendMM main
     chunk` instead.
@@ -94,7 +94,7 @@ A few realities on FrankenPHP that the snippet above is built around:
   IO-constrained environments may take a few seconds. Either way,
   don't time the very first run out aggressively.
 - **Some hex-named workers fail brute-forcing on first attach.**
-  Before the per-binary TLS-offset cache exists, reli locates
+  Before the per-binary TLS-offset cache exists, phossil locates
   `_tsrm_ls_cache` by scanning the target's TLS block for a
   recognisable pattern. On a worker that has not yet served a
   request that scan can come up empty, and the call dies with:
@@ -136,7 +136,7 @@ the worker up front.
 ## Thread filtering
 
 FrankenPHP names its PHP worker threads via `prctl(PR_SET_NAME)`
-as `php-<hex-index>` (`php-0`, `php-1`, `php-1a`, …). reli reads
+as `php-<hex-index>` (`php-0`, `php-1`, `php-1a`, …). phossil reads
 `/proc/<tid>/comm` and, when `--target-thread-regex` is set, only
 considers matching TIDs as trace targets.
 
@@ -160,7 +160,7 @@ parent PID. Use the hex-only filter to skip `php-main` (see the
 for why):
 
 ```bash
-sudo php ./reli inspector:memory:dump -p "$(
+sudo php ./phossil inspector:memory:dump -p "$(
     ps -L -p "$(pgrep -o frankenphp)" -o tid=,comm= |
         awk '$2 ~ /^php-[0-9a-f]+$/ {print $1; exit}'
 )" \
@@ -195,7 +195,7 @@ requests in a `frankenphp_handle_request()` loop. That loop stays
 on the PHP call stack between requests, so
 `executor_globals.current_execute_data` is never zero and the
 worker's request heap is mapped for the worker's whole lifetime.
-For reli that means:
+For phossil that means:
 
 - `inspector:memory:dump` succeeds against an idle worker-mode
   worker the same way it succeeds against one mid-request, with
@@ -204,7 +204,7 @@ For reli that means:
   short 2-frame `frankenphp_handle_request` / `<main>` stack;
   the same TID mid-request shows the full handler stack on top.
 
-This is reli's happy path on FrankenPHP — being able to introspect
+This is phossil's happy path on FrankenPHP — being able to introspect
 a worker that has been serving traffic for a long time, without
 having to coordinate with request timing or restart it, is what
 the memory tooling is for. Symfony Runtime, Laravel Octane on
@@ -242,12 +242,12 @@ mode timing issue the same way worker mode does.
 
 `inspector:daemon` works against regular-mode FrankenPHP, but only
 the moments when a worker is actually executing PHP produce samples.
-Between requests there are no PHP frames to record and reli emits
-nothing for those ticks — rbt and template output contain only real
+Between requests there are no PHP frames to record and phossil emits
+nothing for those ticks — magband and template output contain only real
 frames. Idle intervals therefore appear as gaps in the sample stream,
 not as zero-frame samples; if you need to attribute that gap to
-"worker was idle" vs "reli was reattaching", enable
-`--rbt-timestamps=delta` and cross-reference the timestamps with your
+"worker was idle" vs "phossil was reattaching", enable
+`--magband-timestamps=delta` and cross-reference the timestamps with your
 access logs / APM. Worker mode keeps the worker on the PHP call
 stack continuously and so produces a dense, gap-free sample stream
 without any of this.
@@ -272,7 +272,7 @@ TID has its own permanent reader.
   pass), but a long-running `inspector:trace -p <worker-tid>`
   will fail once that TID exits. Prefer daemon mode for long
   sessions.
-- **Target PHP must be 8.x ZTS.** FrankenPHP requires ZTS; reli's
+- **Target PHP must be 8.x ZTS.** FrankenPHP requires ZTS; phossil's
   ZTS TLS resolution is covered by
   [internals/binary-analysis-cache.md](../internals/binary-analysis-cache.md).
 

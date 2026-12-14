@@ -34,10 +34,10 @@ are common in sandboxed CI-like environments.
 
 ```bash
 # Run all integration tests for a specific PHP target
-RELI_TEST_PHP_TARGETS=v73_zts php vendor/bin/phpunit --group target-version
+PHOSSIL_TEST_PHP_TARGETS=v73_zts php vendor/bin/phpunit --group target-version
 
 # Run a specific test class
-RELI_TEST_PHP_TARGETS=v74 php vendor/bin/phpunit --filter 'MemoryCompareCommandIntegrationTest'
+PHOSSIL_TEST_PHP_TARGETS=v74 php vendor/bin/phpunit --filter 'MemoryCompareCommandIntegrationTest'
 ```
 
 ### Sandbox-only ptrace failures
@@ -48,79 +48,79 @@ seccomp/yama restriction in the sandbox container — the test is green on
 `0.12.x` upstream. Don't chase it as a regression. `strace -e ptrace` on the
 phpunit run will show the EPERM if you're unsure.
 
-## Profiling reli (dogfooding)
+## Profiling phossil (dogfooding)
 
-reli is itself a PHP process, so you can profile it with another reli. Useful
-when you suspect a hot path inside reli's own code.
+phossil is itself a PHP process, so you can profile it with another phossil. Useful
+when you suspect a hot path inside phossil's own code.
 
 ### Standard recipe
 
 ```bash
-# Inner reli runs against the real target; bigger sample interval (1 ms here)
-# keeps the rbt manageable.
-php ./reli inspector:trace -p "$TARGET_TID" \
+# Inner phossil runs against the real target; bigger sample interval (1 ms here)
+# keeps the magband manageable.
+php ./phossil inspector:trace -p "$TARGET_TID" \
     --php-regex='.*/libphp\.so$' \
     --libpthread-regex='.*/libc\.so.*' \
     > /tmp/inner.out 2>&1 &
 INNER=$!
 
-# Outer reli profiles the inner and writes a binary trace.
-php ./reli inspector:trace -p "$INNER" \
-    -F rbt -o /tmp/profile.rbt \
+# Outer phossil profiles the inner and writes a binary trace.
+php ./phossil inspector:trace -p "$INNER" \
+    -F magband -o /tmp/profile.magband \
     -s 1000000 \
     > /dev/null 2>&1 &
 OUTER=$!
 
-# Wait for inner to do its thing, then INT both. Send INT, not KILL — the rbt
+# Wait for inner to do its thing, then INT both. Send INT, not KILL — the magband
 # is finalised on graceful shutdown only; SIGKILL leaves the file empty or
-# truncated and `rbt:analyze` will bail with "Unexpected end of stream while
+# truncated and `magband:analyze` will bail with "Unexpected end of stream while
 # decoding varint".
 sleep 5
 kill -INT $OUTER $INNER
 wait
 ```
 
-Variant: profile reli **from the very first PHP frame** (catches startup +
-autoload too) by letting the outer reli launch the inner as a child:
+Variant: profile phossil **from the very first PHP frame** (catches startup +
+autoload too) by letting the outer phossil launch the inner as a child:
 
 ```bash
-php ./reli inspector:trace \
-    -F rbt -o /tmp/profile.rbt -s 100000 \
+php ./phossil inspector:trace \
+    -F magband -o /tmp/profile.magband -s 100000 \
     -E /tmp/inner.err -O /tmp/inner.out \
-    -- php ./reli inspector:trace -p "$TARGET_TID" \
+    -- php ./phossil inspector:trace -p "$TARGET_TID" \
         --php-regex='.*/libphp\.so$' --libpthread-regex='.*/libc\.so.*'
 ```
 
-### Analyzing the rbt
+### Analyzing the magband
 
-Use `rbt:analyze`, not `converter:folded` + ad-hoc `awk`. The folded format
+Use `magband:analyze`, not `converter:folded` + ad-hoc `awk`. The folded format
 collapses identical stacks into a single line with a count column at the end,
-so `wc -l` and `sort | uniq -c` both undercount samples. `rbt:analyze` does the
+so `wc -l` and `sort | uniq -c` both undercount samples. `magband:analyze` does the
 right summation and surfaces self-time / total-time / callers / callees in one
 shot:
 
 ```bash
 # Reads from stdin
-php ./reli rbt:analyze --top=15 --no-line --crop=140 < /tmp/profile.rbt
+php ./phossil magband:analyze --top=15 --no-line --crop=140 < /tmp/profile.magband
 
 # Filter to a code path (PCRE matched against any frame in each stack)
-php ./reli rbt:analyze --match='findGlobals|loadResolver' \
-    --top=15 --no-line --crop=140 < /tmp/profile.rbt
+php ./phossil magband:analyze --match='findGlobals|loadResolver' \
+    --top=15 --no-line --crop=140 < /tmp/profile.magband
 
 # Who calls X?
-php ./reli rbt:analyze --sections=callers --callers='^FFI::string$' \
-    --no-line --crop=200 < /tmp/profile.rbt
+php ./phossil magband:analyze --sections=callers --callers='^FFI::string$' \
+    --no-line --crop=200 < /tmp/profile.magband
 ```
 
 ### Sampling-resolution gotchas
 
 - The PHP-frame sampler does **not** cover time the target spends in C-only
-  code (FFI calls, syscalls). If `rbt:analyze` looks dominated by
+  code (FFI calls, syscalls). If `magband:analyze` looks dominated by
   `time_nanosleep`, that is the post-cold-attach sampling loop sleeping —
   not a real hot spot. Filter cold-attach with `--match='findGlobals|...'`
   to focus on the relevant samples.
-- The outer reli has its own startup cost (~1 s on this sandbox), so it can
-  miss the **first** ~1 s of the inner reli's life when both are launched
+- The outer phossil has its own startup cost (~1 s on this sandbox), so it can
+  miss the **first** ~1 s of the inner phossil's life when both are launched
   back-to-back. The `-- cmd` form above sidesteps that by having the outer
   fork the inner.
 - The first attach to a fresh `libphp.so` is slower than subsequent
@@ -200,7 +200,7 @@ non-obvious things bite single-shot `inspector:trace -p` users:
 
 ### File reading from /proc/<pid>/root/...
 
-`Reli\Lib\File\NativeFileReader` opens files via FFI (libc `open`/`pread`/
+`Phossil\Lib\File\NativeFileReader` opens files via FFI (libc `open`/`pread`/
 `close`) instead of PHP's stream wrappers. PHP's stream layer runs paths
 through `realpath()`, which for `/proc/<pid>/root/...` follows the symlink
 back to `/` and ends up trying to open the **host's** copy of the binary,

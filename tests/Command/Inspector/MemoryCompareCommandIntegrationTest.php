@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use DI\ContainerBuilder;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\TargetPhpVmProvider;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\TargetPhpVmProvider;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
@@ -64,7 +64,7 @@ class MemoryCompareCommandIntegrationTest extends BaseTestCase
 
     private function createTmpFile(string $suffix = ''): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_cmp_integ_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_cmp_integ_');
         assert($path !== false);
         if ($suffix !== '') {
             $new_path = $path . $suffix;
@@ -151,7 +151,7 @@ class MemoryCompareCommandIntegrationTest extends BaseTestCase
     private function snapshotTrace(string $phase, string $image): void
     {
         @file_put_contents(
-            '/tmp/reli-test/reli-test-trace.log',
+            '/tmp/phossil-test/phossil-test-trace.log',
             sprintf(
                 "[%s] pid=%d SNAPSHOT %s image=%s test=%s\n",
                 date('c'),
@@ -226,7 +226,7 @@ class MemoryCompareCommandIntegrationTest extends BaseTestCase
 
         $text = $compare_output->fetch();
 
-        $this->assertStringContainsString('reli-prof Memory Comparison Report', $text);
+        $this->assertStringContainsString('phossil Memory Comparison Report', $text);
         $this->assertStringContainsString('=== Summary Delta ===', $text);
         $this->assertStringContainsString('=== Class Memory Changes ===', $text);
         $this->assertStringContainsString('TestUser', $text);

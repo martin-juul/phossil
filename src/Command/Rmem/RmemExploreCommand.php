@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Rmem;
+namespace Phossil\Command\Rmem;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\Pass\OverviewPass;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Lib\String\PathMap;
-use Reli\Rbt\Explore\Keymap;
-use Reli\Rbt\Explore\Terminal;
-use Reli\Rmem\Serve\RmemQueryService;
-use Reli\Rmem\Explore\RmemExploreTui;
-use Reli\Rmem\Explore\RmemModel;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\Pass\OverviewPass;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Lib\String\PathMap;
+use Phossil\Magband\Explore\Keymap;
+use Phossil\Magband\Explore\Terminal;
+use Phossil\Rmem\Serve\RmemQueryService;
+use Phossil\Rmem\Explore\RmemExploreTui;
+use Phossil\Rmem\Explore\RmemModel;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -34,7 +34,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 /**
  * Interactive TUI for browsing a .rmem memory snapshot.
  */
-final class RmemExploreCommand extends ReliCommand
+final class RmemExploreCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -127,14 +127,14 @@ final class RmemExploreCommand extends ReliCommand
                 null,
                 InputOption::VALUE_REQUIRED,
                 'hard cap on total nodes in the bridged subgraph',
-                (string)\Reli\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_NODES,
+                (string)\Phossil\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_NODES,
             )
             ->addOption(
                 'http-max-children',
                 null,
                 InputOption::VALUE_REQUIRED,
                 'per-parent cap on BFS child expansion for the bridged subgraph',
-                (string)\Reli\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_CHILDREN_PER_NODE,
+                (string)\Phossil\Rmem\Live\VizHtmlBuilder::DEFAULT_MAX_CHILDREN_PER_NODE,
             )
             ->addOption(
                 'path-map',
@@ -302,9 +302,9 @@ final class RmemExploreCommand extends ReliCommand
             // about realpath() returning a (technically) falsy empty string.
             $resolved = realpath($file);
             $rmemPath = $resolved !== false ? $resolved : $file;
-            $cacheReader = \Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader::open($rmemPath);
+            $cacheReader = \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader::open($rmemPath);
             $hasScc = $cacheReader !== null
-                && $cacheReader->hasSection(\Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SCC_NODE_MAP);
+                && $cacheReader->hasSection(\Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SCC_NODE_MAP);
             if (!$hasScc) {
                 $sccBuilderPid = pcntl_fork();
                 if ($sccBuilderPid === 0) {
@@ -465,7 +465,7 @@ final class RmemExploreCommand extends ReliCommand
         mixed $focusPipeRead,
         mixed $navigatePipeWrite,
     ): void {
-        $html = \Reli\Rmem\Live\VizHtmlBuilder::build(
+        $html = \Phossil\Rmem\Live\VizHtmlBuilder::build(
             $model,
             $substrate,
             $rmemPath,
@@ -482,7 +482,7 @@ final class RmemExploreCommand extends ReliCommand
             maxNodes: $maxNodes,
             maxChildrenPerNode: $maxChildrenPerNode,
         );
-        $server = new \Reli\Rmem\Live\LiveHttpServer($html, $host, $port);
+        $server = new \Phossil\Rmem\Live\LiveHttpServer($html, $host, $port);
         try {
             $server->bind();
         } catch (\Throwable $e) {
@@ -704,7 +704,7 @@ final class RmemExploreCommand extends ReliCommand
             // throwaway RmemModel over the same reader/substrate so it
             // can see attributes. Fail-open — if anything here throws,
             // the SCC cache is still written.
-            \Reli\Inspector\Output\MemoryOutput\Report\Substrate\FfiCsrGraphSubstrate::$sourceLocRefProducer =
+            \Phossil\Inspector\Output\MemoryOutput\Report\Substrate\FfiCsrGraphSubstrate::$sourceLocRefProducer =
                 static function (string $_rmemPath) use ($reader): ?array {
                     // The substrate for srcloc must exist before this
                     // callback runs, so rebuild without cache to ensure
@@ -798,9 +798,9 @@ final class RmemExploreCommand extends ReliCommand
     {
         $runtimeDir = getenv('XDG_RUNTIME_DIR');
         if ($runtimeDir !== false && $runtimeDir !== '') {
-            $dir = $runtimeDir . '/reli/rmem-serve';
+            $dir = $runtimeDir . '/phossil/rmem-serve';
         } else {
-            $dir = sys_get_temp_dir() . '/reli-rmem-serve';
+            $dir = sys_get_temp_dir() . '/phossil-rmem-serve';
         }
         $id = bin2hex(random_bytes(4));
         return "{$dir}/{$id}.sock";

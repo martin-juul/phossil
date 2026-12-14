@@ -9,28 +9,28 @@ no polling loop overhead.
 
 ```bash
 # Read a global variable
-reli inspector:peek-var -p <pid> --var='global::$cache'
+phossil inspector:peek-var -p <pid> --var='global::$cache'
 
 # Read multiple variables at once
-reli inspector:peek-var -p <pid> \
+phossil inspector:peek-var -p <pid> \
   --var='global::$counter' \
   --var='global::$config[database][host]'
 
 # Read memory usage (equivalent to memory_get_usage())
-reli inspector:peek-var -p <pid> --var='memory::memory_get_usage'
+phossil inspector:peek-var -p <pid> --var='memory::memory_get_usage'
 
 # Read all memory metrics at once
-reli inspector:peek-var -p <pid> \
+phossil inspector:peek-var -p <pid> \
   --var='memory::memory_get_usage' \
   --var='memory::memory_get_peak_usage' \
   --var='memory::memory_get_usage_real' \
   --var='memory::memory_get_peak_usage_real'
 
 # Repeat every 500ms (Ctrl+C to stop)
-reli inspector:peek-var -p <pid> --var='global::$cache' --repeat=500
+phossil inspector:peek-var -p <pid> --var='global::$cache' --repeat=500
 
 # JSON output for scripting
-reli inspector:peek-var -p <pid> --var='global::$counter' --format=json
+phossil inspector:peek-var -p <pid> --var='global::$counter' --format=json
 ```
 
 ## Requirements
@@ -115,7 +115,7 @@ Nested array keys and object properties are supported:
 ### Text (default)
 
 ```
-$ reli inspector:peek-var -p 1234 --var='global::$counter' --var='global::$name' --var='global::$items'
+$ phossil inspector:peek-var -p 1234 --var='global::$counter' --var='global::$name' --var='global::$items'
 global::$counter = (int) 42
 global::$name = (string) "hello_world"
 global::$items = (array) count=10
@@ -148,7 +148,7 @@ over time.
 
 ```bash
 # Poll every 200ms
-reli inspector:peek-var -p <pid> --var='global::$queue' --repeat=200
+phossil inspector:peek-var -p <pid> --var='global::$queue' --repeat=200
 ```
 
 If a read fails (e.g., target is between requests), the error is printed

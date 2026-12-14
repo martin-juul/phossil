@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation;
 
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Lib\Process\MemoryLocation;
 
 /**
  * The tail of a `zend_string`'s ZendMM slot that lies beyond
@@ -54,7 +54,7 @@ use Reli\Lib\Process\MemoryLocation;
  * `MemoryLocations::add`) when a concrete location turns up at
  * the same address — opcache, in particular, trims reserved
  * tails when copying class tables and similar structures into
- * its own SHM segment, so what reli reads as the string's slot
+ * its own SHM segment, so what phossil reads as the string's slot
  * tail can legitimately contain unrelated live data; yielding
  * to the real location keeps that case correct.
  */

@@ -1,5 +1,5 @@
 {
-  "name": "reliforp/reli-prof",
+  "name": "phossil/phossil",
   "description": "A sampling profiler or a memory profiler for PHP written in PHP, which reads information about running PHP VM from outside of the process.",
   "type": "project",
   "license": "MIT",
@@ -17,7 +17,7 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
-    "php": "^8.4",
+    "php": "^8.5",
     "ext-ffi": "*",
     "ext-filter": "*",
     "ext-json": "*",
@@ -32,7 +32,7 @@
     "webmozart/assert": "2.4.0"
   },
   "replace": {
-    "reliforp/reli-prof-sidecar-client": "self.version"
+    "phossil/phossil-sidecar-client": "self.version"
   },
   "require-dev": {
     "ext-posix": "*",
@@ -48,31 +48,31 @@
   "autoload": {
     "files": ["src/Lib/Defer/defer.php"],
     "psr-4": {
-      "Reli\\": "src"
+      "Phossil\\": "src"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Reli\\": "tests",
-      "Reli\\Command\\": "tests/Command/CommandEnumeratorTestData",
-      "Reli\\Tools\\Rector\\": "tools/rector"
+      "Phossil\\": "tests",
+      "Phossil\\Command\\": "tests/Command/CommandEnumeratorTestData",
+      "Phossil\\Tools\\Rector\\": "tools/rector"
     }
   },
   "bin": [
-    "reli"
+    "phossil"
   ],
   "scripts": {
     "test": [
-      "docker compose run reli-test"
+      "docker compose run phossil-test"
     ],
     "test-with-coverage": [
-      "docker compose run reli-test-with-coverage"
+      "docker compose run phossil-test-with-coverage"
     ],
     "test-for-ci": [
-      "docker compose run reli-test-for-ci"
+      "docker compose run phossil-test-for-ci"
     ],
     "test-parallel": [
-      "docker compose run reli-test-parallel"
+      "docker compose run phossil-test-parallel"
     ],
     "psalm": [
       "psalm.phar"

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,25 +11,25 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader;
+namespace Phossil\Lib\PhpProcessReader;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Process\LinkMapLoader;
-use Reli\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\File\CatFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\PhpInternals\ZendTypeReaderCreator;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Process\LinkMapLoader;
+use Phossil\Lib\Elf\Process\PerBinarySymbolCacheRetriever;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\File\CatFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\PhpInternals\ZendTypeReaderCreator;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 class PhpGlobalsFinderTest extends BaseTestCase
 {
@@ -63,7 +63,7 @@ class PhpGlobalsFinderTest extends BaseTestCase
         fgets($pipes[1]);
         $child_status = proc_get_status($this->child);
 
-        $cache_dir = sys_get_temp_dir() . '/reli-test-' . uniqid();
+        $cache_dir = sys_get_temp_dir() . '/phossil-test-' . uniqid();
         $binary_analysis_cache = new BinaryAnalysisCache($cache_dir);
         $php_globals_finder = self::buildPhpGlobalsFinder(
             $memory_reader,
@@ -73,7 +73,7 @@ class PhpGlobalsFinderTest extends BaseTestCase
         $tsrm_ls_cache = $php_globals_finder->findTsrmLsCache(
             new ProcessSpecifier($child_status['pid']),
             new TargetPhpSettings(
-                php_version: \Reli\Lib\PhpInternals\ZendTypeReader::V84,
+                php_version: \Phossil\Lib\PhpInternals\ZendTypeReader::V84,
             ),
         );
         $this->assertNull($tsrm_ls_cache, 'Host PHP is NTS, so TSRM resolution must return null');
@@ -123,7 +123,7 @@ class PhpGlobalsFinderTest extends BaseTestCase
         fgets($pipes[1]);
         $child_status = proc_get_status($this->child);
 
-        $binary_analysis_cache = new BinaryAnalysisCache(sys_get_temp_dir() . '/reli-test-' . uniqid());
+        $binary_analysis_cache = new BinaryAnalysisCache(sys_get_temp_dir() . '/phossil-test-' . uniqid());
         $php_globals_finder = self::buildPhpGlobalsFinder($memory_reader, $binary_analysis_cache);
         $module_registry = $php_globals_finder->findModuleRegistry(
             new ProcessSpecifier($child_status['pid']),

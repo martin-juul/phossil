@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Rmem\Explore;
+namespace Phossil\Rmem\Explore;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Lib\String\PathMap;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\Report\BinaryReportDataProvider;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Lib\String\PathMap;
 
 /**
  * In-memory model for rmem:explore TUI.
@@ -745,14 +745,14 @@ final class RmemModel
             return null;
         }
         $rmemPath = $this->reader->getFilePath();
-        $cache = \Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader::open($rmemPath);
+        $cache = \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader::open($rmemPath);
         if ($cache === null) {
             return null;
         }
-        if (!$cache->hasSection(\Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SCC_PROFILES)) {
+        if (!$cache->hasSection(\Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SCC_PROFILES)) {
             return null;
         }
-        $json = $cache->getSectionData(\Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SCC_PROFILES);
+        $json = $cache->getSectionData(\Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SCC_PROFILES);
         if ($json === null) {
             return null;
         }
@@ -1223,7 +1223,7 @@ final class RmemModel
     public function primeSourceLocationRefs(string $bytes, int $count): void
     {
         $refs = [];
-        $rowSize = \Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SOURCE_LOC_REF_ROW_SIZE;
+        $rowSize = \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SOURCE_LOC_REF_ROW_SIZE;
         for ($i = 0; $i < $count; $i++) {
             $offset = $i * $rowSize;
             if ($offset + $rowSize > strlen($bytes)) {
@@ -1252,11 +1252,11 @@ final class RmemModel
      */
     public function tryLoadSourceLocationRefsFromCache(string $rmemPath): bool
     {
-        $cache = \Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader::open($rmemPath);
+        $cache = \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader::open($rmemPath);
         if ($cache === null) {
             return false;
         }
-        $section = \Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SOURCE_LOC_REFS;
+        $section = \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat::SECTION_SOURCE_LOC_REFS;
         if (!$cache->hasSection($section)) {
             return false;
         }

@@ -1,17 +1,17 @@
 # Binary analysis cache
 
-reli caches expensive binary-analysis results to disk so that
+phossil caches expensive binary-analysis results to disk so that
 repeated profiling of the same PHP binary is fast. This note covers
 *what* gets cached, *where*, *how cache keys are computed*, and the
 Docker-overlayfs edge case that shaped the current keying scheme.
 For the user-facing one-liner (clear / bypass), see
 [the "Clear / bypass the cache" row in the docs index](../README.md#advanced--tooling)
-— the short version is `./reli cache:clear` to clear and `--no-cache`
+— the short version is `./phossil cache:clear` to clear and `--no-cache`
 on any inspector command to bypass.
 
 ## What is cached
 
-The first time reli attaches to a PHP interpreter binary, it
+The first time phossil attaches to a PHP interpreter binary, it
 performs several one-shot analyses that are deterministic functions
 of that binary:
 
@@ -42,9 +42,9 @@ matters; for long-running daemons the cost is amortised either way.
 
 ## Where the cache lives
 
-Cache files sit under `~/.cache/reli/binary-analysis/`, following
+Cache files sit under `~/.cache/phossil/binary-analysis/`, following
 the [XDG Base Directory specification](https://specifications.freedesktop.org/basedir-spec/latest/)
-(i.e. `$XDG_CACHE_HOME/reli/binary-analysis/` when `XDG_CACHE_HOME`
+(i.e. `$XDG_CACHE_HOME/phossil/binary-analysis/` when `XDG_CACHE_HOME`
 is set).
 
 The directory is not shared between users or between containers
@@ -60,7 +60,7 @@ cache entry keyed only by `(device, inode)` could be served against
 the wrong binary.
 
 To make the key uniquely identify the binary even across overlayfs
-images, reli includes the **leading bytes of the ELF header** in
+images, phossil includes the **leading bytes of the ELF header** in
 the key. Since two different PHP builds differ in their ELF header
 content (at least in e_type/e_entry/section count or later fields),
 any meaningful binary change produces a different cache entry.
@@ -73,10 +73,10 @@ This means:
 
 ## User controls
 
-- **Clear the cache**: `./reli cache:clear`. Safe at any time —
+- **Clear the cache**: `./phossil cache:clear`. Safe at any time —
   worst case is one cold run per newly-seen binary.
 - **Bypass for a single run**: pass `--no-cache` to any inspector
-  command, e.g. `./reli inspector:trace --no-cache -p <pid>`.
+  command, e.g. `./phossil inspector:trace --no-cache -p <pid>`.
 - **Disable entirely**: there is no global kill switch. If you
   always want cold runs (CI isolation, debugging cache logic, etc.)
   add `--no-cache` in the wrapper, or run `cache:clear` in your

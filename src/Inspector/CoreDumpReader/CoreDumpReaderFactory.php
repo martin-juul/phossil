@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,36 +11,36 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\CoreDumpReader;
+namespace Phossil\Inspector\CoreDumpReader;
 
 use DI\Container;
 use DI\ContainerBuilder;
 use FFI;
 use FFI\CData;
-use Reli\Lib\ByteStream\ByteReaderInterface;
-use Reli\Lib\ByteStream\StringByteReader;
-use Reli\Lib\Elf\Parser\Elf64Parser;
-use Reli\Lib\Elf\Structure\Elf64\Elf64Note;
-use Reli\Lib\Elf\Structure\Elf64\Elf64PrStatus;
-use Reli\Lib\Elf\Structure\Elf64\NtFileEntry;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\Tls\CoreDumpThreadPointerRetriever;
-use Reli\Lib\Elf\Tls\ThreadPointerRetrieverInterface;
-use Reli\Lib\File\PathResolver\MappedPathResolver;
-use Reli\Lib\File\PathResolver\ProcessPathResolver;
-use Reli\Lib\Integer\UInt64;
-use Reli\Lib\PhpProcessReader\MainExecutable\MainExecutablePathResolver;
-use Reli\Lib\PhpProcessReader\MainExecutable\StaticMainExecutablePathResolver;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\Lib\ByteStream\ByteReaderInterface;
+use Phossil\Lib\ByteStream\StringByteReader;
+use Phossil\Lib\Elf\Parser\Elf64Parser;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64Note;
+use Phossil\Lib\Elf\Structure\Elf64\Elf64PrStatus;
+use Phossil\Lib\Elf\Structure\Elf64\NtFileEntry;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\Tls\CoreDumpThreadPointerRetriever;
+use Phossil\Lib\Elf\Tls\ThreadPointerRetrieverInterface;
+use Phossil\Lib\File\PathResolver\MappedPathResolver;
+use Phossil\Lib\File\PathResolver\ProcessPathResolver;
+use Phossil\Lib\Integer\UInt64;
+use Phossil\Lib\PhpProcessReader\MainExecutable\MainExecutablePathResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\StaticMainExecutablePathResolver;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocationsCollector;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\FFI\FFIHelper;
 
 use function dechex;
 use function DI\autowire;

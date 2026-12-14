@@ -7,6 +7,6 @@ couscous.yml
 .dockerignore
 Dockerfile
 .phpunit.result.cache
-reli.log
+phossil.log
 vendor
 lsp

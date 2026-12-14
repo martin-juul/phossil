@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\Detector;
 
 /**
  * Resolve a remote-process address to the loaded-module name + executable
  * region status the address falls in.
  *
  * Kept narrow on purpose so detectors don't depend on the full
- * {@see \Reli\Lib\Process\MemoryMap\ProcessMemoryMap} API and tests can
+ * {@see \Phossil\Lib\Process\MemoryMap\ProcessMemoryMap} API and tests can
  * stand up trivial fakes. The default implementation
  * {@see ProcessMemoryMapModuleResolver} adapts a real `ProcessMemoryMap`.
  */

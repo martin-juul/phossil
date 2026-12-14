@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Libc\Sys\Ptrace;
+namespace Phossil\Lib\Libc\Sys\Ptrace;
 
 use FFI\CData;
-use Reli\Lib\Libc\Addressable;
+use Phossil\Lib\Libc\Addressable;
 
 interface Ptrace
 {

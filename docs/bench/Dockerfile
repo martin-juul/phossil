@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       strace gdb \
     && rm -rf /var/lib/apt/lists/*
 
-# Core extensions reli needs.
+# Core extensions phossil needs.
 RUN docker-php-ext-install ffi pcntl zip \
     && setcap cap_sys_ptrace=eip /usr/local/bin/php
 

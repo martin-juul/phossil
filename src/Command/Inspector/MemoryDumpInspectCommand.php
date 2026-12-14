@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-final class MemoryDumpInspectCommand extends ReliCommand
+final class MemoryDumpInspectCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -28,7 +28,7 @@ final class MemoryDumpInspectCommand extends ReliCommand
         return DockerProfile::Minimal;
     }
 
-    private const MAGIC = "RDUMP\0\0\0";
+    private const MAGIC = "PDUMP\0\0\0";
 
     public function __construct()
     {
@@ -103,7 +103,7 @@ final class MemoryDumpInspectCommand extends ReliCommand
         $region_count = $this->readUint32($fp);
 
         $output->writeln('<info>=== Header ===</info>');
-        $output->writeln("  Magic:            RDUMP");
+        $output->writeln("  Magic:            PDUMP");
         $output->writeln("  Format Version:   {$format_version}");
         $output->writeln("  PHP Version:      {$php_version}");
         $output->writeln("  PID:              {$pid}");

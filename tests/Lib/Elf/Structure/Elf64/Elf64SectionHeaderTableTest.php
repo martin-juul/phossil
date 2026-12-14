@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Structure\Elf64;
+namespace Phossil\Lib\Elf\Structure\Elf64;
 
-use Reli\BaseTestCase;
-use Reli\Lib\Integer\UInt64;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Integer\UInt64;
 
 class Elf64SectionHeaderTableTest extends BaseTestCase
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,24 +11,24 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Worker;
+namespace Phossil\Inspector\Daemon\Reader\Worker;
 
 use Generator;
-use Reli\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Inspector\Watch\TraceVarPeekCollector;
-use Reli\Inspector\Watch\VariableReaderInterface;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\Process\ProcessSpecifier;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Inspector\Daemon\Dispatcher\TargetProcessDescriptor;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Inspector\Watch\TraceVarPeekCollector;
+use Phossil\Inspector\Watch\VariableReaderInterface;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\Process\ProcessSpecifier;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 use function is_null;
-use function Reli\Lib\Defer\defer;
+use function Phossil\Lib\Defer\defer;
 
 final class PhpReaderTraceLoop implements PhpReaderTraceLoopInterface
 {
@@ -55,10 +55,10 @@ final class PhpReaderTraceLoop implements PhpReaderTraceLoopInterface
 
     /**
      * @return Generator<TraceMessage>
-     * @throws \Reli\Lib\Elf\Parser\ElfParserException
-     * @throws \Reli\Lib\Elf\Process\ProcessSymbolReaderException
-     * @throws \Reli\Lib\Elf\Tls\TlsFinderException
-     * @throws \Reli\Lib\Process\MemoryReader\MemoryReaderException
+     * @throws \Phossil\Lib\Elf\Parser\ElfParserException
+     * @throws \Phossil\Lib\Elf\Process\ProcessSymbolReaderException
+     * @throws \Phossil\Lib\Elf\Tls\TlsFinderException
+     * @throws \Phossil\Lib\Process\MemoryReader\MemoryReaderException
      */
     #[\Override]
     public function run(
@@ -88,7 +88,7 @@ final class PhpReaderTraceLoop implements PhpReaderTraceLoopInterface
         // matching inspector:peek-var's behaviour.
         $cg_address = $target_process_descriptor->cg_address;
         $process_specifier = new ProcessSpecifier($target_process_descriptor->pid);
-        /** @var TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> */
+        /** @var TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> */
         $target_php_settings = new TargetPhpSettings($target_process_descriptor->php_version);
 
         // A null call trace from readCallTrace means "this thread has no

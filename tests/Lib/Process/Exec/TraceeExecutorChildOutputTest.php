@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Exec;
+namespace Phossil\Lib\Process\Exec;
 
-use Reli\BaseTestCase;
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceX64;
-use Reli\Lib\Libc\Unistd\Dup2;
-use Reli\Lib\Libc\Unistd\Execvp;
-use Reli\Lib\Process\Exec\Internal\Pcntl;
-use Reli\Lib\System\OnShutdown;
+use Phossil\BaseTestCase;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceX64;
+use Phossil\Lib\Libc\Unistd\Dup2;
+use Phossil\Lib\Libc\Unistd\Execvp;
+use Phossil\Lib\Process\Exec\Internal\Pcntl;
+use Phossil\Lib\System\OnShutdown;
 
 class TraceeExecutorChildOutputTest extends BaseTestCase
 {
@@ -46,7 +46,7 @@ class TraceeExecutorChildOutputTest extends BaseTestCase
 
     public function testChildStdoutRedirect(): void
     {
-        $stdout_path = $this->tempFile('reli_child_stdout_');
+        $stdout_path = $this->tempFile('phossil_child_stdout_');
 
         $on_shutdown = new OnShutdown();
         $executor = new TraceeExecutor(
@@ -75,7 +75,7 @@ class TraceeExecutorChildOutputTest extends BaseTestCase
 
     public function testChildStderrRedirect(): void
     {
-        $stderr_path = $this->tempFile('reli_child_stderr_');
+        $stderr_path = $this->tempFile('phossil_child_stderr_');
 
         $on_shutdown = new OnShutdown();
         $executor = new TraceeExecutor(
@@ -103,8 +103,8 @@ class TraceeExecutorChildOutputTest extends BaseTestCase
 
     public function testChildStdoutAndStderrRedirect(): void
     {
-        $stdout_path = $this->tempFile('reli_child_stdout_');
-        $stderr_path = $this->tempFile('reli_child_stderr_');
+        $stdout_path = $this->tempFile('phossil_child_stdout_');
+        $stderr_path = $this->tempFile('phossil_child_stderr_');
 
         $on_shutdown = new OnShutdown();
         $executor = new TraceeExecutor(

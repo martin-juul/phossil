@@ -172,7 +172,7 @@ frame has a resolved symbol name.
 functions — this is a deliberate size optimization.
 
 When the target process is stopped inside musl code
-(`usleep` → `nanosleep` → syscall), reli's DWARF unwinder
+(`usleep` → `nanosleep` → syscall), phossil's DWARF unwinder
 cannot find an FDE for the current instruction pointer. The
 unwinder fails to unwind and returns a single frame with
 `addr=0x0`.

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Substrate;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Substrate;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheWriter;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
-use Reli\Inspector\Output\MemoryOutput\RegionFilter;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheFormat;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheReader;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DerivedCacheWriter;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Reader as BinaryReader;
+use Phossil\Inspector\Output\MemoryOutput\RegionFilter;
+use Phossil\Lib\FFI\FFIHelper;
 
 /**
  * FFI CSR (Compressed Sparse Row) based GraphSubstrate.
@@ -899,7 +899,7 @@ final class FfiCsrGraphSubstrate extends GraphSubstrate
      */
     private function populateNonTreeStrongEdgesFromSection(
         BinaryReader $reader,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
     ): void {
         if (!$reader->hasSection(Format::SECTION_EDGES)) {
             return;
@@ -950,7 +950,7 @@ final class FfiCsrGraphSubstrate extends GraphSubstrate
     private function loadCsrFromSections(
         BinaryReader $reader,
         int $nc,
-        \Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
+        \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict $dict,
     ): void {
         // Read tree CSR
         $treeRowPtrData = $reader->getSectionData('tree_csr_rowptr');
@@ -1599,7 +1599,7 @@ final class FfiCsrGraphSubstrate extends GraphSubstrate
         //
         //   Pass 2: chunked GROUP BY over context_node_locations to
         //     fill node sizes + class_name dictionary (this used to
-        //     be a single monolithic fetchAll on report12.rbt and
+        //     be a single monolithic fetchAll on report12.magband and
         //     dominated loadNodeSizesFfi wall).
         $chunk = $this->bulkFetchChunk > 0 ? $this->bulkFetchChunk : 200000;
 

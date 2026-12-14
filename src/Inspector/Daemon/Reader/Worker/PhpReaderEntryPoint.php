@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,22 +11,22 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Worker;
+namespace Phossil\Inspector\Daemon\Reader\Worker;
 
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
-use Reli\Converter\BinaryTrace\CallTraceConverter;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\DetachWorkerMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Daemon\Reader\Protocol\PhpReaderWorkerProtocolInterface;
-use Reli\Lib\Amphp\WorkerEntryPointInterface;
-use Reli\Lib\Log\Log;
-use Reli\Lib\Loop\LoopCondition\InfiniteLoopCondition;
-use Reli\Lib\Loop\LoopCondition\LoopConditionInterface;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Converter\Magband\MagbandWriter;
+use Phossil\Converter\Magband\CallTraceConverter;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\DetachWorkerMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Daemon\Reader\Protocol\PhpReaderWorkerProtocolInterface;
+use Phossil\Lib\Amphp\WorkerEntryPointInterface;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\Loop\LoopCondition\InfiniteLoopCondition;
+use Phossil\Lib\Loop\LoopCondition\LoopConditionInterface;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 final class PhpReaderEntryPoint implements WorkerEntryPointInterface
 {
-    private ?BinaryTraceWriter $binary_writer = null;
+    private ?MagbandWriter $binary_writer = null;
     /** @var resource|null */
     private $binary_stream = null;
     /** @var resource|null temp buffer for compressed segment */
@@ -48,12 +48,12 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
         Log::debug('settings_message', [$set_settings_message]);
 
         $output_settings = $set_settings_message->output_settings;
-        $use_binary_direct = $output_settings !== null && $output_settings->isBinaryTrace();
+        $use_binary_direct = $output_settings !== null && $output_settings->isMagband();
         $binary_output_dir = $use_binary_direct ? $output_settings->output_path : null;
-        if ($use_binary_direct && $output_settings->rbt_compress) {
+        if ($use_binary_direct && $output_settings->magband_compress) {
             $this->compress = true;
         }
-        $has_timestamps = $output_settings !== null && $output_settings->hasRbtTimestamps();
+        $has_timestamps = $output_settings !== null && $output_settings->hasMagbandTimestamps();
 
         // Derive sampling period from loop settings (ns → µs)
         $sampling_period_us = (int)(
@@ -77,7 +77,7 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
             // (empty CallTrace) for its whole lifetime therefore writes
             // no segment, leaving no header+metadata-only artifact in
             // the output directory. The previous attach's intern state
-            // does not carry over either: a fresh BinaryTraceWriter is
+            // does not carry over either: a fresh MagbandWriter is
             // built on the first sample of this attach.
             $this->last_hrtime_ns = null;
 
@@ -97,7 +97,7 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
                         // chain that returns without yielding); drop it
                         // before any writer or IPC sees it. Genuine idle
                         // intervals show up as gaps between samples in
-                        // timestamped (--rbt-timestamps=delta) rbt output.
+                        // timestamped (--magband-timestamps=delta) magband output.
                         continue;
                     }
                     if ($use_binary_direct) {
@@ -110,10 +110,10 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
                             );
                         }
                         if ($this->binary_writer !== null) {
-                            // Per-worker rbt mode: annotations never leave
+                            // Per-worker magband mode: annotations never leave
                             // the worker — they go straight into our own
-                            // .rbt file.
-                            $this->writeBinaryTrace($message->trace, $message->annotations);
+                            // .magband file.
+                            $this->writeMagband($message->trace, $message->annotations);
                         }
                     } else {
                         // Bundled / template modes: forward annotations to
@@ -155,8 +155,8 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
 
     /**
      * Lazily open the per-worker output file (if not already open) and
-     * construct a fresh BinaryTraceWriter for the current attach,
-     * emitting the rbt header and the per-segment `pid` metadata. Called
+     * construct a fresh MagbandWriter for the current attach,
+     * emitting the magband header and the per-segment `pid` metadata. Called
      * from inside the trace loop on the first non-empty TraceMessage of
      * each attach, so a worker that only ever observes empty markers
      * never reaches this path.
@@ -181,7 +181,7 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
         } else {
             $write_target = $this->binary_stream;
         }
-        $this->binary_writer = new BinaryTraceWriter(
+        $this->binary_writer = new MagbandWriter(
             $write_target,
             $sampling_period_us,
             has_timestamps: $has_timestamps,
@@ -194,7 +194,7 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
     {
         $my_pid = getmypid();
         $worker_id = $my_pid !== false ? $my_pid : 0;
-        $ext = $this->compress ? '.rbt.gz' : '.rbt';
+        $ext = $this->compress ? '.magband.gz' : '.magband';
         $path = rtrim($output_dir, '/') . "/worker_{$worker_id}{$ext}";
         $stream = fopen($path, 'wb');
         if ($stream === false) {
@@ -207,7 +207,7 @@ final class PhpReaderEntryPoint implements WorkerEntryPointInterface
     /**
      * @param array<string, string>|null $annotations
      */
-    private function writeBinaryTrace(CallTrace $call_trace, ?array $annotations = null): void
+    private function writeMagband(CallTrace $call_trace, ?array $annotations = null): void
     {
         assert($this->binary_writer !== null);
         $now_ns = hrtime(true);

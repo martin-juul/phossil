@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch\Daemon\Controller;
+namespace Phossil\Inspector\Watch\Daemon\Controller;
 
 use Amp\Sync\Channel;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchAttachMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchSettingsMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchWorkerMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\PhpWatchControllerProtocolInterface;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchAttachMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchSettingsMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchWorkerMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\PhpWatchControllerProtocolInterface;
 
 final class PhpWatchControllerProtocol implements PhpWatchControllerProtocolInterface
 {

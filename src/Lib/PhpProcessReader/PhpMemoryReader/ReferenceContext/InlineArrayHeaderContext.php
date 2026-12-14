@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext;
 
 /**
  * Structural marker for a HashTable header that is INLINE inside an enclosing
  * struct (e.g. `zend_weakmap = { HashTable ht; zend_object std; }`).
  *
  * Unlike {@see ArrayHeaderContext}, this does not own a
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation}
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendArrayMemoryLocation}
  * — the inline header's bytes are already accounted for by the enclosing
  * struct's location, so emitting one here would double-count them and (more
  * subtly) collide with the parent on `(address)` keying inside

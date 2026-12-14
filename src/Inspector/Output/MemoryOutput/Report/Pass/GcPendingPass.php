@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Report\Pass;
+namespace Phossil\Inspector\Output\MemoryOutput\Report\Pass;
 
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\GraphSubstrate;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
 
 /**
  * Detects objects that are likely GC-pending garbage:
@@ -143,7 +143,7 @@ final class GcPendingPass implements PassInterface
                 hypothesis: "Classes: {$top_classes}\n"
                     . 'These MAY be unreachable from user code and'
                     . " awaiting GC cycle collection.\n"
-                    . 'Note: reli may not track all reference paths;'
+                    . 'Note: phossil may not track all reference paths;'
                     . ' false positive possible.',
                 next_checks: [
                     'If this grows across snapshots, it indicates a leak',

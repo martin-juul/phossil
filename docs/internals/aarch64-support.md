@@ -2,13 +2,13 @@
 
 ## Overview
 
-Reli supports AArch64 Linux as an experimental platform. This enables profiling on ARM-based servers (e.g., AWS Graviton) and Apple Silicon Macs running Linux VMs or Docker containers. Both NTS and ZTS targets are supported.
+Phossil supports AArch64 Linux as an experimental platform. This enables profiling on ARM-based servers (e.g., AWS Graviton) and Apple Silicon Macs running Linux VMs or Docker containers. Both NTS and ZTS targets are supported.
 
 ## Implementation differences from x86_64
 
 ### ptrace register access
 
-AArch64 Linux does not support `PTRACE_GETREGS` or `PTRACE_PEEKUSER`. Instead, reli uses `PTRACE_GETREGSET` with an `iovec` structure to read registers:
+AArch64 Linux does not support `PTRACE_GETREGS` or `PTRACE_PEEKUSER`. Instead, phossil uses `PTRACE_GETREGSET` with an `iovec` structure to read registers:
 
 - **General-purpose registers**: `PTRACE_GETREGSET` with `NT_PRSTATUS` reads the `user_pt_regs` struct (X0-X30, SP, PC, PSTATE).
 - **Thread pointer (TLS)**: `PTRACE_GETREGSET` with `NT_ARM_TLS` (0x401) reads the `TPIDR_EL0` register, which is the AArch64 equivalent of x86_64's `FS_BASE`.

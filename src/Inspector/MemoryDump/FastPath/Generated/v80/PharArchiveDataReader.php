@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v80;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v80;
 
 /** @psalm-suppress PossiblyInvalidArrayAccess */
 function phararchivedata_fname(string $buf, int $off): int

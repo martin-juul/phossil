@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector;
+namespace Phossil\Inspector;
 
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Lib\Console\EchoBackCanceller;
-use Reli\Lib\Loop\Loop;
-use Reli\Lib\Loop\LoopBuilder;
-use Reli\Lib\Loop\LoopMiddleware\ExitLoopOnSpecificExceptionMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\CallableMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\KeyboardCancelMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\NanoSleepMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\RetryOnExceptionMiddleware;
-use Reli\Lib\Loop\LoopMiddleware\SignalCancelMiddleware;
-use Reli\Lib\Process\MemoryReader\MemoryReaderException;
-use Reli\Lib\Process\ProcessNotFoundException;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Lib\Console\EchoBackCanceller;
+use Phossil\Lib\Loop\Loop;
+use Phossil\Lib\Loop\LoopBuilder;
+use Phossil\Lib\Loop\LoopMiddleware\ExitLoopOnSpecificExceptionMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\CallableMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\KeyboardCancelMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\NanoSleepMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\RetryOnExceptionMiddleware;
+use Phossil\Lib\Loop\LoopMiddleware\SignalCancelMiddleware;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderException;
+use Phossil\Lib\Process\ProcessNotFoundException;
 
 final class TraceLoopProvider
 {

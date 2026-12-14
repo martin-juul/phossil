@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\ContextAnalyzer;
 
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\DiskBackedStringDict;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\RegionFilter;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\RefcountedMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
-use Reli\Lib\Process\MemoryLocation;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\DiskBackedStringDict;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\RegionFilter;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\RefcountedMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries;
+use Phossil\Lib\Process\MemoryLocation;
 
 /**
  * ContextTreeSink that streams data to temp files for binary .rmem output.
@@ -106,13 +106,13 @@ final class BinaryContextTreeSink implements ContextTreeSink
     /**
      * Whether the per-node accumulators only see locations whose region
      * counts toward size attribution
-     * ({@see \Reli\Inspector\Output\MemoryOutput\RegionFilter}). Stays
+     * ({@see \Phossil\Inspector\Output\MemoryOutput\RegionFilter}). Stays
      * true exactly when {@see $region_boundaries} was set before the
      * first {@see emitNode()}: with no classifier we cannot decide
      * which rows to drop, so we let everything through and report the
      * accumulators as unfiltered. {@see BinaryMemoryOutput} reads this
      * back to decide whether to set
-     * {@see \Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format::FLAG_NODE_SIZES_REGION_FILTERED}
+     * {@see \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format::FLAG_NODE_SIZES_REGION_FILTERED}
      * in the rmem header so the reader can skip its locations rescan.
      */
     private bool $perNodeRegionFiltered = false;
@@ -515,7 +515,7 @@ final class BinaryContextTreeSink implements ContextTreeSink
         while ($new_cap <= $node_id) {
             $new_cap *= 2;
         }
-        $new_sizes = \Reli\Lib\FFI\FFIHelper::newInt64Array($new_cap);
+        $new_sizes = \Phossil\Lib\FFI\FFIHelper::newInt64Array($new_cap);
         // Class slots hold string-dict IDs (unsigned 32-bit, with
         // Format::NULL_STRING_ID = 0xFFFFFFFF reserved for "unset").
         // `uint32_t` is the right type for that representation: a
@@ -524,7 +524,7 @@ final class BinaryContextTreeSink implements ContextTreeSink
         // match and silently leaves every per-node class id as NULL on
         // disk — see `docs/internals/memory-report-t2-3-investigation.md`
         // for the failure trail this caused on the binary report path.
-        $new_classes = \Reli\Lib\FFI\FFIHelper::newUint32Array($new_cap);
+        $new_classes = \Phossil\Lib\FFI\FFIHelper::newUint32Array($new_cap);
         // Initialize new class slots to NULL_STRING_ID
         for ($i = 0; $i < $new_cap; $i++) {
             $new_classes[$i] = Format::NULL_STRING_ID;
@@ -569,7 +569,7 @@ final class BinaryContextTreeSink implements ContextTreeSink
      * True iff every per-node accumulator value reflects only locations
      * whose region counts toward size attribution. {@see BinaryMemoryOutput}
      * reads this to decide whether to set
-     * {@see \Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format::FLAG_NODE_SIZES_REGION_FILTERED}
+     * {@see \Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format::FLAG_NODE_SIZES_REGION_FILTERED}
      * in the rmem header.
      *
      * The accumulators only become "filtered" when {@see $region_boundaries}
@@ -602,7 +602,7 @@ final class BinaryContextTreeSink implements ContextTreeSink
         }
 
         $slots = $this->maxNodeId + 1;
-        $map = \Reli\Lib\FFI\FFIHelper::newInt32Array($slots);
+        $map = \Phossil\Lib\FFI\FFIHelper::newInt32Array($slots);
         for ($i = 0; $i < $slots; $i++) {
             $map[$i] = -1;
         }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Pointer;
+namespace Phossil\Lib\Process\Pointer;
 
 use FFI\CData;
-use Reli\Lib\FFI\CastedTypeProvider;
-use Reli\Lib\PhpInternals\CastedCData;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Lib\FFI\CastedTypeProvider;
+use Phossil\Lib\PhpInternals\CastedCData;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\ProcessSpecifier;
 
 final class RemoteProcessDereferencer implements Dereferencer
 {

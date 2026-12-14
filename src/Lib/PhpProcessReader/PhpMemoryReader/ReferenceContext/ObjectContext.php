@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext;
 
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendObjectMemoryLocation;
 
 final class ObjectContext implements ReferenceContext
 {
     use ReferenceContextDefault;
 
-    /** @var list<\Reli\Lib\Process\MemoryLocation> */
+    /** @var list<\Phossil\Lib\Process\MemoryLocation> */
     private array $extra_locations = [];
 
     public function __construct(
@@ -27,7 +27,7 @@ final class ObjectContext implements ReferenceContext
     ) {
     }
 
-    public function addLocation(\Reli\Lib\Process\MemoryLocation $location): void
+    public function addLocation(\Phossil\Lib\Process\MemoryLocation $location): void
     {
         $this->extra_locations[] = $location;
     }

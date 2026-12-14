@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
-use Reli\Lib\Process\ProcessSpecifier;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\Process\ProcessSpecifier;
 use Throwable;
 
 /**
@@ -61,11 +61,11 @@ final class TraceVarPeekCollector
      *
      * Otherwise returns a map keyed by the spec's lookup_key (e.g.
      * "global::$counter") with pre-formatted string values ready to be
-     * embedded in phpspy comment lines or interned into rbt
+     * embedded in phpspy comment lines or interned into magband
      * SAMPLE_ANNOTATION events.
      *
      * @param TargetPhpSettings<
-     *     value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>
+     *     value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>
      * > $target_php_settings
      * @return array<string, string>|null
      */

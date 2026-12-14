@@ -18,7 +18,7 @@ saved memory regions.
 ## Usage
 
 ```bash
-$ ./reli inspector:memory:dump:inspect path/to/snapshot.rdump
+$ ./phossil inspector:memory:dump:inspect path/to/snapshot.rdump
 ```
 
 The single positional argument is the dump file. There are no

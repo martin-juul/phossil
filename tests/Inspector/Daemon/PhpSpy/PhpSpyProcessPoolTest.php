@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\PhpSpy;
+namespace Phossil\Inspector\Daemon\PhpSpy;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpSpy\PhpSpyFinder;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpSpy\PhpSpyFinder;
 
 class PhpSpyProcessPoolTest extends BaseTestCase
 {

@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump\FastPath\Generated\v74;
+namespace Phossil\Inspector\MemoryDump\FastPath\Generated\v74;
 
-use Reli\Inspector\MemoryDump\FastPath\FastPathReader as FastPathReaderInterface;
-use Reli\Inspector\MemoryDump\FastPath\RegionByteProvider;
+use Phossil\Inspector\MemoryDump\FastPath\FastPathReader as FastPathReaderInterface;
+use Phossil\Inspector\MemoryDump\FastPath\RegionByteProvider;
 
 /** @psalm-suppress PossiblyInvalidArrayAccess */
 final class FastPathReader implements FastPathReaderInterface

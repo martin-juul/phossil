@@ -12,32 +12,32 @@ then emitted next to each sample in the trace output.
 
 ```bash
 # Tag every sample with a global's value
-reli inspector:trace -p <pid> --trace-var='global::$request_uri'
+phossil inspector:trace -p <pid> --trace-var='global::$request_uri'
 
 # Multiple variables — each appears as its own annotation line
-reli inspector:trace -p <pid> \
+phossil inspector:trace -p <pid> \
   --trace-var='global::$request_uri' \
   --trace-var='local::App\Controller::handle()$user_id'
 
 # Only read every 10th sample to cut overhead at high sampling rates
-reli inspector:trace -p <pid> -s 10000000 \
+phossil inspector:trace -p <pid> -s 10000000 \
   --trace-var='global::$state' \
   --trace-var-every=10
 
 # Only read when a specific frame is active — skips process_vm_readv entirely
 # when the target function isn't on the stack
-reli inspector:trace -p <pid> \
+phossil inspector:trace -p <pid> \
   --trace-var='local::App\PDOProxy::execute()$query' \
   --trace-var-on-function='App\PDOProxy::execute'
 
 # Track memory usage per sample
-reli inspector:trace -p <pid> \
+phossil inspector:trace -p <pid> \
   --trace-var='memory::memory_get_usage' \
   --trace-var='memory::memory_get_peak_usage'
 
-# Binary (rbt) output — annotations ride on SAMPLE_ANNOTATION events
-# (-f rbt is implied by the .rbt extension on -o)
-reli inspector:trace -p <pid> -o trace.rbt \
+# Binary (magband) output — annotations ride on SAMPLE_ANNOTATION events
+# (-f magband is implied by the .magband extension on -o)
+phossil inspector:trace -p <pid> -o trace.magband \
   --trace-var='global::$counter'
 ```
 
@@ -99,10 +99,10 @@ list, before the blank-line separator:
 
 ```
 
-reli's own phpspy parser and every downstream tool that treats `#`-prefixed
+phossil's own phpspy parser and every downstream tool that treats `#`-prefixed
 lines as comments will simply ignore these lines, so the output stays
-round-trip safe — you can pipe it into `reli converter:pprof`,
-`reli converter:speedscope`, or any phpspy-compatible consumer without
+round-trip safe — you can pipe it into `phossil converter:pprof`,
+`phossil converter:speedscope`, or any phpspy-compatible consumer without
 breaking them.
 
 Value rendering is stable and single-line by construction — strings are
@@ -125,7 +125,7 @@ and non-ASCII bytes can never break the line-oriented format:
 Same shape as plain phpspy, with annotations after the frame list. The
 opcode column on frame lines is unaffected.
 
-### rbt binary (`-f rbt` / `-f rbt-bundled`)
+### magband binary (`-f magband` / `-f magband-bundled`)
 
 Annotations are emitted as `SAMPLE_ANNOTATION` (event type `0x0B`)
 directly following each sample event. Keys and values are interned via
@@ -134,16 +134,16 @@ across many samples) cost only one pair of varints per sample after the
 first. Full format details are in
 [docs/tracing/binary-trace-format.md](../tracing/binary-trace-format.md#sample_annotation-0x0b).
 
-All downstream converters that already read `.rbt`
-(`reli converter:phpspy`, `reli converter:speedscope`,
-`reli converter:pprof`, `reli converter:folded`) preserve or discard
+All downstream converters that already read `.magband`
+(`phossil converter:phpspy`, `phossil converter:speedscope`,
+`phossil converter:pprof`, `phossil converter:folded`) preserve or discard
 annotations based on what the target format supports — the phpspy text
 converter re-emits them as `# key = value` lines, matching the live-capture
 output.
 
 #### RLE interaction
 
-In compact (no-timestamp) mode rbt uses `REPEAT_SAMPLE` to run-length-encode
+In compact (no-timestamp) mode magband uses `REPEAT_SAMPLE` to run-length-encode
 consecutive identical samples. The writer considers two samples identical
 only if **both** their stack and their annotations match. This has two
 practical consequences:
@@ -154,7 +154,7 @@ practical consequences:
 - **Noisy annotations** (e.g. a monotonically increasing counter,
   microsecond timestamps): RLE effectively breaks per sample. Output grows
   to roughly `samples × (compact_sample + annotation)`, which is still far
-  smaller than phpspy text but larger than annotation-free rbt. Prefer
+  smaller than phpspy text but larger than annotation-free magband. Prefer
   values that are stable over the scales you care about, or use
   `--trace-var-every` to cut the read rate.
 
@@ -163,15 +163,15 @@ practical consequences:
 The `json_lines` template is currently **unchanged** when `--trace-var` is
 set — its JSON shape is stable for `jq`-based consumers. Annotations in
 JSON Lines output are a planned follow-up via a dedicated template; for
-now, use phpspy text or rbt if you need per-sample annotations.
+now, use phpspy text or magband if you need per-sample annotations.
 
 ## Native (C-level) Trace Support
 
 `--with-native-trace` is fully supported. The merged native+PHP output
-carries annotations end-to-end in both phpspy text and rbt formats:
+carries annotations end-to-end in both phpspy text and magband formats:
 
 ```bash
-reli inspector:trace -p <pid> --with-native-trace \
+phossil inspector:trace -p <pid> --with-native-trace \
   --trace-var='global::$request_uri'
 ```
 
@@ -206,7 +206,7 @@ sampling interval:
 
 ```bash
 # 10ms sampling, but only read $memory_usage every 100th sample (every 1s)
-reli inspector:trace -p <pid> -s 10000000 \
+phossil inspector:trace -p <pid> -s 10000000 \
   --trace-var='global::$memory_usage' \
   --trace-var-every=100
 ```
@@ -220,7 +220,7 @@ the already-captured PHP call trace in microseconds and only pays the
 
 ```bash
 # Only read $query when PDO::execute is on the stack
-reli inspector:trace -p <pid> \
+phossil inspector:trace -p <pid> \
   --trace-var='local::App\PDOProxy::execute()$query' \
   --trace-var-on-function='App\PDOProxy::execute'
 ```
@@ -258,16 +258,16 @@ the loop.
 `inspector:daemon` supports `--trace-var` in all three output modes:
 
 ```bash
-# Per-worker rbt (annotations never leave the worker; zero IPC overhead)
-reli inspector:daemon -P 'php-fpm' -f rbt \
+# Per-worker magband (annotations never leave the worker; zero IPC overhead)
+phossil inspector:daemon -P 'php-fpm' -f magband \
   --trace-var='local::App\Svc::run()$req_id'
 
-# Bundled rbt (annotations ride on PID_SAMPLE + SAMPLE_ANNOTATION)
-reli inspector:daemon -P 'php-fpm' -f rbt-bundled \
+# Bundled magband (annotations ride on PID_SAMPLE + SAMPLE_ANNOTATION)
+phossil inspector:daemon -P 'php-fpm' -f magband-bundled \
   --trace-var='global::$request_uri'
 
 # Template text (annotations flow over IPC to the controller)
-reli inspector:daemon -P 'php-fpm' -f template:phpspy \
+phossil inspector:daemon -P 'php-fpm' -f template:phpspy \
   --trace-var='global::$request_uri'
 ```
 
@@ -307,7 +307,7 @@ any more expensive than the equivalent local-scope spec.
 
 All existing `inspector:trace` / `inspector:daemon` options (sampling
 interval, output format, native traces, etc.) continue to work unchanged.
-Run `reli inspector:trace --help` for the complete list.
+Run `phossil inspector:trace --help` for the complete list.
 
 ## Relationship with `peek-var` and `watch --watch-var`
 

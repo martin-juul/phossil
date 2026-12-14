@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -17,46 +17,46 @@ use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
 use Noodlehaus\Config;
 use Psr\Log\LogLevel;
-use Reli\Inspector\Daemon\Reader\Worker\PhpReaderTraceLoop;
-use Reli\Inspector\Daemon\Reader\Worker\PhpReaderTraceLoopInterface;
-use Reli\Inspector\Output\TraceFormatter\Templated\TemplatePathResolver;
-use Reli\Inspector\Output\TraceFormatter\Templated\TemplatePathResolverInterface;
-use Reli\Inspector\Watch\HeapStatsReader;
-use Reli\Inspector\Watch\VariableReader;
-use Reli\Inspector\Watch\VariableReaderInterface;
-use Reli\Lib\Amphp\ContextCreator;
-use Reli\Lib\Amphp\ContextCreatorInterface;
-use Reli\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Process\BinaryFingerprintCreator;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
-use Reli\Lib\Elf\Process\ProcessModuleSymbolReaderCreatorInterface;
-use Reli\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
-use Reli\Lib\Elf\SymbolResolver\SymbolResolverCreatorInterface;
-use Reli\Lib\File\FileReaderInterface;
-use Reli\Lib\File\NativeFileReader;
-use Reli\Lib\File\PathResolver\ContainerAwarePathResolver;
-use Reli\Lib\File\PathResolver\ProcessPathResolver;
-use Reli\Lib\PhpProcessReader\MainExecutable\MainExecutablePathResolver;
-use Reli\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
-use Reli\Lib\Directory\AppDirectory;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\Libc\Sys\Ptrace\Ptrace;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceAarch64;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceX64;
-use Reli\Lib\System\Architecture;
-use Reli\Lib\Log\StateCollector\CallerStateCollector;
-use Reli\Lib\Log\StateCollector\GroupedStateCollector;
-use Reli\Lib\Log\StateCollector\ProcessStateCollector;
-use Reli\Lib\Log\StateCollector\StateCollector;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
-use Reli\Lib\Process\MemoryReader\BufferedMemoryReader;
-use Reli\Lib\Process\MemoryReader\MemoryReader;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\Process\Search\ProcessSearcher;
-use Reli\Lib\Process\Search\ProcessSearcherInterface;
+use Phossil\Inspector\Daemon\Reader\Worker\PhpReaderTraceLoop;
+use Phossil\Inspector\Daemon\Reader\Worker\PhpReaderTraceLoopInterface;
+use Phossil\Inspector\Output\TraceFormatter\Templated\TemplatePathResolver;
+use Phossil\Inspector\Output\TraceFormatter\Templated\TemplatePathResolverInterface;
+use Phossil\Inspector\Watch\HeapStatsReader;
+use Phossil\Inspector\Watch\VariableReader;
+use Phossil\Inspector\Watch\VariableReaderInterface;
+use Phossil\Lib\Amphp\ContextCreator;
+use Phossil\Lib\Amphp\ContextCreatorInterface;
+use Phossil\Lib\ByteStream\IntegerByteSequence\IntegerByteSequenceReader;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Process\BinaryFingerprintCreator;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreator;
+use Phossil\Lib\Elf\Process\ProcessModuleSymbolReaderCreatorInterface;
+use Phossil\Lib\Elf\SymbolResolver\Elf64SymbolResolverCreator;
+use Phossil\Lib\Elf\SymbolResolver\SymbolResolverCreatorInterface;
+use Phossil\Lib\File\FileReaderInterface;
+use Phossil\Lib\File\NativeFileReader;
+use Phossil\Lib\File\PathResolver\ContainerAwarePathResolver;
+use Phossil\Lib\File\PathResolver\ProcessPathResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\MainExecutablePathResolver;
+use Phossil\Lib\PhpProcessReader\MainExecutable\ProcExeReadlinkResolver;
+use Phossil\Lib\Directory\AppDirectory;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\Libc\Sys\Ptrace\Ptrace;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceAarch64;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceX64;
+use Phossil\Lib\System\Architecture;
+use Phossil\Lib\Log\StateCollector\CallerStateCollector;
+use Phossil\Lib\Log\StateCollector\GroupedStateCollector;
+use Phossil\Lib\Log\StateCollector\ProcessStateCollector;
+use Phossil\Lib\Log\StateCollector\StateCollector;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreator;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMapCreatorInterface;
+use Phossil\Lib\Process\MemoryReader\BufferedMemoryReader;
+use Phossil\Lib\Process\MemoryReader\MemoryReader;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\Process\Search\ProcessSearcher;
+use Phossil\Lib\Process\Search\ProcessSearcherInterface;
 use Psr\Log\LoggerInterface;
 
 use function DI\autowire;
@@ -118,10 +118,10 @@ return [
             Architecture::AARCH64 => new PtraceAarch64(),
         };
     },
-    Reli\Lib\Dwarf\NativeTraceCollector::class => autowire(),
-    Reli\Command\Inspector\GetTraceCommand::class => autowire()
+    Phossil\Lib\Dwarf\NativeTraceCollector::class => autowire(),
+    Phossil\Command\Inspector\GetTraceCommand::class => autowire()
         ->constructorParameter(
             'native_trace_collector',
-            DI\get(Reli\Lib\Dwarf\NativeTraceCollector::class),
+            DI\get(Phossil\Lib\Dwarf\NativeTraceCollector::class),
         ),
 ];

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryArea;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryAttribute;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryArea;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryAttribute;
 
 class MemoryDumpWriterTest extends TestCase
 {
@@ -24,7 +24,7 @@ class MemoryDumpWriterTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmp_file = tempnam(sys_get_temp_dir(), 'reli_test_');
+        $this->tmp_file = tempnam(sys_get_temp_dir(), 'phossil_test_');
         if ($this->tmp_file === false) {
             $this->fail('failed to create temp file');
         }
@@ -92,7 +92,7 @@ class MemoryDumpWriterTest extends TestCase
 
         // Magic
         $magic = fread($fp, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
 
         // Format version
         $result = unpack('Vval', fread($fp, 4));
@@ -224,7 +224,7 @@ class MemoryDumpWriterTest extends TestCase
 
         $fp = fopen($this->tmp_file, 'rb');
         $magic = fread($fp, 8);
-        $this->assertSame("RDUMP\0\0\0", $magic);
+        $this->assertSame("PDUMP\0\0\0", $magic);
         fclose($fp);
     }
 

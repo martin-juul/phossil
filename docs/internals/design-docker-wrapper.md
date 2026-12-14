@@ -1,35 +1,35 @@
-# Design: Docker wrapper for reli
+# Design: Docker wrapper for phossil
 
 ## Motivation
 
-README examples use `./reli <command> ...` — a bare-install invocation. In
-practice many users will run reli via Docker (PHP 8.5 + FFI + PCNTL pre-built,
+README examples use `./phossil <command> ...` — a bare-install invocation. In
+practice many users will run phossil via Docker (PHP 8.5 + FFI + PCNTL pre-built,
 no host toolchain required). Under Docker the required invocation differs
 substantially (flags for capabilities / namespaces / mounts, entrypoint
 pinning, output path translation), so the documented examples are not
 copy-pasteable for the Docker path.
 
-Goal: every documented `./reli <command> ...` example should work as
-`reli <command> ...` under a thin wrapper, **unchanged** (except `sudo`, which
+Goal: every documented `./phossil <command> ...` example should work as
+`phossil <command> ...` under a thin wrapper, **unchanged** (except `sudo`, which
 is unnecessary inside the container).
 
 Non-goal: making Docker-on-macOS / Windows host profile the *host* PHP.
-reli targets Linux processes only; the wrapper is useful to Docker Desktop
+phossil targets Linux processes only; the wrapper is useful to Docker Desktop
 users only for targeting processes that are themselves inside Linux
 containers.
 
 ## Distribution
 
-The wrapper is a **shell function**, emitted by a new reli CLI subcommand
+The wrapper is a **shell function**, emitted by a new phossil CLI subcommand
 that prints a shell snippet to stdout. Install with one command:
 
 ```bash
-eval "$(docker run --rm --pull=always reliforp/reli-prof docker:print-wrapper)"
+eval "$(docker run --rm --pull=always phossil/phossil docker:print-wrapper)"
 ```
 
-This defines `reli` as a shell function in the current session. To persist,
+This defines `phossil` as a shell function in the current session. To persist,
 users save the emitted snippet to a file (e.g.
-`~/.local/share/reli/wrapper.sh`) once and source that file from
+`~/.local/share/phossil/wrapper.sh`) once and source that file from
 `~/.bashrc` / `~/.zshrc`. **Don't** paste the `eval "$(docker run ...)"`
 line directly into rc files — combined with `--pull=always` (below) it
 would Docker-pull on every shell startup, which is slow and breaks shell
@@ -38,21 +38,21 @@ is the recommended persistence shape across all the user-facing docs
 (getting-started.md, docker-wrapper.md).
 
 `--pull=always` is a deliberate part of the bootstrap recipe rather than
-optional polish. A previously cached `reliforp/reli-prof:latest` produces
+optional polish. A previously cached `phossil/phossil:latest` produces
 two distinct failure modes depending on its age:
 
 1. **Pre-0.12 cache** — the image lacks `docker:print-wrapper` itself
    (the command was added in 0.12.0). `docker run` with the default
    `--pull=missing` reuses the stale image and the bootstrap fails with
    `There are no commands defined in the "docker" namespace.`, which
-   reads like a reli bug rather than a Docker cache miss. This is the
+   reads like a phossil bug rather than a Docker cache miss. This is the
    failure mode that motivated adding the flag in the first place.
 2. **Stale-but-recent cache** — the image has `docker:print-wrapper`
    but predates the most recent release (e.g. you pulled `:latest`
    while 0.12.0 was current and 0.13.0 has since shipped). The
    bootstrap "succeeds" silently, but `defaultImage()` bakes the older
    image's tag into the emitted wrapper, leaving the user pinned to a
-   previous reli release with no error to flag the drift. This is the
+   previous phossil release with no error to flag the drift. This is the
    quieter failure mode; the user only notices when a feature they
    expect from the new release is missing or behaves unexpectedly.
 
@@ -64,12 +64,12 @@ install or upgrade, not just the first.
 ### Why a CLI subcommand (not a standalone script / README snippet)
 
 - **Version-pinned by construction**: the subcommand bakes its own image
-  tag (`reliforp/reli-prof:0.12.1`) into the emitted function. A user who
+  tag (`phossil/phossil:0.12.1`) into the emitted function. A user who
   pulls the 0.12 image gets a wrapper that always invokes the 0.12 image —
   no accidental version skew with later pulls of `:latest`.
 - **Single source of truth**: README points at one command; bug fixes to
   the wrapper ship with the image.
-- **Self-describing**: `docker run --rm reliforp/reli-prof docker:print-wrapper --help`
+- **Self-describing**: `docker run --rm phossil/phossil docker:print-wrapper --help`
   documents options (`--name=`, `--image=`).
 
 ### Why a shell function (not a standalone PHP-based wrapper)
@@ -106,7 +106,7 @@ The `Minimal` profile (opt-in; see below) drops `CAP_SYS_PTRACE`,
 `--pid=host`, `--network=host`, and `apparmor=unconfined` — giving up
 the ability to profile other processes in exchange for an isolation
 profile comparable to an ordinary container. Viewer-only commands
-(`rbt:explore`, `rmem:explore`, etc.) run correctly under Minimal.
+(`magband:explore`, `rmem:explore`, etc.) run correctly under Minimal.
 
 README **must** call out that users on shared hosts should prefer the
 Minimal profile when they only need to inspect previously-captured
@@ -117,7 +117,7 @@ traces / dumps, and should assess whether Full is appropriate at all.
 ### Full profile (default)
 
 ```bash
-reli() {
+phossil() {
   local tty=
   [ -t 0 ] && [ -t 1 ] && tty=-t
 
@@ -128,11 +128,11 @@ reli() {
   # after rejects anything we don't already own at mode 0700.
   local scratch
   if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "$XDG_RUNTIME_DIR" ]; then
-    scratch="${XDG_RUNTIME_DIR}/reli-docker"
+    scratch="${XDG_RUNTIME_DIR}/phossil-docker"
   elif [ -n "${HOME:-}" ] && [ -d "$HOME" ]; then
-    scratch="${HOME}/.cache/reli-docker"
+    scratch="${HOME}/.cache/phossil-docker"
   else
-    echo "reli: neither XDG_RUNTIME_DIR nor HOME is set; refusing to start" >&2
+    echo "phossil: neither XDG_RUNTIME_DIR nor HOME is set; refusing to start" >&2
     return 2
   fi
   mkdir -m 0700 -p "$scratch" || return $?
@@ -140,8 +140,8 @@ reli() {
   # silently coerce. The validator echoes a reason-specific hint so
   # the user sees the actual problem, not a generic "chmod and retry".
   local reason
-  if ! reason=$(reli_assert_scratch_safe "$scratch"); then
-    echo "reli: scratch dir $scratch failed safety check: $reason" >&2
+  if ! reason=$(phossil_assert_scratch_safe "$scratch"); then
+    echo "phossil: scratch dir $scratch failed safety check: $reason" >&2
     return 2
   fi
 
@@ -157,11 +157,11 @@ reli() {
     -e XDG_STATE_HOME="${scratch}/state" \
     -e XDG_CACHE_HOME="${scratch}/cache" \
     -e XDG_RUNTIME_DIR="${scratch}/runtime" \
-    ${RELI_DOCKER_EXTRA_ARGS:-} \
-    reliforp/reli-prof:<TAG_PINNED_AT_GENERATION> "$@"
+    ${PHOSSIL_DOCKER_EXTRA_ARGS:-} \
+    phossil/phossil:<TAG_PINNED_AT_GENERATION> "$@"
 }
 
-reli_assert_scratch_safe() {
+phossil_assert_scratch_safe() {
   # Host-side check. Runs on whichever shell invokes `docker run`
   # (Linux bash, macOS zsh, WSL bash, ...), NOT inside the container.
   # `stat` flag syntax differs between GNU (-c) and BSD (-f) userland;
@@ -195,14 +195,14 @@ Key properties:
 - `--network=host` covers `rmem:live`, any HTTP/SSE, and host-visible TCP
   listeners — eliminates per-command `-p host:container` reasoning.
 - `-v "$PWD":"$PWD" -w "$PWD"` makes every cwd-relative or cwd-anchored
-  absolute path Just Work (`-o trace.rbt`, `-o ./sub/trace.rbt`,
-  `-o $PWD/trace.rbt` all resolve identically inside and outside).
+  absolute path Just Work (`-o trace.magband`, `-o ./sub/trace.magband`,
+  `-o $PWD/trace.magband` all resolve identically inside and outside).
 - Scratch dir under `$XDG_RUNTIME_DIR` (systemd: `/run/user/$UID`, 0700,
   strongly per-user by construction) or `$HOME/.cache` (typically
   user-private on single-user laptops and conventional home-directory
   setups, but less categorical — shared NFS homes or unusual permission
   regimes weaken the guarantee).
-  `reli_assert_scratch_safe` inspects the scratch dir entry itself and
+  `phossil_assert_scratch_safe` inspects the scratch dir entry itself and
   rejects (loud abort, not silent coerce) if it is not a directory,
   if it is a symlink, if it is not owned by the current uid, or if it
   is not exactly mode 0700. The check is local to the entry: symlinks
@@ -218,21 +218,21 @@ Key properties:
 - `--user "$UID:$GID"` makes generated files owned by the host user
   (no `sudo rm` required after profiling).
 - `HOME="${scratch}"` aligns in-container config discovery
-  (`~/.config/reli/config.php`) with the wrapper-provided scratch, so
+  (`~/.config/phossil/config.php`) with the wrapper-provided scratch, so
   the limitation table's "share host config" example points to a
   consistent location.
-- `RELI_DOCKER_EXTRA_ARGS` is the documented escape hatch for extra
+- `PHOSSIL_DOCKER_EXTRA_ARGS` is the documented escape hatch for extra
   mounts (paths outside cwd), extra capabilities, custom `/etc/hosts`, etc.
 
 Dropped from earlier drafts:
 
-- `--ipc=host` — unnecessary. reli's IPC (sidecar, rmem-serve) is Unix
+- `--ipc=host` — unnecessary. phossil's IPC (sidecar, rmem-serve) is Unix
   sockets on filesystem paths, not System V IPC. Dropping reduces
   privilege surface.
 - `-v /tmp:/tmp` — sidecar socket default is being moved to
-  `$XDG_RUNTIME_DIR/reli/sidecar.sock` (see core change B), so a broad
+  `$XDG_RUNTIME_DIR/phossil/sidecar.sock` (see core change B), so a broad
   `/tmp` mount is no longer needed.
-- `/tmp/reli-$UID` scratch — replaced with `$XDG_RUNTIME_DIR` /
+- `/tmp/phossil-$UID` scratch — replaced with `$XDG_RUNTIME_DIR` /
   `$HOME/.cache` based paths that are inherently protected by host
   filesystem user boundaries rather than by our own `mkdir -m 700`
   (which did not protect against pre-existing dirs).
@@ -240,11 +240,11 @@ Dropped from earlier drafts:
 ### Minimal profile (`--profile=minimal`)
 
 Installed separately as a distinct shell function (default name
-`reli-view`). Intended for running viewer commands on files already
+`phossil-view`). Intended for running viewer commands on files already
 captured elsewhere, on untrusted hosts, or inside CI.
 
 ```bash
-reli-view() {
+phossil-view() {
   local tty=
   [ -t 0 ] && [ -t 1 ] && tty=-t
   docker run --rm -i ${tty} \
@@ -252,8 +252,8 @@ reli-view() {
     --read-only \
     --tmpfs /tmp:rw,nosuid,nodev,size=64m \
     -v "$PWD":"$PWD" -w "$PWD" \
-    ${RELI_DOCKER_EXTRA_ARGS:-} \
-    reliforp/reli-prof:<TAG> "$@"
+    ${PHOSSIL_DOCKER_EXTRA_ARGS:-} \
+    phossil/phossil:<TAG> "$@"
 }
 ```
 
@@ -263,7 +263,7 @@ Dropped vs Full: `CAP_SYS_PTRACE`, `--pid=host`, `--network=host`,
 Commands safe under Minimal are those annotated
 `DockerProfile::Minimal` in the command classification (see core
 change D). Running a Full-profile command under Minimal will fail at
-reli's first ptrace / network attempt — by design, not via an
+phossil's first ptrace / network attempt — by design, not via an
 explicit wrapper-level guard.
 
 Because the failure path is generic (`EPERM` from ptrace, address
@@ -272,17 +272,17 @@ the profile choice, two mitigations ship together:
 
 1. `docker:print-wrapper --profile=minimal` prepends a header comment
    to the emitted function listing the Minimal-safe commands
-   (generated via reflection over `ReliCommand` subclasses), so the
+   (generated via reflection over `PhossilCommand` subclasses), so the
    installed wrapper self-documents its scope.
 2. README explicitly says: "if a command fails unexpectedly under
-   `reli-view`, reinstall the wrapper with `--profile=full` and try
+   `phossil-view`, reinstall the wrapper with `--profile=full` and try
    again." — the first-run troubleshooting path should be one
    command, not a spelunking expedition.
 
 A wrapper-level runtime guard that pattern-matches `$1` and refuses
 incompatible commands up-front was considered and declined (see Out
 of scope): it would add a second enforcement layer that must be kept
-in sync with `DockerProfile`, and reli's own error is ultimately
+in sync with `DockerProfile`, and phossil's own error is ultimately
 more accurate about *why* a command fails.
 
 ## Privilege and trust surface
@@ -300,18 +300,18 @@ more accurate about *why* a command fails.
 `CAP_SYS_PTRACE` under non-root `--user` requires file capabilities on
 the `php` binary inside the image. See core change A.
 
-## Changes required in reli core
+## Changes required in phossil core
 
 ### A. Dockerfile: file capabilities on the PHP binary
 
 **Problem**: Linux clears the effective capability set when a process is
 non-root, so `--cap-add=SYS_PTRACE` + `--user 1000:1000` leaves
-`CAP_SYS_PTRACE` in the bounding set but *not* effective. reli's memory
+`CAP_SYS_PTRACE` in the bounding set but *not* effective. phossil's memory
 reads (`process_vm_readv` / pread on `/proc/<pid>/mem`) then fail with
 `EPERM`.
 
 **Verified on Ubuntu 24.04 (kernel 6.17, ptrace_scope=1)**: running the
-reli image as `--user $(id -u):$(id -g) --cap-add=SYS_PTRACE --pid=host`
+phossil image as `--user $(id -u):$(id -g) --cap-add=SYS_PTRACE --pid=host`
 reproducibly failed with `failed to read memory ... errno=1` in
 `MemoryReader.php:94`. Rebuilding the image with
 `setcap cap_sys_ptrace=eip /usr/local/bin/php` and re-running produced
@@ -327,35 +327,35 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 ```
 
-Side effects to be aware of (none of which affect reli in testing):
+Side effects to be aware of (none of which affect phossil in testing):
 
 - `PR_DUMPABLE` becomes 0 on setcap'd binaries; core dumps of the
   container's `php` process are suppressed.
 - `LD_PRELOAD` / `LD_LIBRARY_PATH` are filtered by `ld.so` for binaries
-  with file capabilities. reli's image does not rely on either.
+  with file capabilities. phossil's image does not rely on either.
 - The capability is image-scoped. Users who rebuild / re-layer the image
   in a way that loses `xattr`s (some registry tooling, some filesystems)
   need to re-apply `setcap` post-build.
 
 ### B. `inspector:sidecar` socket default
 
-**Current**: `SidecarSettings::DEFAULT_SOCKET_PATH = '/var/run/reli-sidecar.sock'`.
+**Current**: `SidecarSettings::DEFAULT_SOCKET_PATH = '/var/run/phossil-sidecar.sock'`.
 
 **Problem**: `/var/run` is root-owned and not writable by the non-root
 container user. Even for native installs, the current default forces
 `sudo` usage for sidecar startup.
 
-**Change**: default to `${XDG_RUNTIME_DIR}/reli/sidecar.sock`, resolved
+**Change**: default to `${XDG_RUNTIME_DIR}/phossil/sidecar.sock`, resolved
 at runtime. On most systemd distros `$XDG_RUNTIME_DIR` is
 `/run/user/$UID` (mode 0700, per-user). When `XDG_RUNTIME_DIR` is
-unset, **fail closed** with an instructive error (`RELI_SIDECAR_SOCKET=<path>`
+unset, **fail closed** with an instructive error (`PHOSSIL_SIDECAR_SOCKET=<path>`
 override, or point at a user-owned 0700 parent dir). No `/tmp`
 fallback: `/tmp` is world-writable, and a concurrent attacker could
 pre-create the socket path, intercepting the target app's sidecar IPC
 (which has no authentication on the wire). Requiring an explicit
 user-scoped path preserves the privilege-boundary property.
 
-Before binding, reli stats the parent dir and refuses if it is not
+Before binding, phossil stats the parent dir and refuses if it is not
 a real directory, not owned by the current uid, not mode 0700, or is
 a symlink.
 
@@ -364,8 +364,8 @@ sidecar (no more `/var/run` write).
 
 ### C. `inspector:daemon` output default
 
-**Current**: resolves to `$XDG_STATE_HOME/reli/daemon-traces/{session}/`
-(typically `$HOME/.local/state/reli/...`).
+**Current**: resolves to `$XDG_STATE_HOME/phossil/daemon-traces/{session}/`
+(typically `$HOME/.local/state/phossil/...`).
 
 **Decision**: **keep the default unchanged**. Under the wrapper, `HOME`
 and `XDG_STATE_HOME` are already steered to the wrapper-managed scratch
@@ -378,7 +378,7 @@ use. No core change needed. Reasoning:
   that may be world-readable, git-tracked, or cloud-synced.
 - XDG state home (mode 0700, per-user) is the privacy-conserving default.
 
-### D. `ReliCommand` base class + `getDockerProfile()`
+### D. `PhossilCommand` base class + `getDockerProfile()`
 
 **Purpose**: classify each CLI command as "needs full host privilege"
 vs "viewer-only, safe under Minimal". Used by `docker:print-wrapper` to
@@ -393,18 +393,18 @@ enum DockerProfile {
     case Minimal;  // operates on local files only
 }
 
-abstract class ReliCommand extends \Symfony\Component\Console\Command\Command
+abstract class PhossilCommand extends \Symfony\Component\Console\Command\Command
 {
     abstract public static function getDockerProfile(): DockerProfile;
 }
 ```
 
 Every existing concrete command class is retargeted to extend
-`ReliCommand` instead of Symfony `Command` directly. The abstract method
+`PhossilCommand` instead of Symfony `Command` directly. The abstract method
 means **any new command must classify itself at the source level** — a
 concrete subclass without `getDockerProfile()` produces a class-load
-fatal error, triggered at reli startup the moment the DI container
-registers the command. CI (or even a developer's first `./reli --version`
+fatal error, triggered at phossil startup the moment the DI container
+registers the command. CI (or even a developer's first `./phossil --version`
 after adding the class) catches the omission immediately; no separate
 lint rule is needed.
 
@@ -426,13 +426,13 @@ Inventoried via a pass over every Symfony Console command definition.
 
 | Hazard                                             | Handling                                          |
 |----------------------------------------------------|---------------------------------------------------|
-| `-o trace.rbt` / `-o ./foo/bar.rbt`                | cwd mounted at same path.                         |
+| `-o trace.magband` / `-o ./foo/bar.magband`                | cwd mounted at same path.                         |
 | Absolute output paths inside cwd                   | cwd mounted at same path.                         |
 | `-p <pid>` attach                                  | `--pid=host` + `CAP_SYS_PTRACE` (via setcap).     |
 | `/proc/<pid>/{exe,maps,mem}` reads                 | `--pid=host` + `CAP_SYS_PTRACE` (via setcap).     |
 | HTTP/SSE listeners (`rmem:live`)                   | `--network=host`.                                 |
 | Unix sockets under `$XDG_RUNTIME_DIR`              | scratch mount + XDG override.                     |
-| TUI (`rbt:explore`, `rmem:explore`)                | auto `-t`.                                        |
+| TUI (`magband:explore`, `rmem:explore`)                | auto `-t`.                                        |
 | File ownership                                     | `--user "$UID:$GID"`.                             |
 | Daemon output default                              | `HOME` / `XDG_STATE_HOME` → scratch.              |
 | Scratch-dir pre-creation / symlink attacks         | parent path chosen from normally user-private locations (XDG runtime / `$HOME/.cache`); strict owner + mode + "entry is not a symlink" check on every invocation rejects anything that doesn't match. Upstream path components (e.g. a symlinked `$HOME`) are not traversed — relies on the underlying FS's per-user permission model for those. |
@@ -441,19 +441,19 @@ Inventoried via a pass over every Symfony Console command definition.
 
 | Hazard                                           | Change                                          |
 |--------------------------------------------------|-------------------------------------------------|
-| sidecar socket at `/var/run`                     | default → `$XDG_RUNTIME_DIR/reli/sidecar.sock`. |
+| sidecar socket at `/var/run`                     | default → `$XDG_RUNTIME_DIR/phossil/sidecar.sock`. |
 | `CAP_SYS_PTRACE` ineffective under `--user`      | `setcap cap_sys_ptrace=eip` on `php` in image.  |
-| Missing profile classification on new commands   | abstract `getDockerProfile()` on `ReliCommand`. |
+| Missing profile classification on new commands   | abstract `getDockerProfile()` on `PhossilCommand`. |
 
 ### Documented limitations (not auto-handled)
 
 | Scenario                                                   | Guidance                                              |
 |------------------------------------------------------------|-------------------------------------------------------|
-| `-o /var/log/...` (absolute path outside cwd)              | Use `RELI_DOCKER_EXTRA_ARGS='-v /var/log:/var/log'`.  |
+| `-o /var/log/...` (absolute path outside cwd)              | Use `PHOSSIL_DOCKER_EXTRA_ARGS='-v /var/log:/var/log'`.  |
 | `inspector:trace -- python3 script.py` (non-PHP spawn)     | Not supported via default image; use custom image.    |
 | `inspector:trace -- php7.3 script.php` (specific PHP ver)  | Not supported via default image; use custom image.    |
 | `phpspy:*` commands                                        | Not supported via default image (phpspy not bundled). |
-| Host `~/.config/reli/` visibility                          | `RELI_DOCKER_EXTRA_ARGS='-v $HOME/.config/reli:"$scratch/.config/reli":ro'` (target path must align with the in-container `HOME=$scratch`). |
+| Host `~/.config/phossil/` visibility                          | `PHOSSIL_DOCKER_EXTRA_ARGS='-v $HOME/.config/phossil:"$scratch/.config/phossil":ro'` (target path must align with the in-container `HOME=$scratch`). |
 | ptrace_scope=2/3 on host                                   | Raise scope temporarily on host, or use native install. |
 | Multi-tenant host                                          | README warning; prefer `--profile=minimal` or avoid Docker wrapper entirely. |
 
@@ -463,11 +463,11 @@ These must be resolved (or an explicit workaround documented) before
 the wrapper is recommended to end users via README.
 
 - **Non-root `--user` with image files readable**: `docker run --user
-  "$(id -u):$(id -g)" --entrypoint php reliforp/reli-prof:<new-tag> -r
+  "$(id -u):$(id -g)" --entrypoint php phossil/phossil:<new-tag> -r
   'echo readable'` must succeed after image rebuild. Verify composer
-  `vendor/` tree, reli sources, and any generated caches are not
+  `vendor/` tree, phossil sources, and any generated caches are not
   root-only-readable.
-- **`/dev/tty` under piped stdout**: `reli rbt:explore trace.rbt | cat`
+- **`/dev/tty` under piped stdout**: `phossil magband:explore trace.magband | cat`
   should either work or fail with a comprehensible error (not a silent
   hang). The wrapper's TTY auto-detect sees stdout=pipe and skips `-t`,
   which is correct in principle but needs a smoke test against TUI
@@ -493,7 +493,7 @@ Verified items (no longer blocking):
 
 - **Large ELF OOM in `NativeFileReader::readAll`**. When the target
   process's PHP binary has debug symbols (common with phpenv / asdf
-  managed PHP versions — e.g. a 65 MB `php` with DWARF sections), reli
+  managed PHP versions — e.g. a 65 MB `php` with DWARF sections), phossil
   aborts during ELF symbol resolution with PHP's 128 MB `memory_limit`
   exhausted (trace: `Elf64SymbolResolverCreator.php:39`
   → `NativeFileReader::readAll('/proc/<pid>/root/...')`). Independent of
@@ -511,9 +511,9 @@ docker:print-wrapper [--profile=PROFILE] [--name=NAME] [--image=IMAGE] [--shell=
 Options:
   --profile=PROFILE  full (default) or minimal
   --name=NAME        Shell function name
-                     (default: reli for full, reli-view for minimal)
+                     (default: phossil for full, phossil-view for minimal)
   --image=IMAGE      Image reference
-                     (default: reliforp/reli-prof:<current-version>)
+                     (default: phossil/phossil:<current-version>)
   --shell=SHELL      Target shell syntax: bash|zsh|posix (default: posix)
 ```
 
@@ -531,18 +531,18 @@ portable probe proves unreliable in practice.
 
 When `--profile=minimal`, the emitted output includes a leading comment
 block listing the commands classified as `DockerProfile::Minimal` (for
-user reference), gathered via reflection over the `ReliCommand`
+user reference), gathered via reflection over the `PhossilCommand`
 subclasses.
 
 Non-zero exit on unknown shell, unknown profile, or malformed option.
 
 ## Implementation scope
 
-1. **`src/Command/ReliCommand.php` (new abstract base)** — defines
+1. **`src/Command/PhossilCommand.php` (new abstract base)** — defines
    `abstract public static function getDockerProfile(): DockerProfile`.
    Plus `src/Command/DockerProfile.php` enum (`Full`, `Minimal`).
 2. **Retarget every existing concrete command** from
-   `\Symfony\Component\Console\Command\Command` to `ReliCommand`, and
+   `\Symfony\Component\Console\Command\Command` to `PhossilCommand`, and
    implement `getDockerProfile()` on each. Mostly mechanical; the
    abstract method makes missing entries fatal at startup.
 3. **`src/Command/Docker/PrintWrapperCommand.php`** — new Symfony
@@ -555,7 +555,7 @@ Non-zero exit on unknown shell, unknown profile, or malformed option.
    (likely `config/console.php` or similar).
 5. **Core change: sidecar socket default** —
    `SidecarSettings::DEFAULT_SOCKET_PATH` resolution:
-   `$XDG_RUNTIME_DIR/reli/sidecar.sock` when `XDG_RUNTIME_DIR` is set,
+   `$XDG_RUNTIME_DIR/phossil/sidecar.sock` when `XDG_RUNTIME_DIR` is set,
    otherwise fail closed with an instructive error (no `/tmp` fallback
    — keep the privilege-boundary property). Parent dir created mode
    0700 with owner validation before bind.
@@ -565,7 +565,7 @@ Non-zero exit on unknown shell, unknown profile, or malformed option.
    - `tests/Command/Docker/PrintWrapperCommandTest.php` — snapshot of
      emitted output for each `--profile` × `--shell` combination.
    - `tests/Command/DockerProfileCoverageTest.php` — iterates
-     `Application::all()`, asserts each command is a `ReliCommand`
+     `Application::all()`, asserts each command is a `PhossilCommand`
      subclass and `getDockerProfile()` returns a known enum value.
      (Redundant given the abstract-method enforcement, but catches the
      "accidentally extended Symfony Command directly" case.)
@@ -573,17 +573,17 @@ Non-zero exit on unknown shell, unknown profile, or malformed option.
      mode.
    - Integration smoke test (optional, CI may skip if Docker
      unavailable): `docker run --rm --user $(id -u) --cap-add=SYS_PTRACE
-     reliforp/reli-prof:local --version` succeeds without `EPERM`.
+     phossil/phossil:local --version` succeeds without `EPERM`.
 8. **README.md** — replace "From Docker" snippet with the
    `eval "$(...)"` one-liner; also mention the `--profile=minimal`
    variant. Drop `sudo` from examples where it was only for ptrace
    permission. Add a privilege / trust surface warning section. Add
    a one-line troubleshooting note: "if a command fails unexpectedly
-   under `reli-view` (Minimal), reinstall with `--profile=full` and
+   under `phossil-view` (Minimal), reinstall with `--profile=full` and
    retry" — so first-time users don't have to diagnose the
    profile-mismatch case themselves.
 9. **`docs/docker-wrapper.md`** (new) — full reference: profile
-   comparison table, `RELI_DOCKER_EXTRA_ARGS` recipes, limitation
+   comparison table, `PHOSSIL_DOCKER_EXTRA_ARGS` recipes, limitation
    table (reproduced from this design), security notes, FAQ
    (distinguishing "which commands work under Minimal" from the
    profile runtime behaviour).
@@ -598,13 +598,13 @@ Non-zero exit on unknown shell, unknown profile, or malformed option.
 - Bundling phpspy in the default image.
 - Multi-PHP-version spawn (`-- php7.3 ...`) via alternate image tags.
 - PHP-based wrapper for Composer/Git installs (the host-PHP path uses
-  `./reli` natively; no wrapper needed).
+  `./phossil` natively; no wrapper needed).
 - Automatic argv path scanning to auto-`-v` mount out-of-cwd paths.
 - Wrapper-level runtime guard that refuses to run Full-profile commands
-  under the Minimal wrapper (the reli-side failure is considered
+  under the Minimal wrapper (the phossil-side failure is considered
   sufficient; a second enforcement layer adds maintenance cost without
   raising the security floor).
 - macOS-native / non-Linux host targeting. Docker Desktop's Linux VM
   can run the wrapper but only against Linux PHP processes inside
-  containers; host-native PHP on macOS / Windows is not in reli's
+  containers; host-native PHP on macOS / Windows is not in phossil's
   supported target set.

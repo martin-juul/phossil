@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Tls;
+namespace Phossil\Lib\Elf\Tls;
 
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceX64;
-use Reli\Lib\Process\RegisterReader\RegisterReaderException;
-use Reli\Lib\Process\RegisterReader\X64RegisterReader;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceX64;
+use Phossil\Lib\Process\RegisterReader\RegisterReaderException;
+use Phossil\Lib\Process\RegisterReader\X64RegisterReader;
 
 final class X64LinuxThreadPointerRetriever implements ThreadPointerRetrieverInterface
 {

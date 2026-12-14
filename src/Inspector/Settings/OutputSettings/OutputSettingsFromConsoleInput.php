@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Settings\OutputSettings;
+namespace Phossil\Inspector\Settings\OutputSettings;
 
 use Noodlehaus\Config;
 use PhpCast\NullableCast;
@@ -34,8 +34,8 @@ final class OutputSettingsFromConsoleInput
                 'output-format',
                 'f',
                 InputOption::VALUE_OPTIONAL,
-                'output format (template:phpspy|template:phpspy_with_opcode|template:json_lines|rbt|rbt-bundled).'
-                . ' Default: when -o ends with .rbt, rbt is selected; otherwise the configured template (phpspy).'
+                'output format (template:phpspy|template:phpspy_with_opcode|template:json_lines|magband|magband-bundled).'
+                . ' Default: when -o ends with .magband, magband is selected; otherwise the configured template (phpspy).'
             )
             ->addOption(
                 'template',
@@ -50,17 +50,17 @@ final class OutputSettingsFromConsoleInput
                 'path to write output from this tool (default: stdout)'
             )
             ->addOption(
-                'rbt-timestamps',
+                'magband-timestamps',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'timestamp mode for rbt format: none (compact, default) or delta (with timestamps)',
+                'timestamp mode for magband format: none (compact, default) or delta (with timestamps)',
                 'none',
             )
             ->addOption(
-                'rbt-compress',
+                'magband-compress',
                 null,
                 InputOption::VALUE_NONE,
-                'Gzip-compress completed rbt segments (daemon per-worker mode)',
+                'Gzip-compress completed magband segments (daemon per-worker mode)',
             )
         ;
     }
@@ -68,6 +68,11 @@ final class OutputSettingsFromConsoleInput
     public function createSettings(InputInterface $input): OutputSettings
     {
         $output_format = NullableCast::toString($input->getOption('output-format'));
+
+        // Legacy format names from before the magband rename.
+        if ($output_format === 'rbt' || $output_format === 'rbt-bundled') {
+            $output_format = $output_format === 'rbt' ? 'magband' : 'magband-bundled';
+        }
 
         // --template is a backward-compatible alias for --output-format=template:{name}
         if ($output_format === null) {
@@ -85,8 +90,9 @@ final class OutputSettingsFromConsoleInput
         }
 
         if ($output_format === null && is_string($output_path)) {
-            if (str_ends_with(strtolower($output_path), '.rbt')) {
-                $output_format = 'rbt';
+            $lower_path = strtolower($output_path);
+            if (str_ends_with($lower_path, '.magband') || str_ends_with($lower_path, '.rbt')) {
+                $output_format = 'magband';
             }
         }
 
@@ -101,16 +107,16 @@ final class OutputSettingsFromConsoleInput
             }
         }
 
-        /** @var string $rbt_timestamps */
-        $rbt_timestamps = $input->getOption('rbt-timestamps');
+        /** @var string $magband_timestamps */
+        $magband_timestamps = $input->getOption('magband-timestamps');
 
-        $rbt_compress = (bool)$input->getOption('rbt-compress');
+        $magband_compress = (bool)$input->getOption('magband-compress');
 
         return new OutputSettings(
             $output_format,
             $output_path,
-            $rbt_timestamps,
-            $rbt_compress,
+            $magband_timestamps,
+            $magband_compress,
         );
     }
 }

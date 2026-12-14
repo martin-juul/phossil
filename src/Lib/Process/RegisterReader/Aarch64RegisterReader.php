@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\RegisterReader;
+namespace Phossil\Lib\Process\RegisterReader;
 
-use Reli\Lib\Libc\Errno\Errno;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceAarch64;
-use Reli\Lib\Libc\Sys\Ptrace\PtraceRequest;
+use Phossil\Lib\Libc\Errno\Errno;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceAarch64;
+use Phossil\Lib\Libc\Sys\Ptrace\PtraceRequest;
 
 final class Aarch64RegisterReader
 {

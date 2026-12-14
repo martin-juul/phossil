@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,36 +11,36 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\C\RawString;
-use Reli\Lib\PhpInternals\Types\Php\PhpGlobStreamDataTail;
-use Reli\Lib\PhpInternals\Types\Php\PhpNetstreamData;
-use Reli\Lib\PhpInternals\Types\Php\PhpStdioStreamData;
-use Reli\Lib\PhpInternals\Types\Php\PhpStream;
-use Reli\Lib\PhpInternals\Types\Php\PhpStreamMemoryData;
-use Reli\Lib\PhpInternals\Types\Php\PhpStreamOps;
-use Reli\Lib\PhpInternals\Types\Php\PhpStreamTempData;
-use Reli\Lib\PhpInternals\Types\Php\PhpUserstreamData;
-use Reli\Lib\PhpInternals\Types\Zend\ZendResource;
-use Reli\Lib\PhpInternals\Types\Zend\ZendString;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpGlobStreamDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpNetstreamDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStdioStreamDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamTempDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpUserstreamDataMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendResourceMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ResourceContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\C\RawString;
+use Phossil\Lib\PhpInternals\Types\Php\PhpGlobStreamDataTail;
+use Phossil\Lib\PhpInternals\Types\Php\PhpNetstreamData;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStdioStreamData;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStream;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStreamMemoryData;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStreamOps;
+use Phossil\Lib\PhpInternals\Types\Php\PhpStreamTempData;
+use Phossil\Lib\PhpInternals\Types\Php\PhpUserstreamData;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendResource;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpGlobStreamDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpNetstreamDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStdioStreamDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpStreamTempDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\PhpUserstreamDataMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendResourceMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringSlotTailMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ResourceContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Emit a ZendResource node. Handles stream data collection inline.
@@ -57,7 +57,7 @@ final class EmitResourceJob implements CollectorJob
      *
      * The bound is generous on purpose: real allocations sit well under
      * 1 GiB even for large in-memory buffers, while every pathological
-     * shape reli has actually seen (multi-exabyte `len` from a stale
+     * shape phossil has actually seen (multi-exabyte `len` from a stale
      * php_stream_memory_data->data) lands many orders of magnitude
      * above it.
      */
@@ -333,7 +333,7 @@ final class EmitResourceJob implements CollectorJob
             $abstract_address,
             $ctx->zend_type_reader->sizeOf('php_stdio_stream_data'),
         ));
-        // The reli partial declaration only covers the leading 32 bytes
+        // The phossil partial declaration only covers the leading 32 bytes
         // (file/fd/bitfield/lock_flag/temp_name); register the full
         // allocation as it exists on a typical Linux x86_64 build:
         //   leading 32 + HAVE_MMAP last_mapped_addr/len 16 + struct stat 144
@@ -386,11 +386,11 @@ final class EmitResourceJob implements CollectorJob
      * `len` value below {@see self::MAX_PLAUSIBLE_STREAM_STRING_LEN}
      * will still slip through and produce a `region='outside'` row
      * downstream — including, in practice, the PHP 7.0..8.0 case where
-     * reli's `php_stream_memory_data` declaration mismatches the
+     * phossil's `php_stream_memory_data` declaration mismatches the
      * upstream raw-buffer layout (see the v80 skip in
      * `MemoryLocationsCollectorTest::testStreamResourceTracking` for the
      * full trail). The read-side filter introduced in #795
-     * ({@see \Reli\Inspector\Output\MemoryOutput\RegionFilter}) is the
+     * ({@see \Phossil\Inspector\Output\MemoryOutput\RegionFilter}) is the
      * safety net for that case.
      *
      * The cached path mirrors the previous inline block: if the
@@ -463,7 +463,7 @@ final class EmitResourceJob implements CollectorJob
             $abstract_address,
             $ctx->zend_type_reader->sizeOf('php_netstream_data_t'),
         ));
-        // The reli partial declaration only covers the leading
+        // The phossil partial declaration only covers the leading
         // php_socket_t fd. The full allocation on a typical Linux
         // x86_64 build is:
         //   socket 4 + addrlen 4 + sockaddr_storage 128 + is_blocked 4

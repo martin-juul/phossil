@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput;
+namespace Phossil\Inspector\Output\MemoryOutput;
 
 /**
  * Single source of truth for the size-attribution region policy.
  *
  * Memory locations carry a `region` tag assigned by
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries::classifyRegion}.
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionAnalyzer\RegionBoundaries::classifyRegion}.
  * Locations whose region is `'outside'` (the catch-all the classifier
  * returns when the address sits in none of the tracked allocator
  * regions) are typically dangling/persistent allocations whose `size`
  * is read from arbitrary bytes — for example, a stale
  * `php_stream_memory_data->data` walked by
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job\EmitResourceJob::collectMemoryStreamData}
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job\EmitResourceJob::collectMemoryStreamData}
  * is dereferenced as a `zend_string` whose `len` field reads as a
  * multi-exabyte garbage value, and `getSize() = len + 24` follows.
  *

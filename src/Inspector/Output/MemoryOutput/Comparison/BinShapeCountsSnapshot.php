@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 /**
  * Decode the JSON-serialised `bin_shape_counts` summary entry written by
- * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\BinWalkResult::toSummaryShapeCountsArray}.
+ * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk\BinWalkResult::toSummaryShapeCountsArray}.
  *
  * Returns a flat map keyed by `bin_num => label => row` so the comparison
  * generator can do a straight outer-join on (bin, shape) without having

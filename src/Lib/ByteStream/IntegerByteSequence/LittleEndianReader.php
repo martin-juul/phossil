@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\ByteStream\IntegerByteSequence;
+namespace Phossil\Lib\ByteStream\IntegerByteSequence;
 
-use Reli\Lib\ByteStream\ByteReaderInterface;
-use Reli\Lib\Integer\UInt64;
+use Phossil\Lib\ByteStream\ByteReaderInterface;
+use Phossil\Lib\Integer\UInt64;
 
 use function unpack;
 

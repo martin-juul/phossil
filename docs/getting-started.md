@@ -1,19 +1,19 @@
-# Getting started with reli
+# Getting started with phossil
 
 This page walks you from nothing to your first useful trace. If you
-already know what reli is and just need the command reference, jump
+already know what phossil is and just need the command reference, jump
 to the [documentation index](README.md) or the [README](../README.md).
 
-## What reli gives you
+## What phossil gives you
 
-reli is a sampling profiler (and VM state inspector) that reads a
+phossil is a sampling profiler (and VM state inspector) that reads a
 running PHP process from the outside — no extension to load, no code
 changes to the target. Four broad capabilities:
 
 - **Where time is spent** — periodic call-stack samples, optionally
   with C-level frames and executing-opcode detail. Output to the
-  compact `.rbt` binary format (or phpspy-compatible text) and
-  browse with `rbt:explore` / `rbt:analyze`.
+  compact `.magband` binary format (or phpspy-compatible text) and
+  browse with `magband:explore` / `magband:analyze`.
 - **Where memory is used** — reconstruct the PHP heap into a
   queryable graph. `.rmem` is the fastest on-disk format and is what
   every analyser reads natively: browse interactively with
@@ -43,7 +43,7 @@ For the full catalogue of tasks-and-commands, see the
 - 64bit Linux x86_64 (or AArch64, experimental)
 - `FFI` extension enabled
 - `PCNTL` extension enabled
-- Ability to `ptrace(2)` the target — usually running reli as root, or granting `CAP_SYS_PTRACE`
+- Ability to `ptrace(2)` the target — usually running phossil as root, or granting `CAP_SYS_PTRACE`
 
 ### Target PHP process
 
@@ -63,22 +63,22 @@ For the full catalogue of tasks-and-commands, see the
 The Docker image is the easiest starting point — PHP 8.5, FFI, and
 PCNTL pre-built, no host toolchain needed (the published image runs
 on PHP 8.5 even though the supported runner floor is 8.4). A one-line command
-installs a shell function `reli` so the rest of this doc works
+installs a shell function `phossil` so the rest of this doc works
 exactly as written, with no docker flag incantations to remember:
 
 ```bash
-eval "$(docker run --rm --pull=always reliforp/reli-prof docker:print-wrapper)"
+eval "$(docker run --rm --pull=always phossil/phossil docker:print-wrapper)"
 ```
 
 Then, still in the same shell:
 
 ```bash
-reli --version
+phossil --version
 ```
 
 `--pull=always` is required, not optional polish: a stale local
 `:latest` either lacks `docker:print-wrapper` outright (pre-0.12) or
-silently emits a wrapper pinned to an older reli release. See
+silently emits a wrapper pinned to an older phossil release. See
 [docker-wrapper.md § Install](docker-wrapper.md#install) for the full
 breakdown — the short version is "always pass the flag at first
 install and at every upgrade".
@@ -90,77 +90,77 @@ directly, that re-runs `docker run` on every shell start (slow, and
 breaks shell startup if the Docker daemon is down):
 
 ```bash
-mkdir -p ~/.local/share/reli
-docker run --rm --pull=always reliforp/reli-prof docker:print-wrapper > ~/.local/share/reli/wrapper.sh
-echo 'source ~/.local/share/reli/wrapper.sh' >> ~/.bashrc   # or ~/.zshrc
+mkdir -p ~/.local/share/phossil
+docker run --rm --pull=always phossil/phossil docker:print-wrapper > ~/.local/share/phossil/wrapper.sh
+echo 'source ~/.local/share/phossil/wrapper.sh' >> ~/.bashrc   # or ~/.zshrc
 ```
 
 To upgrade, re-run the same command — the wrapper bakes a concrete
 image tag at install time, so re-running with `--pull=always` is the
 canonical upgrade path.
 
-The wrapper runs each `reli` invocation as a container with
-`--cap-add=SYS_PTRACE --pid=host --network=host`, which gives reli
+The wrapper runs each `phossil` invocation as a container with
+`--cap-add=SYS_PTRACE --pid=host --network=host`, which gives phossil
 the access it needs to profile PHP processes on the host. See
 [docker-wrapper.md](docker-wrapper.md) for the security trade-offs
-and for the lower-privilege `reli-view` variant (viewer-only, safe
+and for the lower-privilege `phossil-view` variant (viewer-only, safe
 on shared hosts):
 
 ```bash
-eval "$(docker run --rm --pull=always reliforp/reli-prof docker:print-wrapper --profile=minimal)"
+eval "$(docker run --rm --pull=always phossil/phossil docker:print-wrapper --profile=minimal)"
 ```
 
-The minimal profile installs the shell function as `reli-view` (not
-`reli`), so the two profiles can coexist; invoke it as `reli-view
-rbt:explore trace.rbt`, etc. If a command fails unexpectedly under
-`reli-view`, reinstall with `--profile=full` and retry — `reli-view`
+The minimal profile installs the shell function as `phossil-view` (not
+`phossil`), so the two profiles can coexist; invoke it as `phossil-view
+magband:explore trace.magband`, etc. If a command fails unexpectedly under
+`phossil-view`, reinstall with `--profile=full` and retry — `phossil-view`
 intentionally omits the host privileges needed for attaching to live
 processes.
 
 ### From Composer
 
 ```bash
-composer create-project reliforp/reli-prof
-cd reli-prof
-./reli
+composer create-project phossil/phossil
+cd phossil
+./phossil
 ```
 
 ### From Git
 
 ```bash
-git clone git@github.com:reliforp/reli-prof.git
-cd reli-prof
+git clone git@github.com:phossil/phossil.git
+cd phossil
 composer install
-./reli
+./phossil
 ```
 
-> The rest of this page uses **`reli`** as the command name, matching
+> The rest of this page uses **`phossil`** as the command name, matching
 > the Docker-wrapper install above. On a native checkout (Composer or
-> Git) the equivalent command is `./reli` — substitute as you read.
+> Git) the equivalent command is `./phossil` — substitute as you read.
 >
-> The `./reli` shebang is `#!/usr/bin/env php`, so the `php` on your
+> The `./phossil` shebang is `#!/usr/bin/env php`, so the `php` on your
 > `PATH` must be **8.4+**. If your default is older — or if your
 > distro only installs versioned binaries like `php8.4` without an
-> unversioned `php` symlink — invoke reli explicitly with the
+> unversioned `php` symlink — invoke phossil explicitly with the
 > versioned interpreter:
 >
 > ```bash
-> php8.4 ./reli ...
+> php8.4 ./phossil ...
 > ```
 >
 > On Debian / Ubuntu you can additionally repoint the default with
 > `sudo update-alternatives --set php /usr/bin/php8.4` so that
-> `./reli` works directly. Other distros use different mechanisms
+> `./phossil` works directly. Other distros use different mechanisms
 > (`alternatives` on Fedora / RHEL, manual symlinks elsewhere); the
 > versioned-interpreter form above is the portable fallback. The
 > Docker wrapper sidesteps this entirely.
 
 ## 2. Smoke test
 
-Trace a throwaway PHP command to confirm reli can see inside the VM:
+Trace a throwaway PHP command to confirm phossil can see inside the VM:
 
 ```bash
-$ reli inspector:trace -- php -r "for(;;){usleep(10000);}"
+$ phossil inspector:trace -- php -r "for(;;){usleep(10000);}"
 0 usleep <internal>:-1
 1 <main> Command line code:1
 
@@ -181,17 +181,17 @@ Amazon Linux 2 memory maps).
 ## 3. Your first real trace
 
 The recommended capture format for anything beyond eyeballing is
-`.rbt` — a compact binary format (~370× smaller than phpspy text,
-and what `rbt:explore` / `rbt:analyze` are built around).
+`.magband` — a compact binary format (~370× smaller than phpspy text,
+and what `magband:explore` / `magband:analyze` are built around).
 
-Run your workload in one terminal, attach reli from another:
+Run your workload in one terminal, attach phossil from another:
 
 ```bash
 # Terminal A: something to profile
 php ./your-script.php
 
 # Terminal B: attach and capture for ~10 s, then Ctrl-C
-# (-f rbt is implied by the .rbt extension on -o)
+# (-f magband is implied by the .magband extension on -o)
 # pgrep -nfx matches the newest process whose full command line is exactly
 # `php ./your-script.php` -- the `x` avoids picking up the enclosing shell
 # (whose own /proc/<pid>/cmdline can contain "your-script.php" when this line
@@ -199,21 +199,21 @@ php ./your-script.php
 # keeps the result to one PID even if you ran the script more than once.
 # Plain `pgrep -nf your-script.php` works in an interactive shell but silently
 # returns the wrong PID inside those wrappers.
-reli inspector:trace -p "$(pgrep -nfx 'php ./your-script.php')" -o trace.rbt
+phossil inspector:trace -p "$(pgrep -nfx 'php ./your-script.php')" -o trace.magband
 ```
 
 The target process must be reachable with `ptrace(2)`. Under the
 Docker wrapper this is already handled (the container has
-`CAP_SYS_PTRACE`). On a native install you need either to run reli
+`CAP_SYS_PTRACE`). On a native install you need either to run phossil
 as root (`sudo`) or set `CAP_SYS_PTRACE` on the `php` binary you
-use to run reli.
+use to run phossil.
 
 ## 4. Read the trace
 
 Drop into the interactive TUI:
 
 ```bash
-reli rbt:explore trace.rbt
+phossil magband:explore trace.magband
 ```
 
 From here you can:
@@ -223,22 +223,22 @@ From here you can:
 - Press `c` to toggle the opcode column.
 - Press `?` for the full keymap.
 
-Full walkthrough: [tracing/rbt-analyze-and-explore.md](tracing/rbt-analyze-and-explore.md).
+Full walkthrough: [tracing/magband-analyze-and-explore.md](tracing/magband-analyze-and-explore.md).
 
-If you prefer a one-shot text report, `rbt:analyze < trace.rbt`
+If you prefer a one-shot text report, `magband:analyze < trace.magband`
 prints hot frames, callers/callees of a regex, and a live tail —
-see the same doc. (`rbt:analyze` reads from stdin so it pipes well
+see the same doc. (`magband:analyze` reads from stdin so it pipes well
 into shell scripts and AI assistants.)
 
 To feed the trace into an existing visualiser (speedscope,
 Flamegraph SVG, pprof, callgrind, …) use the converters:
 
 ```bash
-reli converter:speedscope <trace.rbt >profile.speedscope.json
-reli converter:flamegraph <trace.rbt >flame.svg
+phossil converter:speedscope <trace.magband >profile.speedscope.json
+phossil converter:flamegraph <trace.magband >flame.svg
 ```
 
-Full list and `.rbt` format details: [tracing/binary-trace-format.md](tracing/binary-trace-format.md).
+Full list and `.magband` format details: [tracing/binary-trace-format.md](tracing/binary-trace-format.md).
 
 ## 5. Where to go next
 

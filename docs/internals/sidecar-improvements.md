@@ -1,7 +1,7 @@
 # Sidecar — Improvement Notes
 
 Design and follow-up notes for `inspector:sidecar` and the standalone
-`reliforp/reli-prof-sidecar-client` package, accumulated around the
+`phossil/phossil-sidecar-client` package, accumulated around the
 0.12.0 launch. Items marked `[x]` shipped in 0.12.0; the rest are
 tracked candidates for 0.12.x.
 
@@ -18,7 +18,7 @@ code shifts.
 The following landed together as the "0.12.0 launch polish" change:
 
 - [x] **F1** — Quick Start in `docs/monitoring/sidecar.md` rewritten to
-      use the default `$XDG_RUNTIME_DIR/reli/sidecar.sock`, with an
+      use the default `$XDG_RUNTIME_DIR/phossil/sidecar.sock`, with an
       explicit `mkdir + chmod 0700` snippet for hosts where
       `XDG_RUNTIME_DIR` is unset. Server Options table fixed to show
       the actual default.
@@ -249,7 +249,7 @@ return SidecarClientResponse::fromJson(trim($response));   // bad JSON also null
 "Connection refused", "read timeout", and "malformed JSON" are all
 indistinguishable to the caller — every failure is `null`.
 `MemoryLimitHandler` reports a fixed string,
-`'failed to connect to reli sidecar'`.
+`'failed to connect to phossil sidecar'`.
 
 ### Proposal
 
@@ -426,7 +426,7 @@ response and very much do want to release the worker slot.
 ### F1. Socket parent directory requirement in Quick Start
 
 `docs/monitoring/sidecar.md` Quick Start uses
-`--socket=/tmp/reli-sidecar.sock`, but
+`--socket=/tmp/phossil-sidecar.sock`, but
 `SocketPathResolver::assertParentSafe()` requires the parent directory
 to be mode 0700. `/tmp` is typically 0777, so the example crashes:
 
@@ -437,16 +437,16 @@ Run: chmod 0700 '/tmp'
 ```
 
 Fix: rewrite the example as
-`mkdir -p /tmp/reli-run && chmod 0700 /tmp/reli-run` followed by
-`--socket=/tmp/reli-run/sidecar.sock`, or steer users toward the
-default `$XDG_RUNTIME_DIR/reli/sidecar.sock`.
+`mkdir -p /tmp/phossil-run && chmod 0700 /tmp/phossil-run` followed by
+`--socket=/tmp/phossil-run/sidecar.sock`, or steer users toward the
+default `$XDG_RUNTIME_DIR/phossil/sidecar.sock`.
 
 ### F2. Packagist install path
 
 [x] **Shipped in 0.12.0.** "Installing the client code in your
 application" in `docs/monitoring/sidecar.md` lists three options and
-recommends the standalone `reliforp/reli-prof-sidecar-client` package
-over the full `reliforp/reli-prof` dependency or hand-vendoring. The
+recommends the standalone `phossil/phossil-sidecar-client` package
+over the full `phossil/phossil` dependency or hand-vendoring. The
 mirror is tagged on the same `0.12.0` version as upstream (policy:
 mirror tag = upstream tag, exactly — see
 `docs/internals/sidecar-release-process.md`), and the install snippet
@@ -472,7 +472,7 @@ A single "Operations" section in `sidecar.md` to consolidate:
 Add `tests/e2e/sidecar-client/` containing:
 
 1. `composer.json` — either a path repository pointing to
-   `../../reli-prof-sidecar-client`, or pinning Packagist's `^0.12`.
+   `../../phossil-sidecar-client`, or pinning Packagist's `^0.12`.
 2. A bootstrap + benchmark fixture (the moral equivalent of the
    `bench.php` we used during this check).
 3. A PHPUnit case that boots `dockerd`, starts the sidecar in the
@@ -523,12 +523,12 @@ type) remain open discussion items rather than tracked tasks.
 
 ## Operational notes that informed this document
 
-- The Packagist mirror at `reliforp/reli-prof-sidecar-client`
+- The Packagist mirror at `phossil/phossil-sidecar-client`
   tracks the upstream maintenance branch via the GitHub → Packagist
   webhook and is tagged in lockstep with upstream
-  (`reli 0.12.x ⇒ client 0.12.x`); see
+  (`phossil 0.12.x ⇒ client 0.12.x`); see
   `docs/internals/sidecar-release-process.md`.
-- `/tmp/reli-dumps/` (or whatever `--output-dir` points at) is
+- `/tmp/phossil-dumps/` (or whatever `--output-dir` points at) is
   auto-rotated by `--disk-usage-limit` (default `1G`). Stress
   testing for the H series should keep an eye on this — when the
   rotator deletes a dump that an orphan reference still mentions

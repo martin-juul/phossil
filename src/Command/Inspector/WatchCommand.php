@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,61 +11,61 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use Amp\CancelledException;
 use Amp\DeferredCancellation;
-use Reli\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
-use Reli\Inspector\Watch\Daemon\Context\PhpWatchContextCreator;
-use Reli\Inspector\Watch\Daemon\Controller\PhpWatchControllerInterface;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchDetachMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTraceNotifyMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerExitMessage;
-use Reli\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerMessage;
-use Reli\Inspector\Output\TraceOutput\TraceOutputFactory;
-use Reli\Inspector\RetryingLoopProvider;
-use Reli\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
-use Reli\Inspector\Settings\OutputSettings\OutputSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
-use Reli\Inspector\Settings\WatchSettings\WatchSettingsFromConsoleInput;
-use Reli\Inspector\TargetProcess\TargetProcessResolver;
-use Reli\Inspector\TraceLoopProvider;
-use Reli\Lib\Console\EchoBackCanceller;
-use Reli\Lib\Directory\AppDirectory;
-use Reli\Lib\Log\Log;
+use Phossil\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
+use Phossil\Inspector\Watch\Daemon\Context\PhpWatchContextCreator;
+use Phossil\Inspector\Watch\Daemon\Controller\PhpWatchControllerInterface;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchDetachMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTraceNotifyMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerExitMessage;
+use Phossil\Inspector\Watch\Daemon\Protocol\Message\WatchTriggerMessage;
+use Phossil\Inspector\Output\TraceOutput\TraceOutputFactory;
+use Phossil\Inspector\RetryingLoopProvider;
+use Phossil\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TargetProcessSettings\TargetProcessSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettings;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettingsFromConsoleInput;
+use Phossil\Inspector\TargetProcess\TargetProcessResolver;
+use Phossil\Inspector\TraceLoopProvider;
+use Phossil\Lib\Console\EchoBackCanceller;
+use Phossil\Lib\Directory\AppDirectory;
+use Phossil\Lib\Log\Log;
 use Revolt\EventLoop;
-use Reli\Inspector\Watch\Action\ActionInterface;
-use Reli\Inspector\Watch\ActionFactory;
-use Reli\Inspector\Watch\CooldownManager;
-use Reli\Inspector\Watch\CpuUsageReader;
-use Reli\Inspector\Watch\DiskUsageTracker;
-use Reli\Inspector\Watch\HeapStats;
-use Reli\Inspector\Watch\HeapStatsReader;
-use Reli\Inspector\Watch\RssReader;
-use Reli\Inspector\Watch\TraceSession;
-use Reli\Inspector\Watch\TriggerFactory;
-use Reli\Inspector\Watch\TriggerPhase;
-use Reli\Inspector\Watch\TriggerStateTracker;
-use Reli\Inspector\Watch\VariableReader;
-use Reli\Inspector\Watch\VariableSpec;
-use Reli\Inspector\Watch\Trigger\CpuUsageTrigger;
-use Reli\Inspector\Watch\Trigger\RssUsageTrigger;
-use Reli\Inspector\Watch\Trigger\TriggerInterface;
-use Reli\Inspector\Watch\Trigger\VariableValueTrigger;
-use Reli\Inspector\Watch\TriggerEvent;
-use Reli\Inspector\Watch\WatchContext;
-use Reli\Lib\Elf\Process\BinaryAnalysisCache;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
-use Reli\Lib\PhpProcessReader\CallTraceReader\TraceCache;
-use Reli\Lib\PhpProcessReader\PhpGlobalsFinder;
-use Reli\Lib\PhpProcessReader\PhpVersionDetector;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Inspector\Watch\Action\ActionInterface;
+use Phossil\Inspector\Watch\ActionFactory;
+use Phossil\Inspector\Watch\CooldownManager;
+use Phossil\Inspector\Watch\CpuUsageReader;
+use Phossil\Inspector\Watch\DiskUsageTracker;
+use Phossil\Inspector\Watch\HeapStats;
+use Phossil\Inspector\Watch\HeapStatsReader;
+use Phossil\Inspector\Watch\RssReader;
+use Phossil\Inspector\Watch\TraceSession;
+use Phossil\Inspector\Watch\TriggerFactory;
+use Phossil\Inspector\Watch\TriggerPhase;
+use Phossil\Inspector\Watch\TriggerStateTracker;
+use Phossil\Inspector\Watch\VariableReader;
+use Phossil\Inspector\Watch\VariableSpec;
+use Phossil\Inspector\Watch\Trigger\CpuUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\RssUsageTrigger;
+use Phossil\Inspector\Watch\Trigger\TriggerInterface;
+use Phossil\Inspector\Watch\Trigger\VariableValueTrigger;
+use Phossil\Inspector\Watch\TriggerEvent;
+use Phossil\Inspector\Watch\WatchContext;
+use Phossil\Lib\Elf\Process\BinaryAnalysisCache;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\TraceCache;
+use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
+use Phossil\Lib\PhpProcessReader\PhpVersionDetector;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -73,11 +73,11 @@ use Symfony\Component\Console\Output\OutputInterface;
 use function Amp\async;
 use function Amp\Future\await;
 use function fread;
-use function Reli\Lib\Defer\defer;
+use function Phossil\Lib\Defer\defer;
 
 use const STDIN;
 
-final class WatchCommand extends ReliCommand
+final class WatchCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -178,7 +178,7 @@ final class WatchCommand extends ReliCommand
         // in the closure's use clause. Capture into a fresh variable so the
         // narrowed type `TargetPhpSettings<value-of<ALL_SUPPORTED_VERSIONS>>`
         // flows into the poll loop closure.
-        /** @var \Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<value-of<\Reli\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $narrowed_target_php_settings */
+        /** @var \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS>> $narrowed_target_php_settings */
         $narrowed_target_php_settings = $target_php_settings;
 
         $eg_address = $this->retrying_loop_provider->do(
@@ -647,8 +647,8 @@ final class WatchCommand extends ReliCommand
     private function executeDaemonMode(
         InputInterface $input,
         OutputInterface $output,
-        \Reli\Inspector\Settings\WatchSettings\WatchSettings $watch_settings,
-        \Reli\Inspector\Settings\GetTraceSettings\GetTraceSettings $get_trace_settings,
+        \Phossil\Inspector\Settings\WatchSettings\WatchSettings $watch_settings,
+        \Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettings $get_trace_settings,
         bool $no_cache,
     ): int {
         $daemon_settings = $this->daemon_settings_from_console_input->createSettings($input);
@@ -762,7 +762,7 @@ final class WatchCommand extends ReliCommand
 
         // Enrich TargetProcessDescriptor with CG address for watch
         $watch_descriptor_retriever
-            = new \Reli\Inspector\Watch\Daemon\Searcher\WatchDescriptorRetriever(
+            = new \Phossil\Inspector\Watch\Daemon\Searcher\WatchDescriptorRetriever(
                 $this->php_globals_finder,
                 $this->php_version_detector,
             );
@@ -857,7 +857,7 @@ final class WatchCommand extends ReliCommand
                                     timestamp: $result->event->timestamp,
                                     previous: null,
                                 );
-                                $process = new \Reli\Lib\Process\ProcessSpecifier($result->pid);
+                                $process = new \Phossil\Lib\Process\ProcessSpecifier($result->pid);
                                 if (!$quiet) {
                                     $output->writeln(sprintf(
                                         '<info>[EXIT] PID=%d | trigger=%s | %s</info>',
@@ -888,7 +888,7 @@ final class WatchCommand extends ReliCommand
                                 daemon_php_version: $result->php_version,
                             );
 
-                            $process = new \Reli\Lib\Process\ProcessSpecifier($result->pid);
+                            $process = new \Phossil\Lib\Process\ProcessSpecifier($result->pid);
 
                             // Lifecycle handling for one-shot on-enter actions (log, exec, etc.)
                             // Continuous trace is handled worker-side.
@@ -957,7 +957,7 @@ final class WatchCommand extends ReliCommand
                                         timestamp: \microtime(true),
                                         previous: null,
                                     );
-                                    $process = new \Reli\Lib\Process\ProcessSpecifier($result->pid);
+                                    $process = new \Phossil\Lib\Process\ProcessSpecifier($result->pid);
                                     if (!$quiet) {
                                         $output->writeln(sprintf(
                                             '<info>[EXIT] PID=%d | %s | process detached</info>',

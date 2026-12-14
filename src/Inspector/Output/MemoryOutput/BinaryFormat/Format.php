@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\BinaryFormat;
+namespace Phossil\Inspector\Output\MemoryOutput\BinaryFormat;
 
 /**
  * Constants for the .rmem binary intermediate format.
@@ -23,7 +23,7 @@ namespace Reli\Inspector\Output\MemoryOutput\BinaryFormat;
  */
 final class Format
 {
-    public const MAGIC = "RMEM";
+    public const MAGIC = "PMEM";
     public const VERSION = 1;
 
     /** Header is exactly 64 bytes */
@@ -39,7 +39,7 @@ final class Format
     /**
      * The on-disk `node_sizes` section was written with the
      * size-attribution region policy already applied
-     * ({@see \Reli\Inspector\Output\MemoryOutput\RegionFilter}). Readers
+     * ({@see \Phossil\Inspector\Output\MemoryOutput\RegionFilter}). Readers
      * that see this flag may load `node_sizes` straight into the
      * substrate without rescanning the locations section to refilter
      * by region; readers that don't see it must fall back to the

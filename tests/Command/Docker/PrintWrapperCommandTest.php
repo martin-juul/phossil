@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Docker;
+namespace Phossil\Command\Docker;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
@@ -28,14 +28,14 @@ class PrintWrapperCommandTest extends TestCase
         $command = new PrintWrapperCommand();
         $app->addCommand($command);
         // Two fake commands to make the allowlist non-trivial.
-        $minimalFake = new class ('fake:viewer') extends ReliCommand {
+        $minimalFake = new class ('fake:viewer') extends PhossilCommand {
             #[\Override]
             public static function getDockerProfile(): DockerProfile
             {
                 return DockerProfile::Minimal;
             }
         };
-        $fullFake = new class ('fake:attach') extends ReliCommand {
+        $fullFake = new class ('fake:attach') extends PhossilCommand {
             #[\Override]
             public static function getDockerProfile(): DockerProfile
             {
@@ -57,13 +57,13 @@ class PrintWrapperCommandTest extends TestCase
     {
         $out = $this->runWrapper(['--profile' => 'full']);
         $this->assertStringContainsString('full profile', $out);
-        $this->assertStringContainsString("reli() {", $out);
+        $this->assertStringContainsString("phossil() {", $out);
         $this->assertStringContainsString('--cap-add=SYS_PTRACE', $out);
-        $this->assertStringContainsString('--entrypoint /opt/reli/php-ptrace/php', $out);
+        $this->assertStringContainsString('--entrypoint /opt/phossil/php-ptrace/php', $out);
         $this->assertStringContainsString('--pid=host', $out);
         $this->assertStringContainsString('--network=host', $out);
-        $this->assertStringContainsString('reli_assert_scratch_safe()', $out);
-        $this->assertStringContainsString('reliforp/reli-prof:', $out);
+        $this->assertStringContainsString('phossil_assert_scratch_safe()', $out);
+        $this->assertStringContainsString('phossil/phossil:', $out);
         // XDG sub-paths the wrapper points -e env vars at must be
         // created up front so e.g. `inspector:sidecar`'s default
         // socket-path resolver finds $XDG_RUNTIME_DIR pointing at a
@@ -77,7 +77,7 @@ class PrintWrapperCommandTest extends TestCase
     public function testFullProfileIsDefault(): void
     {
         $out = $this->runWrapper([]);
-        $this->assertStringContainsString("reli() {", $out);
+        $this->assertStringContainsString("phossil() {", $out);
         $this->assertStringContainsString('--cap-add=SYS_PTRACE', $out);
     }
 
@@ -85,16 +85,16 @@ class PrintWrapperCommandTest extends TestCase
     {
         $out = $this->runWrapper(['--profile' => 'minimal']);
         $this->assertStringContainsString('minimal profile', $out);
-        $this->assertStringContainsString("reli-view() {", $out);
+        $this->assertStringContainsString("phossil-view() {", $out);
         $this->assertStringContainsString('--read-only', $out);
         $this->assertStringContainsString('--tmpfs /tmp', $out);
         $this->assertStringNotContainsString('--cap-add=SYS_PTRACE', $out);
         $this->assertStringNotContainsString('--entrypoint', $out);
         $this->assertStringNotContainsString('--pid=host', $out);
-        $this->assertStringNotContainsString('reli_assert_scratch_safe', $out);
+        $this->assertStringNotContainsString('phossil_assert_scratch_safe', $out);
     }
 
-    public function testMinimalProfileIncludesAllowlistFromReliCommands(): void
+    public function testMinimalProfileIncludesAllowlistFromPhossilCommands(): void
     {
         $out = $this->runWrapper(['--profile' => 'minimal']);
         // Minimal-classified fake should be listed, Full-classified should not.
@@ -113,24 +113,24 @@ class PrintWrapperCommandTest extends TestCase
     public function testImageOverrideChangesImageReference(): void
     {
         // Default profile is full, which overrides --entrypoint and so has
-        // to re-supply the absolute reli script path after the image.
-        // Absolute (not bare `reli`) so `-w "$PWD"` does not point PHP at
-        // a host CWD that has no `reli` next to it.
-        $out = $this->runWrapper(['--image' => 'myreg/reli:custom']);
-        $this->assertStringContainsString('myreg/reli:custom /app/reli "$@"', $out);
+        // to re-supply the absolute phossil script path after the image.
+        // Absolute (not bare `phossil`) so `-w "$PWD"` does not point PHP at
+        // a host CWD that has no `phossil` next to it.
+        $out = $this->runWrapper(['--image' => 'myreg/phossil:custom']);
+        $this->assertStringContainsString('myreg/phossil:custom /app/phossil "$@"', $out);
     }
 
     public function testMinimalProfileImageOverridePassesArgsToEntrypoint(): void
     {
-        // Minimal profile keeps the image's `php /app/reli` ENTRYPOINT, so
+        // Minimal profile keeps the image's `php /app/phossil` ENTRYPOINT, so
         // user-supplied args go straight after the image reference with no
         // extra script-path token in front.
         $out = $this->runWrapper([
             '--profile' => 'minimal',
-            '--image' => 'myreg/reli:custom',
+            '--image' => 'myreg/phossil:custom',
         ]);
-        $this->assertStringContainsString('myreg/reli:custom "$@"', $out);
-        $this->assertStringNotContainsString('myreg/reli:custom /app/reli "$@"', $out);
+        $this->assertStringContainsString('myreg/phossil:custom "$@"', $out);
+        $this->assertStringNotContainsString('myreg/phossil:custom /app/phossil "$@"', $out);
     }
 
     public function testUnknownProfileReturnsNonZero(): void
@@ -151,7 +151,7 @@ class PrintWrapperCommandTest extends TestCase
     public function testEmittedShellParsesUnderBash(): void
     {
         $out = $this->runWrapper(['--profile' => 'full']);
-        $tmp = tempnam(sys_get_temp_dir(), 'reli-wrapper-');
+        $tmp = tempnam(sys_get_temp_dir(), 'phossil-wrapper-');
         try {
             file_put_contents($tmp, $out);
             $exitCode = 0;

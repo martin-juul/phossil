@@ -1,9 +1,9 @@
-# Similar tools, and when to pick reli
+# Similar tools, and when to pick phossil
 
 A field guide to PHP profilers and memory-analysis tools. The
-ecosystem is mature; reli stands on the shoulders of the tools
+ecosystem is mature; phossil stands on the shoulders of the tools
 listed here, and the goal of this page is to help you pick the
-right one for *your* situation — including "don't pick reli, pick
+right one for *your* situation — including "don't pick phossil, pick
 X" where X fits better.
 
 This page is intentionally table-heavy. Prose lives in collapsed
@@ -25,7 +25,7 @@ and reproducer scripts in [`bench/`](bench/).
 
 | Tool | Category | OSS | ZTS | Line-level | Production-oriented | Pick if you want… |
 |---|---|---|---|---|---|---|
-| **reli** | external sampler | MIT | ✓ | ✓ (opline) | ✓ | depth analysis, ZTS, native frames, no extension to install, attach to a running unfamiliar process |
+| **phossil** | external sampler | MIT | ✓ | ✓ (opline) | ✓ | depth analysis, ZTS, native frames, no extension to install, attach to a running unfamiliar process |
 | [phpspy](https://github.com/adsr/phpspy) | external sampler | MIT | NTS only | function-entry only | ✓ | the lightest pure-C sampler at typical depths and rates |
 | [Excimer](https://www.mediawiki.org/wiki/Excimer) | in-process sampler (timer) | Apache-2.0 | ✓ (beta) | ✓ (`getTrace`) | ✓ | a free production-grade sampler without a SaaS dep |
 | [Datadog](https://docs.datadoghq.com/profiler/enabling/php/) | in-process sampler (pthread) | Apache-2.0 + commercial backend | ✓ (`dd-trace-php` 0.99+) | ✓ | ✓ | always-on continuous profiling with a SaaS backend |
@@ -56,7 +56,7 @@ tool we'd reach for first; the rest of the page is the long
 version of the same question.
 
 - *Lowest target overhead, no extension required, OSS* →
-  **reli** or **phpspy**. reli for ZTS / native traces / JIT name
+  **phossil** or **phpspy**. phossil for ZTS / native traces / JIT name
   resolution / memory-graph analysis / unfamiliar production
   process; phpspy for the lightest pure-C sampler at typical depths
   and rates.
@@ -75,7 +75,7 @@ version of the same question.
 - *"Which function is allocating the most memory?"* →
   **Datadog allocations** (production) or **php-memprof** (dev).
 - *"Where is a leak coming from, by function?"* → **php-memprof**.
-- *"What objects exist in memory right now?"* → **reli**
+- *"What objects exist in memory right now?"* → **phossil**
   (actively maintained); **php-meminfo** is an older alternative
   (last release v1.1.1, 2021).
 
@@ -88,7 +88,7 @@ breakdown, and per-tool detail follow.
 
 | Category | How it works | Tools |
 |---|---|---|
-| **(1) External-process samplers** | Separate process reads target memory via `process_vm_readv`; no code is installed or executed inside the target | reli, phpspy |
+| **(1) External-process samplers** | Separate process reads target memory via `process_vm_readv`; no code is installed or executed inside the target | phossil, phpspy |
 | **(2) In-process timer-driven samplers** | PHP extension uses a timer / background thread to set Zend's VM-interrupt flag; the stack is read at the next safe point | Excimer, Datadog Continuous Profiler, Blackfire CP (uses Datadog under the hood) |
 | **(3) APM-style selective instrumentation** | PHP extension hooks only known framework integration points (HTTP / SQL / cache / template / event dispatch) — span / trace style | Tideways Timeline (default), New Relic (Observer API on PHP 8+), Blackfire classic Profiler (deterministic auto-instrumentation) |
 | **(4) Full per-function instrumentation** | Hook every PHP function call (`zend_execute_ex` or Observer API on every call) | longxinH/xhprof, Xdebug profile mode, SPX, Tideways Callgraph (opt-in) |
@@ -189,7 +189,7 @@ tool.
 
 | | Category | Production-oriented | ZTS | Native frames | JIT compat | JIT-name resolution | Output (Laravel × 2000) | OSS |
 |---|---|---|---|---|---|---|---|---|
-| **reli** | (1) | ✓ | yes | yes (DWARF) | yes | yes (perf map) | 33 KB (rbt+gzip, `-S`) / 108 KB (rbt, `-S`) | MIT |
+| **phossil** | (1) | ✓ | yes | yes (DWARF) | yes | yes (perf map) | 33 KB (magband+gzip, `-S`) / 108 KB (magband, `-S`) | MIT |
 | **phpspy** | (1) | ✓ | NTS only | no | yes | no | 553 KB (text, `-S`) | MIT |
 | **Excimer** | (2) | ✓ | yes (beta) | no | yes | n/a (sees PHP names via opline) | 847 KB (collapsed text) | Apache-2.0 |
 | **Datadog Profiler** | (2) | ✓ | yes (`dd-trace-php` 0.99+) | no | yes | n/a (PHP names via opline) | (SaaS, not measured locally) | Apache-2.0 + commercial backend |
@@ -210,7 +210,7 @@ for any workload where one function does a lot of work inline.
 
 | Tool | Line-level? | Source |
 |---|---|---|
-| reli, Excimer, Datadog, nikic/sample_prof | ✓ true (opline) | empirical + source-verified — see [`bench/RESULTS.md`][rb-line] |
+| phossil, Excimer, Datadog, nikic/sample_prof | ✓ true (opline) | empirical + source-verified — see [`bench/RESULTS.md`][rb-line] |
 | phpspy | ✗ function-entry line only | empirical |
 | Xdebug profile | ✗ function-entry only (cachegrind) | empirical |
 | xhprof, SPX, Tideways, New Relic, Blackfire (classic) | ✗ function-level / span-level only | output-format inspection / vendor docs |
@@ -238,23 +238,23 @@ For full numbers: [`bench/RESULTS.md`](bench/RESULTS.md) has
 the JIT-on / JIT-off / per-rate / per-depth / sampler-side CPU /
 real-world tables. For the operational summary: phpspy is the
 lighter tool at typical PHP stack depths (≤ 50) and rates
-(≤ 200 Hz); reli's bulk-stack-copy design pays off at deeper
+(≤ 200 Hz); phossil's bulk-stack-copy design pays off at deeper
 stacks and higher rates.
 
 <details>
 <summary>Tool-by-tool details</summary>
 
-#### reli (this project)
+#### phossil (this project)
 External sampler, MIT, written almost entirely in PHP and attaches
 via ptrace + `process_vm_readv`. No PHP extension required.
 Supports ZTS targets natively; can resolve native (C-level) frames
 via DWARF `.eh_frame` unwinding and JIT-compiled function names via
-the perf map / GDB JIT interface. Outputs a compact `.rbt` binary
+the perf map / GDB JIT interface. Outputs a compact `.magband` binary
 that converts to speedscope / pprof / flamegraph / callgrind /
 folded / phpspy text on demand.
 
 #### phpspy
-External sampler in C, MIT. Lower per-sample CPU than reli (C
+External sampler in C, MIT. Lower per-sample CPU than phossil (C
 beats PHP) and the highest practical sample rate at typical PHP
 stack depths, but **NTS only** on x86_64 Linux 3.2+ (aarch64
 experimental, PHP 8.3+). Outputs a single-line text format and
@@ -420,7 +420,7 @@ tool.
 | **A. Per-function memory delta** *(heuristic)* | "Which function's `memory_get_usage` went up the most?" — *not* the same as "which function allocated the most" | `zend_memory_usage()` at function entry/exit | xhprof, Tideways (Timeline & Callgraph), Xdebug (function trace), SPX, classic Blackfire Profiler, New Relic |
 | **B1. Allocation flow** | "Which functions are doing the most allocation work, regardless of whether the memory survives?" | Hook the Zend allocator, count bytes per allocation site | Datadog (statistical, ~4 MB sampling distance), php-memprof (full capture) |
 | **B2. Leak detection** | "Which functions allocated memory that hasn't been freed yet?" | Hook alloc *and* free, reconcile what's outstanding at dump time | **php-memprof** (its primary use case) |
-| **C. Live heap structure** | "What objects exist in memory right now, how big are they, and what holds references to them?" | Snapshot the heap and reconstruct the object graph | **reli**, [php-meminfo](https://github.com/BitOne/php-meminfo) |
+| **C. Live heap structure** | "What objects exist in memory right now, how big are they, and what holds references to them?" | Snapshot the heap and reconstruct the object graph | **phossil**, [php-meminfo](https://github.com/BitOne/php-meminfo) |
 
 <details>
 <summary>Why "memory per function" charts can mislead (Tideways' own write-up)</summary>
@@ -458,28 +458,28 @@ category of tool you reach for depends on the question.
 
 | | Category | Extension required | Production attach | Output | Diff/compare | OSS |
 |---|---|---|---|---|---|---|
-| **reli** | C (heap structure) | no | yes (dump-and-analyse) | `.rmem` (binary) / sqlite3 / json / report | yes | MIT |
+| **phossil** | C (heap structure) | no | yes (dump-and-analyse) | `.rmem` (binary) / sqlite3 / json / report | yes | MIT |
 | [**php-meminfo**](https://github.com/BitOne/php-meminfo) | C (heap structure) | yes | requires triggered dump from app code | JSON | no (manual) | MIT |
 | [**php-memprof**](https://github.com/arnaud-lb/php-memory-profiler) | B1 + **B2** | yes | high overhead, dev-only per upstream | callgrind / pprof / raw | n/a | MIT |
 | **Datadog allocations** | B1 | yes | yes (4 MB statistical sampling) | (Datadog backend) | n/a (gross flow only) | Apache-2.0 + backend |
 | **Tideways** memory metrics | A; B1 if the 2018 `mem.*` flags are still surfaced (unverified) | yes | yes (with caveats) | (Tideways backend) | n/a | closed |
 | xhprof / Xdebug / SPX / classic Blackfire / New Relic | A | yes | varies | various | n/a | mixed |
 
-### Where reli fits
+### Where phossil fits
 
-reli's primary memory use case is **category C**: capture the live
+phossil's primary memory use case is **category C**: capture the live
 heap as an object graph, with types and reference edges, so you
 can see what's actually there at a moment in time.
 
 Picking by question:
 
 - "Which function allocates the most bytes?" — Datadog allocations
-  (production) or php-memprof (dev). reli isn't designed for this.
+  (production) or php-memprof (dev). phossil isn't designed for this.
 - "Where is a leak coming from, by function?" — php-memprof (the
-  alloc/free reconciliation tool). reli's `compare` can show
+  alloc/free reconciliation tool). phossil's `compare` can show
   *what objects* grew between two snapshots, which often suffices.
 - "What's currently held — which objects exist, what's retaining
-  them, why isn't GC collecting them?" — reli is an actively
+  them, why isn't GC collecting them?" — phossil is an actively
   maintained option here; php-meminfo has long served this role
   but its last release was v1.1.1 in 2021.
 
@@ -492,7 +492,7 @@ and may not reflect current implementation details.
 
 | Component | License | Source available |
 |---|---|---|
-| reli, phpspy, php-memprof, php-meminfo | MIT | yes |
+| phossil, phpspy, php-memprof, php-meminfo | MIT | yes |
 | Excimer | Apache-2.0 | yes |
 | longxinH/xhprof | Apache-2.0 | yes |
 | SPX | GPL-3.0 | yes |
@@ -505,12 +505,12 @@ and may not reflect current implementation details.
 | All vendor SaaS backends (Datadog, New Relic, Tideways, Blackfire) | commercial | no |
 
 <details>
-<summary>A note on reli being implemented in PHP</summary>
+<summary>A note on phossil being implemented in PHP</summary>
 
 Most of the other sampling-space tools have their hot paths in
 native code (phpspy in C, Excimer's core in C, Datadog's profiler
-in Rust). reli is written almost entirely in PHP itself. This is
-a deliberate choice and it shapes where reli's strengths and
+in Rust). phossil is written almost entirely in PHP itself. This is
+a deliberate choice and it shapes where phossil's strengths and
 weaknesses fall.
 
 Where the PHP-implementation choice helps:
@@ -518,7 +518,7 @@ Where the PHP-implementation choice helps:
 - *Target-side overhead is very low in our benchmark suite.*
   Sampling happens in a separate process via `process_vm_readv`;
   the target only pays a brief ptrace stop per sample. The
-  slowness of reli's own analysis code does not slow down the
+  slowness of phossil's own analysis code does not slow down the
   target.
 - *No measurement distortion from per-call hooks.* Shared with
   the other samplers in category (1) and (2).
@@ -541,10 +541,10 @@ C: deep memory-graph analysis, ZTS support, native-stack
 unwinding integration, JIT-name resolution, custom output
 templates, an MCP server, an HTTP focus bus.
 
-reli also defers some of its profiler-side cost via the `.rbt`
+phossil also defers some of its profiler-side cost via the `.magband`
 binary trace format: live sampling writes a compact stream and the
 expensive analysis (name resolution, callee/caller aggregation)
-happens later at `rbt:analyze` / `rbt:explore` time, off the hot
+happens later at `magband:analyze` / `magband:explore` time, off the hot
 path.
 
 </details>
@@ -552,14 +552,14 @@ path.
 <details>
 <summary>phpspy in detail (the closest sibling)</summary>
 
-reli started out heavily inspired by [phpspy](https://github.com/adsr/phpspy);
+phossil started out heavily inspired by [phpspy](https://github.com/adsr/phpspy);
 the two have since diverged in scope. The detailed prose comparison
 here is kept because phpspy is the closest sibling and the most
 common point of confusion.
 
 #### Structural difference
 
-The main structural difference is that reli is written in almost
+The main structural difference is that phossil is written in almost
 pure PHP while phpspy is written in C. If you want to customise
 *what* and *how* information is captured, doing it in PHP is
 easier — at some performance cost. (Though we aim to keep that
@@ -567,23 +567,23 @@ cost modest.)
 
 #### ZTS PHP
 
-reli can find VM state from ZTS interpreters: daemon-mode traces
+phossil can find VM state from ZTS interpreters: daemon-mode traces
 of threads started via [ext-parallel](https://github.com/krakjoe/parallel)
 are captured automatically, which phpspy alone cannot do.
 `inspector:eg_address` exposes just the EG address so you can feed it to
 phpspy manually for ZTS targets, and the
 [hybrid phpspy mode](tracing/phpspy-hybrid.md) (`phpspy:trace` /
-`phpspy:daemon`) combines reli's ZTS-aware EG resolution with
+`phpspy:daemon`) combines phossil's ZTS-aware EG resolution with
 phpspy's fast C-based tracing.
 
-#### Capabilities reli has that phpspy doesn't (currently)
+#### Capabilities phossil has that phpspy doesn't (currently)
 
 - More accurate line numbers (opline-level — phpspy reports
   function-entry only, see [Line-level resolution](#line-level-resolution)).
 - Output format customisation via PHP templates.
 - Running-opcode output for each sample.
 - Automatic PHP-version detection from stripped binaries.
-- Compact binary trace format (`.rbt`) plus speedscope / pprof /
+- Compact binary trace format (`.magband`) plus speedscope / pprof /
   folded / callgrind / flamegraph converters
   (see [tracing/binary-trace-format.md](tracing/binary-trace-format.md)).
 - Deep memory-graph analysis of the target process.
@@ -595,9 +595,9 @@ phpspy's fast C-based tracing.
 Nothing above is technically unreachable from phpspy — these may
 land there one day.
 
-#### Capabilities phpspy has that reli doesn't (currently)
+#### Capabilities phpspy has that phossil doesn't (currently)
 
-- Lower memory footprint (8 MB RSS vs reli's 53 MB).
+- Lower memory footprint (8 MB RSS vs phossil's 53 MB).
 - Higher sustainable sampling rate at shallow stacks.
 - Mature, battle-tested in production at scale for years.
 
@@ -606,16 +606,16 @@ land there one day.
 - **phpspy** — for a straightforward NTS PHP target at typical
   stack depths and rates, where the priority is the lightest
   pure-C sampler. Variable peek at sample time exists in both via
-  `-e/--peek-var` (phpspy) and `--trace-var` (reli); reli's
+  `-e/--peek-var` (phpspy) and `--trace-var` (phossil); phossil's
   coverage may be a bit wider but they cover the same general
   capability.
-- **reli** — when you need any of those deeper capabilities,
+- **phossil** — when you need any of those deeper capabilities,
   want to customise capture/output in PHP, need ZTS support
   without extra plumbing, or are sampling deep stacks at high
   rates.
 - **hybrid (`phpspy:trace` / `phpspy:daemon`)** — phpspy's
   sampling speed on a ZTS target, or where you prefer
-  phpspy-rendered output but need reli's EG resolution. See
+  phpspy-rendered output but need phossil's EG resolution. See
   [tracing/phpspy-hybrid.md](tracing/phpspy-hybrid.md).
 
 </details>

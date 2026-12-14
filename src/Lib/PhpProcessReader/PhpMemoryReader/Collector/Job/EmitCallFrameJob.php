@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendExecuteData;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\CallFrameHeaderMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFrameContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFrameVariableTableContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendExecuteData;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\CallFrameHeaderMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFrameContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFrameVariableTableContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
 
 /**
  * Emit a single call frame node and push jobs for local variables and $this.
@@ -133,8 +133,8 @@ final class EmitCallFrameJob implements CollectorJob
         $closure_addr = $this->execute_data->getClosureObjectAddress($ctx->zend_type_reader);
         if ($closure_addr !== null) {
             try {
-                $closure_pointer = new \Reli\Lib\Process\Pointer\Pointer(
-                    \Reli\Lib\PhpInternals\Types\Zend\ZendObject::class,
+                $closure_pointer = new \Phossil\Lib\Process\Pointer\Pointer(
+                    \Phossil\Lib\PhpInternals\Types\Zend\ZendObject::class,
                     $closure_addr,
                     $ctx->zend_type_reader->sizeOf('zend_object'),
                 );
@@ -193,7 +193,7 @@ final class EmitCallFrameJob implements CollectorJob
         // zvals named-arg `SEND_*` opcodes push per named argument,
         // which are invisible to `zend_vm_calc_used_stack`'s reading
         // of `op_array.T`. Only honor the successor when it sits
-        // ABOVE this frame's reli-computed end AND inside the same
+        // ABOVE this frame's phossil-computed end AND inside the same
         // arena as this frame: $ctx->vm_stack_arena_lookup is already
         // populated by collectAll() before any EmitCallFrameJob runs,
         // so a same-arena check rules out hints that walk into a
@@ -319,7 +319,7 @@ final class EmitCallFrameJob implements CollectorJob
             break;
         }
         if ($has_variables) {
-            $variable_table_context = new \Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFrameVariableTableContext();
+            $variable_table_context = new \Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFrameVariableTableContext();
             $var_table_node_id = $ctx->emitNode(
                 $variable_table_context,
                 $parent,
@@ -354,8 +354,8 @@ final class EmitCallFrameJob implements CollectorJob
         $closure_addr = $execute_data->getClosureObjectAddress($ctx->zend_type_reader);
         if ($closure_addr !== null) {
             try {
-                $closure_pointer = new \Reli\Lib\Process\Pointer\Pointer(
-                    \Reli\Lib\PhpInternals\Types\Zend\ZendObject::class,
+                $closure_pointer = new \Phossil\Lib\Process\Pointer\Pointer(
+                    \Phossil\Lib\PhpInternals\Types\Zend\ZendObject::class,
                     $closure_addr,
                     $ctx->zend_type_reader->sizeOf('zend_object'),
                 );

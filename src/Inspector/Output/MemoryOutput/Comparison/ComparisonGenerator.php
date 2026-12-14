@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 use PhpCast\Cast;
-use Reli\Inspector\Output\MemoryOutput\Report\Finding;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingConfidence;
-use Reli\Inspector\Output\MemoryOutput\Report\FindingSeverity;
-use Reli\Inspector\Output\MemoryOutput\Report\ReportResult;
-use Reli\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
-use Reli\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo;
+use Phossil\Inspector\Output\MemoryOutput\Report\Finding;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingConfidence;
+use Phossil\Inspector\Output\MemoryOutput\Report\FindingSeverity;
+use Phossil\Inspector\Output\MemoryOutput\Report\ReportResult;
+use Phossil\Inspector\Output\MemoryOutput\Report\Substrate\SizeFormatter;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo;
 
 final class ComparisonGenerator
 {
@@ -181,7 +181,7 @@ final class ComparisonGenerator
                 $orphan_delta = $count_delta - $reachable_delta;
                 $out[] = new BinShapeDelta(
                     bin_num: $bin_num,
-                    bin_size: \Reli\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo::getSize($bin_num),
+                    bin_size: \Phossil\Lib\PhpInternals\Types\Zend\ZendMmBinsInfo::getSize($bin_num),
                     shape: $label,
                     baseline_count: $b['count'],
                     target_count: $t['count'],
@@ -206,7 +206,7 @@ final class ComparisonGenerator
     /**
      * Diff two region-map snapshots into Added / Grown / Shrunk / Removed
      * rows. The snapshot is persisted by analyze (see
-     * {@see \Reli\Lib\PhpProcessReader\PhpMemoryReader\RegionMap}) so this
+     * {@see \Phossil\Lib\PhpProcessReader\PhpMemoryReader\RegionMap}) so this
      * works on the rmem-only workflow without holding both rdumps.
      *
      * Identity key is `(kind, address)` rather than address alone — a

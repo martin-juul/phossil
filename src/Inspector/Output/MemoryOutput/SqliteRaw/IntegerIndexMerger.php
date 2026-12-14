@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\SqliteRaw;
+namespace Phossil\Inspector\Output\MemoryOutput\SqliteRaw;
 
 /**
  * K-way merger + index b-tree builder for indexes with the column
@@ -518,7 +518,7 @@ final class IntegerIndexMerger
      * Assembled with a single `implode` rather than per-cell
      * `substr_replace` writes — repeated `substr_replace` on a
      * 4 KiB string for every cell is O(N²) memory traffic and
-     * showed up at ~4 % of total ingest time on rbt:analyze. The
+     * showed up at ~4 % of total ingest time on magband:analyze. The
      * implode form does one linear pass over all cells.
      *
      * @param list<string> $cells

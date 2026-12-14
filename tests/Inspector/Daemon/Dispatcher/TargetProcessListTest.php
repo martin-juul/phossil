@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Dispatcher;
+namespace Phossil\Inspector\Daemon\Dispatcher;
 
-use Reli\BaseTestCase;
-use Reli\Lib\PhpInternals\ZendTypeReader;
+use Phossil\BaseTestCase;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
 
 class TargetProcessListTest extends BaseTestCase
 {

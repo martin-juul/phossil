@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Sidecar\Client;
+namespace Phossil\Sidecar\Client;
 
 /**
  * Registers a shutdown handler that requests a memory dump
- * from the reli sidecar daemon when a memory_limit error occurs.
+ * from the phossil sidecar daemon when a memory_limit error occurs.
  *
  * Usage:
  *   MemoryLimitHandler::register();
@@ -24,14 +24,14 @@ namespace Reli\Sidecar\Client;
  *   MemoryLimitHandler::register(
  *       socket_path: '/custom/path.sock',
  *       on_response: function (SidecarClientResponse $r) {
- *           error_log('reli dump: ' . $r->path);
+ *           error_log('phossil dump: ' . $r->path);
  *       },
  *   );
  *
  * Socket path is resolved via:
  *   1. $socket_path argument
- *   2. RELI_SIDECAR_SOCKET environment variable
- *   3. $XDG_RUNTIME_DIR/reli/sidecar.sock (throws if XDG_RUNTIME_DIR unset)
+ *   2. PHOSSIL_SIDECAR_SOCKET environment variable
+ *   3. $XDG_RUNTIME_DIR/phossil/sidecar.sock (throws if XDG_RUNTIME_DIR unset)
  *
  * ## Emergency Memory Reserve
  *
@@ -119,7 +119,7 @@ final class MemoryLimitHandler
 
             if ($response === null) {
                 if ($on_error !== null) {
-                    $on_error('failed to connect to reli sidecar');
+                    $on_error('failed to connect to phossil sidecar');
                 }
                 return;
             }
@@ -128,13 +128,13 @@ final class MemoryLimitHandler
                 $on_response($response);
             } elseif ($response->isOk()) {
                 error_log(sprintf(
-                    'reli-sidecar: memory dump saved to %s (%.1f MB)',
+                    'phossil-sidecar: memory dump saved to %s (%.1f MB)',
                     $response->path ?? '',
                     (float)($response->bytes ?? 0) / 1024.0 / 1024.0,
                 ));
             } else {
                 error_log(sprintf(
-                    'reli-sidecar: dump failed: %s',
+                    'phossil-sidecar: dump failed: %s',
                     $response->message ?? 'unknown error',
                 ));
             }

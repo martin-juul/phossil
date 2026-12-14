@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# External-sampler benchmarks: phpspy and reli, both attaching to the
+# External-sampler benchmarks: phpspy and phossil, both attaching to the
 # target benchmark process. We measure the *target's* self-reported wall
 # time with the sampler attached vs not (= baseline already in raw.csv).
 #
 # Two attach strategies:
 #   - phpspy: launch target in background with a startup delay wrapper,
 #     attach phpspy by PID.
-#   - reli: have reli launch the target via `-- cmd args`. This way
-#     reli's startup happens before the timed code starts and reli is
-#     ready to sample. We pre-prime reli's cache before measuring.
+#   - phossil: have phossil launch the target via `-- cmd args`. This way
+#     phossil's startup happens before the timed code starts and phossil is
+#     ready to sample. We pre-prime phossil's cache before measuring.
 #
 # Usage: bash docs/bench/run-external.sh > docs/bench/results/external.csv
 set -euo pipefail
@@ -16,12 +16,12 @@ set -euo pipefail
 SCRIPTS_DIR="$(cd "$(dirname "$0")" && pwd)/scripts"
 RUNS="${RUNS:-3}"
 PHPSPY=/usr/local/bin/phpspy
-RELI_PHP=/usr/bin/php8.5
-RELI=/home/user/reli-prof/reli
+PHOSSIL_PHP=/usr/bin/php8.5
+PHOSSIL=/home/user/phossil/phossil
 
 # 1ms period (1000 Hz) for both samplers.
 PHPSPY_RATE_HZ=1000
-RELI_SLEEP_NS=1000000
+PHOSSIL_SLEEP_NS=1000000
 
 # Each bench is "name|script.php|args"
 BENCHES=(
@@ -32,9 +32,9 @@ BENCHES=(
     "depth-100|depth.php|100 100000 50"
 )
 
-# Prime reli's cache so subsequent runs don't pay startup analysis cost.
-echo "# priming reli cache..." >&2
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 10000000 -f rbt -o /tmp/bench-reli-prime.rbt \
+# Prime phossil's cache so subsequent runs don't pay startup analysis cost.
+echo "# priming phossil cache..." >&2
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 10000000 -f magband -o /tmp/bench-phossil-prime.magband \
     -- /usr/bin/php8.4 -n -r 'usleep(500000);' >/dev/null 2>&1 || true
 echo "# done. running benchmarks." >&2
 
@@ -57,11 +57,11 @@ for b in "${BENCHES[@]}"; do
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
         echo "phpspy-1khz,${bname},${i},${secs:-NA}"
 
-        # ---- reli: launch target itself ----
-        "$RELI_PHP" "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" -f rbt \
-            -o /tmp/bench-reli.rbt \
+        # ---- phossil: launch target itself ----
+        "$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" -f magband \
+            -o /tmp/bench-phossil.magband \
             -- /usr/bin/php8.4 -n "${SCRIPTS_DIR}/${script}" $args 2>/tmp/bench-tgt.err
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
-        echo "reli-1khz,${bname},${i},${secs:-NA}"
+        echo "phossil-1khz,${bname},${i},${secs:-NA}"
     done
 done

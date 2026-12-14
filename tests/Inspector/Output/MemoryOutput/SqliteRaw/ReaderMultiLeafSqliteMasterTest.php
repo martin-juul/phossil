@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\SqliteRaw;
+namespace Phossil\Inspector\Output\MemoryOutput\SqliteRaw;
 
-use Reli\BaseTestCase;
+use Phossil\BaseTestCase;
 
 /**
  * Regression test for the multi-leaf sqlite_master case that surfaced
  * in PR #773's round-2 SQLite-output validation
  * (`docs/internals/pr-773-sqlite-output-validation-round2.md`).
  *
- * Reli's main DB carries 24+ sqlite_master entries (8 tables, 14
+ * Phossil's main DB carries 24+ sqlite_master entries (8 tables, 14
  * indexes, 2 views), enough to push page 1 from leaf (type 0x0d) to
  * interior (type 0x05). The original `loadSqliteMaster` short-circuit
  * threw `sqlite_master root is not a leaf (type 0x05); not yet
@@ -40,7 +40,7 @@ class ReaderMultiLeafSqliteMasterTest extends BaseTestCase
         // sqlite_master spans 3+ leaves and forces page 1 to interior.
         $table_count = 100;
 
-        $path = tempnam(sys_get_temp_dir(), 'reli_smaster_test_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_smaster_test_');
         self::assertNotFalse($path);
         try {
             $db = new \PDO("sqlite:{$path}");

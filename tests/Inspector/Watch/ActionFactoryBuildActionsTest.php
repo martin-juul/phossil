@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,22 +11,22 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use Mockery;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Reli\BaseTestCase;
-use Reli\Inspector\MemoryDump\MemoryDumper;
-use Reli\Inspector\Output\TraceOutput\TraceOutput;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Reli\Inspector\Settings\WatchSettings\WatchSettings;
-use Reli\Inspector\Watch\Action\DaemonTraceAction;
-use Reli\Inspector\Watch\Action\ExecAction;
-use Reli\Inspector\Watch\Action\LogAction;
-use Reli\Inspector\Watch\Action\MemoryDumpAction;
-use Reli\Inspector\Watch\Action\TraceAction;
-use Reli\Lib\Process\ProcessStopper\ProcessStopper;
+use Phossil\BaseTestCase;
+use Phossil\Inspector\MemoryDump\MemoryDumper;
+use Phossil\Inspector\Output\TraceOutput\TraceOutput;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
+use Phossil\Inspector\Settings\WatchSettings\WatchSettings;
+use Phossil\Inspector\Watch\Action\DaemonTraceAction;
+use Phossil\Inspector\Watch\Action\ExecAction;
+use Phossil\Inspector\Watch\Action\LogAction;
+use Phossil\Inspector\Watch\Action\MemoryDumpAction;
+use Phossil\Inspector\Watch\Action\TraceAction;
+use Phossil\Lib\Process\ProcessStopper\ProcessStopper;
 
 #[RunTestsInSeparateProcesses]
 #[PreserveGlobalState(false)]
@@ -63,7 +63,7 @@ class ActionFactoryBuildActionsTest extends BaseTestCase
     {
         return new ActionFactory(
             Mockery::mock(
-                'overload:' . \Reli\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class,
+                'overload:' . \Phossil\Lib\PhpProcessReader\CallTraceReader\CallTraceReader::class,
             ),
             Mockery::mock(
                 'overload:' . MemoryDumper::class,

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Zend\ZendGenerator;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFramesContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\GeneratorContext;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendGenerator;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFramesContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\GeneratorContext;
 
 /**
  * Collect generator internal data (call frames, value, key, retval).
@@ -90,7 +90,7 @@ final class EmitGeneratorJob implements CollectorJob
                 $ctx->zend_type_reader,
             );
             foreach ($node_gen_ptrs as $idx => $node_gen_ptr) {
-                $node_pointer = new \Reli\Lib\Process\Pointer\Pointer(
+                $node_pointer = new \Phossil\Lib\Process\Pointer\Pointer(
                     ZendObject::class,
                     $node_gen_ptr,
                     $ctx->zend_type_reader->sizeOf('zend_object'),

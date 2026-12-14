@@ -1,21 +1,21 @@
 # Sidecar Release Process
 
-How to ship a `reliforp/reli-prof` release that involves the
-`Reli\Sidecar\Client\` namespace, given the two-repository topology
+How to ship a `phossil/phossil` release that involves the
+`Phossil\Sidecar\Client\` namespace, given the two-repository topology
 (upstream + auto-generated read-only mirror on Packagist).
 
 The process is small but order-sensitive: doing the upstream tag
 before the mirror tag leaves the upstream release notes pointing at
 a Packagist version that does not exist yet, and `composer require
-reliforp/reli-prof-sidecar-client:^0.x` fails for everyone who
+phossil/phossil-sidecar-client:^0.x` fails for everyone who
 copies the install snippet during that window.
 
 ## Repositories
 
 | Repo | Role | Branch you tag |
 |---|---|---|
-| `reliforp/reli-prof` | Upstream — owns the full source under `src/Sidecar/Client/`, the build script (`tools/build-sidecar-client.sh`), the Rector config (`rector-sidecar-client.php`), the docs in `docs/monitoring/sidecar.md`, and this file. | the maintenance branch (`0.12.x`, `0.13.x`, …) |
-| `reliforp/reli-prof-sidecar-client` | Read-only mirror published on Packagist as the standalone client package. Files are produced by the Rector downgrade pipeline; nobody opens PRs here. | `main` |
+| `phossil/phossil` | Upstream — owns the full source under `src/Sidecar/Client/`, the build script (`tools/build-sidecar-client.sh`), the Rector config (`rector-sidecar-client.php`), the docs in `docs/monitoring/sidecar.md`, and this file. | the maintenance branch (`0.12.x`, `0.13.x`, …) |
+| `phossil/phossil-sidecar-client` | Read-only mirror published on Packagist as the standalone client package. Files are produced by the Rector downgrade pipeline; nobody opens PRs here. | `main` |
 
 The mirror's `main` branch tracks upstream's current maintenance
 branch. Each commit on the mirror has the form
@@ -34,7 +34,7 @@ captures that state).
 This is deliberately stricter than "tag the mirror only when the
 client API changes", because:
 
-- it gives users a single mental model (`reli 0.12 → client ^0.12`)
+- it gives users a single mental model (`phossil 0.12 → client ^0.12`)
   rather than a lookup table,
 - empty bumps cost nothing (a tag is one git push), and
 - it removes a class of "did the mirror also need a tag this time?"
@@ -59,7 +59,7 @@ tools/build-sidecar-client.sh  # regenerates build/sidecar-client/
 mkdir /tmp/sidecar-smoke && cd /tmp/sidecar-smoke
 cat > composer.json <<EOF
 {
-  "require": { "reliforp/reli-prof-sidecar-client": "*" },
+  "require": { "phossil/phossil-sidecar-client": "*" },
   "repositories": [
     {"type": "path",
      "url": "$OLDPWD/build/sidecar-client",
@@ -70,7 +70,7 @@ cat > composer.json <<EOF
 EOF
 composer install --no-progress
 php -r 'require "vendor/autoload.php";
-        new Reli\Sidecar\Client\SidecarClient("/dev/null");'
+        new Phossil\Sidecar\Client\SidecarClient("/dev/null");'
 ```
 
 If the smoke test fails, fix it on the upstream branch first — never
@@ -83,8 +83,8 @@ In `docs/monitoring/sidecar.md`, swap the install snippet from the
 `dev-main` form to a tagged constraint:
 
 ```diff
--  composer require reliforp/reli-prof-sidecar-client:dev-main
-+  composer require "reliforp/reli-prof-sidecar-client:^0.12"
+-  composer require phossil/phossil-sidecar-client:dev-main
++  composer require "phossil/phossil-sidecar-client:^0.12"
 ```
 
 Drop the `Until the first tagged release …` paragraph and the
@@ -93,19 +93,19 @@ tree — it is committed in step 5 once the mirror tag is live.
 
 ### 3. Push the regenerated mirror, then tag it
 
-In a checkout of `reliforp/reli-prof-sidecar-client`:
+In a checkout of `phossil/phossil-sidecar-client`:
 
 ```bash
 # Replace the working tree with the freshly built artifact.
 rsync -a --delete --exclude=.git \
-  /path/to/reli-prof/build/sidecar-client/ ./
+  /path/to/phossil/build/sidecar-client/ ./
 
 git add -A
-git commit -m "Sync from upstream 0.12.x@$(cd /path/to/reli-prof && git rev-parse --short HEAD)"
+git commit -m "Sync from upstream 0.12.x@$(cd /path/to/phossil && git rev-parse --short HEAD)"
 git push origin main
 
 # Tag it. The tag name must match the upstream tag we are about to push.
-git tag -a 0.12.0 -m "Mirror sync for reliforp/reli-prof 0.12.0"
+git tag -a 0.12.0 -m "Mirror sync for phossil/phossil 0.12.0"
 git push origin 0.12.0
 ```
 
@@ -115,11 +115,11 @@ The Packagist webhook usually picks up new tags within ~30 seconds.
 Verify before moving on:
 
 ```bash
-curl -sS https://packagist.org/p2/reliforp/reli-prof-sidecar-client.json \
+curl -sS https://packagist.org/p2/phossil/phossil-sidecar-client.json \
   | python3 -c '
 import json, sys
 data = json.load(sys.stdin)
-versions = [v["version"] for v in data["packages"]["reliforp/reli-prof-sidecar-client"]]
+versions = [v["version"] for v in data["packages"]["phossil/phossil-sidecar-client"]]
 print(versions[:5])
 '
 # Expect: ['0.12.0', 'dev-main', ...]
@@ -134,7 +134,7 @@ mirror push may not have triggered it.
 
 Commit the docs patch you staged in step 2 onto the upstream
 maintenance branch, push, and verify CI is green. This is what
-`composer require reliforp/reli-prof-sidecar-client:^0.12` users
+`composer require phossil/phossil-sidecar-client:^0.12` users
 will read on the tagged release page.
 
 ### 6. Tag the upstream release
@@ -150,9 +150,9 @@ git push origin 0.12.0
 In the GitHub release notes, name the matching client version
 explicitly:
 
-> Pairs with `reliforp/reli-prof-sidecar-client` **v0.12.0** on
+> Pairs with `phossil/phossil-sidecar-client` **v0.12.0** on
 > Packagist. Install with `composer require
-> reliforp/reli-prof-sidecar-client:^0.12`.
+> phossil/phossil-sidecar-client:^0.12`.
 
 This serves two purposes: it lets readers paste the exact constraint
 without copying from the upstream docs, and it gives future
@@ -168,10 +168,10 @@ version as the upstream patch, regardless of whether
 | `src/Sidecar/Client/` changed in the patch? | Action |
 |---|---|
 | **Yes** (any client-facing change, however small) | Regenerate, push to mirror, tag `0.12.x` on the mirror first, then upstream. |
-| **No** | Still tag the mirror with the same version. Re-run the build script so the mirror tree reflects the current Rector tooling, push as a fresh sync commit, and tag — even when the resulting tree is byte-identical to the previous tag. The tag itself preserves the "reli `0.12.x` pairs with client `0.12.x`" mental model and removes a class of "is there a matching mirror tag for this upstream patch?" support questions. Tags are cheap; ambiguity is not. |
+| **No** | Still tag the mirror with the same version. Re-run the build script so the mirror tree reflects the current Rector tooling, push as a fresh sync commit, and tag — even when the resulting tree is byte-identical to the previous tag. The tag itself preserves the "phossil `0.12.x` pairs with client `0.12.x`" mental model and removes a class of "is there a matching mirror tag for this upstream patch?" support questions. Tags are cheap; ambiguity is not. |
 
 The single-rule version, kept short for the runbook reader: **every
-upstream tag in the `Reli\Sidecar\Client\` namespace's lifetime gets
+upstream tag in the `Phossil\Sidecar\Client\` namespace's lifetime gets
 a matching mirror tag. No exceptions, no conditional language in
 release notes.**
 
@@ -208,7 +208,7 @@ that.
 
 Before the very first tagged release on a new mirror repository:
 
-- [ ] The `reliforp/reli-prof-sidecar-client` Packagist package
+- [ ] The `phossil/phossil-sidecar-client` Packagist package
       has a maintainer account that matches the release engineer
       (or a service account they can use).
 - [ ] The mirror repository on GitHub has a webhook to

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,32 +11,32 @@
 
 declare(strict_types=1);
 
-namespace Reli\Command\Inspector;
+namespace Phossil\Command\Inspector;
 
 use Amp\CancelledException;
 use Amp\DeferredCancellation;
-use Reli\Converter\BinaryTrace\BinaryTraceWriter;
-use Reli\Converter\BinaryTrace\CallTraceConverter;
-use Reli\Inspector\Daemon\Dispatcher\DispatchTable;
-use Reli\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
-use Reli\Inspector\Daemon\Dispatcher\WorkerPool;
-use Reli\Inspector\Daemon\Reader\Context\PhpReaderContextCreator;
-use Reli\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
-use Reli\Inspector\Output\TraceOutput\TraceOutput;
-use Reli\Inspector\Output\TraceOutput\TraceOutputFactory;
-use Reli\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
-use Reli\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
-use Reli\Inspector\Settings\OutputSettings\OutputSettings;
-use Reli\Inspector\Settings\OutputSettings\OutputSettingsFromConsoleInput;
-use Reli\Inspector\Settings\OutputSettings\TraceOutputPathResolver;
-use Reli\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
-use Reli\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
-use Reli\Lib\Console\EchoBackCanceller;
-use Reli\Lib\Log\Log;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Converter\Magband\MagbandWriter;
+use Phossil\Converter\Magband\CallTraceConverter;
+use Phossil\Inspector\Daemon\Dispatcher\DispatchTable;
+use Phossil\Inspector\Daemon\Reader\Protocol\Message\TraceMessage;
+use Phossil\Inspector\Daemon\Dispatcher\WorkerPool;
+use Phossil\Inspector\Daemon\Reader\Context\PhpReaderContextCreator;
+use Phossil\Inspector\Daemon\Searcher\Context\PhpSearcherContextCreator;
+use Phossil\Inspector\Output\TraceOutput\TraceOutput;
+use Phossil\Inspector\Output\TraceOutput\TraceOutputFactory;
+use Phossil\Inspector\Settings\DaemonSettings\DaemonSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\GetTraceSettings\GetTraceSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettings;
+use Phossil\Inspector\Settings\OutputSettings\OutputSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\OutputSettings\TraceOutputPathResolver;
+use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettingsFromConsoleInput;
+use Phossil\Inspector\Settings\TraceLoopSettings\TraceLoopSettingsFromConsoleInput;
+use Phossil\Lib\Console\EchoBackCanceller;
+use Phossil\Lib\Log\Log;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 use Revolt\EventLoop;
-use Reli\Command\DockerProfile;
-use Reli\Command\ReliCommand;
+use Phossil\Command\DockerProfile;
+use Phossil\Command\PhossilCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -47,7 +47,7 @@ use function fread;
 
 use const STDIN;
 
-final class DaemonCommand extends ReliCommand
+final class DaemonCommand extends PhossilCommand
 {
     #[\Override]
     public static function getDockerProfile(): DockerProfile
@@ -95,7 +95,7 @@ final class DaemonCommand extends ReliCommand
         $output_settings = $this->output_settings_from_console_input->createSettings($input);
 
         // TraceOutput is only used for template-based text output.
-        // Binary modes (rbt, rbt-bundled) handle their own output.
+        // Binary modes (magband, magband-bundled) handle their own output.
         $trace_output = null;
         if ($output_settings->isTemplate()) {
             $trace_output = $this->trace_output_factory->fromSettingsAndConsoleOutput(
@@ -105,15 +105,15 @@ final class DaemonCommand extends ReliCommand
             );
         }
 
-        // For rbt (per-worker) mode, resolve the output directory.
-        // Defaults to XDG_STATE_HOME/reli/daemon-traces/{session}/ when -o is not given.
-        $rbt_output_dir = null;
-        if ($output_settings->isBinaryTrace()) {
-            $rbt_output_dir = TraceOutputPathResolver::resolveRbtOutputDir(
+        // For magband (per-worker) mode, resolve the output directory.
+        // Defaults to XDG_STATE_HOME/phossil/daemon-traces/{session}/ when -o is not given.
+        $magband_output_dir = null;
+        if ($output_settings->isMagband()) {
+            $magband_output_dir = TraceOutputPathResolver::resolveMagbandOutputDir(
                 $output_settings->output_path
             );
             if ($output instanceof \Symfony\Component\Console\Output\ConsoleOutputInterface) {
-                $output->getErrorOutput()->writeln("rbt output: {$rbt_output_dir}");
+                $output->getErrorOutput()->writeln("magband output: {$magband_output_dir}");
             }
         }
 
@@ -133,12 +133,12 @@ final class DaemonCommand extends ReliCommand
         );
 
         // Pass resolved output dir to workers (not the raw user path)
-        $worker_output_settings = $rbt_output_dir !== null
+        $worker_output_settings = $magband_output_dir !== null
             ? new OutputSettings(
                 $output_settings->output_format,
-                $rbt_output_dir,
-                $output_settings->rbt_timestamps,
-                $output_settings->rbt_compress,
+                $magband_output_dir,
+                $output_settings->magband_timestamps,
+                $output_settings->magband_compress,
             )
             : $output_settings;
 
@@ -165,15 +165,15 @@ final class DaemonCommand extends ReliCommand
         }
 
         // Set up PID_SAMPLE writer for bundled mode
-        /** @var BinaryTraceWriter|null $bundled_writer */
+        /** @var MagbandWriter|null $bundled_writer */
         $bundled_writer = null;
         /** @var resource|null $bundled_stream */
         $bundled_stream = null;
         /** @var resource|null $bundled_buffer */
         $bundled_buffer = null;
         $bundled_last_hrtime_ns = null;
-        $bundled_compress = $output_settings->rbt_compress;
-        if ($output_settings->isBinaryTraceBundled()) {
+        $bundled_compress = $output_settings->magband_compress;
+        if ($output_settings->isMagbandBundled()) {
             $bundled_stream = $output_settings->output_path !== null
                 ? (fopen($output_settings->output_path, 'wb') ?: \STDOUT)
                 : \STDOUT;
@@ -184,10 +184,10 @@ final class DaemonCommand extends ReliCommand
             } else {
                 $write_target = $bundled_stream;
             }
-            $bundled_writer = new BinaryTraceWriter(
+            $bundled_writer = new MagbandWriter(
                 $write_target,
                 $sampling_period_us,
-                has_timestamps: $output_settings->hasRbtTimestamps(),
+                has_timestamps: $output_settings->hasMagbandTimestamps(),
             );
             $bundled_writer->writeHeader();
         }
@@ -247,7 +247,7 @@ final class DaemonCommand extends ReliCommand
                                 // annotations through to the formatter.
                                 $trace_output->output($result->trace, $result->annotations);
                             }
-                            // rbt per-worker mode: traces written by worker directly, nothing to do here
+                            // magband per-worker mode: traces written by worker directly, nothing to do here
                         } else {
                             Log::debug('releaseOne', [$result]);
                             $dispatch_table->releaseOne($result->pid);
@@ -274,7 +274,7 @@ final class DaemonCommand extends ReliCommand
     }
 
     private function closeBundledWriter(
-        ?BinaryTraceWriter $writer,
+        ?MagbandWriter $writer,
         mixed $buffer,
         mixed $stream,
         bool $compress,
@@ -303,7 +303,7 @@ final class DaemonCommand extends ReliCommand
      * @param array<string, string>|null $annotations
      */
     private function writeBundledTrace(
-        BinaryTraceWriter $writer,
+        MagbandWriter $writer,
         CallTrace $call_trace,
         int $pid,
         ?int &$last_hrtime_ns,

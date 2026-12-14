@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Elf\Tls;
+namespace Phossil\Lib\Elf\Tls;
 
 use FFI\CData;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Reli\BaseTestCase;
-use Reli\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
-use Reli\Lib\Elf\Process\ProcessSymbolReaderInterface;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
-use Reli\Lib\System\Architecture;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\BaseTestCase;
+use Phossil\Lib\ByteStream\IntegerByteSequence\LittleEndianReader;
+use Phossil\Lib\Elf\Process\ProcessSymbolReaderInterface;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\System\Architecture;
+use Phossil\Lib\FFI\FFIHelper;
 
 class LibThreadDbTlsFinderTest extends BaseTestCase
 {

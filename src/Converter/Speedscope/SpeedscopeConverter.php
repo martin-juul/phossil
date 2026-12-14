@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Converter\Speedscope;
+namespace Phossil\Converter\Speedscope;
 
-use Reli\Converter\ParsedCallTrace;
-use Reli\Converter\Speedscope\Settings\SpeedscopeConverterSettings;
+use Phossil\Converter\ParsedCallTrace;
+use Phossil\Converter\Speedscope\Settings\SpeedscopeConverterSettings;
 
 final class SpeedscopeConverter
 {

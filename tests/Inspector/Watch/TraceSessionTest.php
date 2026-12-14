@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Watch;
+namespace Phossil\Inspector\Watch;
 
 use PHPUnit\Framework\TestCase;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallFrame;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallFrame;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 class TraceSessionTest extends TestCase
 {
@@ -23,7 +23,7 @@ class TraceSessionTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmpdir = sys_get_temp_dir() . '/reli-test-trace-session-' . getmypid();
+        $this->tmpdir = sys_get_temp_dir() . '/phossil-test-trace-session-' . getmypid();
         @mkdir($this->tmpdir, 0755, true);
     }
 
@@ -54,7 +54,7 @@ class TraceSessionTest extends TestCase
         $this->assertTrue($session->isActive());
         $this->assertNotNull($session->getCurrentPath());
         $this->assertStringContainsString('watch-trace-1234-', $session->getCurrentPath());
-        $this->assertStringEndsWith('.rbt', $session->getCurrentPath());
+        $this->assertStringEndsWith('.magband', $session->getCurrentPath());
 
         $session->stop();
     }
@@ -115,7 +115,7 @@ class TraceSessionTest extends TestCase
     {
         // Reproducer for the watch + --on-enter=trace + --oneshot=N
         // race: ENTER opens the trace file but the watch loop terminates
-        // before any sample reaches recordSample(). The .rbt header is
+        // before any sample reaches recordSample(). The .magband header is
         // never written, so without cleanup the file would be left at
         // zero bytes in the action-output-dir.
         $session = new TraceSession($this->tmpdir);

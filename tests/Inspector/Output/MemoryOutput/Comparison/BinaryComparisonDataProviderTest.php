@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\MemoryOutput\Comparison;
+namespace Phossil\Inspector\Output\MemoryOutput\Comparison;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Format;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\StringDict;
-use Reli\Inspector\Output\MemoryOutput\BinaryFormat\Writer;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Format;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\StringDict;
+use Phossil\Inspector\Output\MemoryOutput\BinaryFormat\Writer;
 
 /**
  * Tests BinaryComparisonDataProvider by building minimal .rmem fixture files
@@ -39,7 +39,7 @@ final class BinaryComparisonDataProviderTest extends TestCase
 
     private function tmpPath(): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'reli_bcdp_');
+        $path = tempnam(sys_get_temp_dir(), 'phossil_bcdp_');
         if ($path === false) {
             $this->fail('failed to create temp file');
         }

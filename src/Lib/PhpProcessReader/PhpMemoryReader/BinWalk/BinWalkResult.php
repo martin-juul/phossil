@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\BinWalk;
 
 /**
  * Output of {@see ZendMmBinWalker::walk()}.
@@ -69,7 +69,7 @@ final class BinWalkResult
      * Compact dict for embedding inside the rmem summary section.
      *
      * Stored as a single JSON-encoded summary value (see how
-     * {@see \Reli\Inspector\Output\MemoryOutput\BinaryMemoryOutput::serializeSummary}
+     * {@see \Phossil\Inspector\Output\MemoryOutput\BinaryMemoryOutput::serializeSummary}
      * handles non-scalar values). Schema is intentionally flat so a future
      * reader can decode without classloading this DTO.
      *

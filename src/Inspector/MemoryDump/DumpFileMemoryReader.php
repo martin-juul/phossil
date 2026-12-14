@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\MemoryDump;
+namespace Phossil\Inspector\MemoryDump;
 
 use FFI\CData;
-use Reli\Lib\FFI\FFIHelper;
-use Reli\Lib\File\PathResolver\MappedPathResolver;
-use Reli\Lib\Process\MemoryMap\ProcessMemoryMap;
-use Reli\Lib\Process\MemoryReader\MemoryAddressNotInDumpException;
-use Reli\Lib\Process\MemoryReader\MemoryReaderInterface;
+use Phossil\Lib\FFI\FFIHelper;
+use Phossil\Lib\File\PathResolver\MappedPathResolver;
+use Phossil\Lib\Process\MemoryMap\ProcessMemoryMap;
+use Phossil\Lib\Process\MemoryReader\MemoryAddressNotInDumpException;
+use Phossil\Lib\Process\MemoryReader\MemoryReaderInterface;
 
 /**
- * Offline `MemoryReaderInterface` backed by an RDUMP dump file.
+ * Offline `MemoryReaderInterface` backed by a PDUMP dump file.
  *
  * Serves remote memory reads out of the dump's region index with a
  * small cache of open file descriptors. When an address is not present

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Directory;
+namespace Phossil\Lib\Directory;
 
 use Noodlehaus\Config;
-use Reli\ReliProfiler;
+use Phossil\PhossilProfiler;
 
 /**
- * Application-level directory resolver for reli-prof.
+ * Application-level directory resolver for phossil.
  *
  * Wraps XdgDirectory and provides fallback policies:
  * - Config: no fallback (requires home directory)
@@ -97,7 +97,7 @@ final class AppDirectory
      */
     public static function getLogPath(): string
     {
-        return self::getLogDir() . '/reli.log';
+        return self::getLogDir() . '/phossil.log';
     }
 
     /**
@@ -137,7 +137,7 @@ final class AppDirectory
      */
     private static function getTempFallbackDir(string $subdirectory): string
     {
-        $base = sys_get_temp_dir() . '/' . ReliProfiler::TOOL_NAME;
+        $base = sys_get_temp_dir() . '/' . PhossilProfiler::TOOL_NAME;
         if (function_exists('posix_getuid')) {
             $base .= '-' . posix_getuid();
         }

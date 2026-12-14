@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\Phar\PharArchiveData;
-use Reli\Lib\PhpInternals\Types\Phar\PharEntryInfo;
-use Reli\Lib\PhpInternals\Types\Phar\PharGlobals;
-use Reli\Lib\PhpInternals\Types\Zend\ZendArray;
-use Reli\Lib\PhpInternals\Types\Zend\ZendModuleEntry;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MallocBufferMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\PhpStream\PhpStreamWalker;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ModulesContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StandardModuleContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\Phar\PharArchiveData;
+use Phossil\Lib\PhpInternals\Types\Phar\PharEntryInfo;
+use Phossil\Lib\PhpInternals\Types\Phar\PharGlobals;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendModuleEntry;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MallocBufferMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\PhpStream\PhpStreamWalker;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ModulesContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\StandardModuleContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Walk inline HashTables found inside selected PHP extensions' module
@@ -154,7 +154,7 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
             try {
                 $this->walkModuleGlobals($name, $ctx, $queue);
             } catch (\Throwable $e) {
-                \Reli\Lib\Log\Log::debug(
+                \Phossil\Lib\Log\Log::debug(
                     'failed to walk ' . $name . ' module globals',
                     ['exception' => $e->getMessage()]
                 );
@@ -283,16 +283,16 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
         try {
             if ($size === 4) {
                 return $ctx->dereferencer->deref(
-                    new \Reli\Lib\Process\Pointer\Pointer(
-                        \Reli\Lib\PhpInternals\Types\C\RawInt32::class,
+                    new \Phossil\Lib\Process\Pointer\Pointer(
+                        \Phossil\Lib\PhpInternals\Types\C\RawInt32::class,
                         $address,
                         4,
                     )
                 )->value;
             }
             return $ctx->dereferencer->deref(
-                new \Reli\Lib\Process\Pointer\Pointer(
-                    \Reli\Lib\PhpInternals\Types\C\RawInt64::class,
+                new \Phossil\Lib\Process\Pointer\Pointer(
+                    \Phossil\Lib\PhpInternals\Types\C\RawInt64::class,
                     $address,
                     8,
                 )
@@ -346,7 +346,7 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
         // HashTable whose type_info bit fires IS_ARRAY but whose
         // nTableSize / arData are bogus. The looksLikeWalkableHashTable
         // guard inside walkGlobalsTable catches that case and skips
-        // cleanly — without it we OOM'd reli at 14 GB feeding the
+        // cleanly — without it we OOM'd phossil at 14 GB feeding the
         // garbage size to processZendArray.
         try {
             $mime = $globals->mime_types;
@@ -548,7 +548,7 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
                 // some emitted Context.getLocations(), so we
                 // accumulate everything here and emit at the end.
                 $archive_buf_ctx = new StandardModuleContext();
-                $on_loc = static function (\Reli\Lib\Process\MemoryLocation $loc) use ($archive_buf_ctx): void {
+                $on_loc = static function (\Phossil\Lib\Process\MemoryLocation $loc) use ($archive_buf_ctx): void {
                     $archive_buf_ctx->addLocation($loc);
                 };
                 // The phar_archive_data struct itself (one emalloc per
@@ -690,7 +690,7 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
                     continue;
                 }
                 $str = $ctx->dereferencer->deref(new Pointer(
-                    \Reli\Lib\PhpInternals\Types\Zend\ZendString::class,
+                    \Phossil\Lib\PhpInternals\Types\Zend\ZendString::class,
                     $str_addr,
                     $ctx->zend_type_reader->sizeOf('zend_string'),
                 ));
@@ -700,7 +700,7 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
                 if ($str->len < 0 || $str->len > PhpStreamWalker::MAX_PLAUSIBLE_STREAM_STRING_LEN) {
                     continue;
                 }
-                $loc = \Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation::fromZendString(
+                $loc = \Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation::fromZendString(
                     $str,
                     $ctx->dereferencer,
                 );
@@ -713,7 +713,7 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
     }
 
     /**
-     * @param \Closure(\Reli\Lib\Process\MemoryLocation): void $on_location
+     * @param \Closure(\Phossil\Lib\Process\MemoryLocation): void $on_location
      *     Callback invoked for every MemoryLocation the stream walker
      *     emits — caller attaches each to the archive's per-buffer
      *     host Context so the LocationRow makes it to the binary

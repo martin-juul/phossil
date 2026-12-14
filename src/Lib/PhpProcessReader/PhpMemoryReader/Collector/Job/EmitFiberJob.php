@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Lib\PhpInternals\Types\C\PointerArray;
-use Reli\Lib\PhpInternals\Types\C\RawInt64;
-use Reli\Lib\PhpInternals\Types\Zend\ZendFiber;
-use Reli\Lib\PhpInternals\Types\Zend\ZendObject;
-use Reli\Lib\PhpInternals\Types\Zend\ZendVmStack;
-use Reli\Lib\PhpInternals\ZendTypeReader;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackMemoryLocation;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFramesContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FiberContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Lib\PhpInternals\Types\C\PointerArray;
+use Phossil\Lib\PhpInternals\Types\C\RawInt64;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendFiber;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendVmStack;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\VmStackMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\CallFramesContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\FiberContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Collect fiber internal data (call frames + VM stack).
@@ -145,7 +145,7 @@ final class EmitFiberJob implements CollectorJob
                 continue;
             }
 
-            $candidate_location = new \Reli\Lib\Process\MemoryLocation($value, 1);
+            $candidate_location = new \Phossil\Lib\Process\MemoryLocation($value, 1);
             if (!$ctx->chunk_memory_locations->contains($candidate_location)) {
                 continue;
             }
@@ -160,7 +160,7 @@ final class EmitFiberJob implements CollectorJob
             if ($raw_top === 0 || $raw_end === 0 || $raw_top >= $raw_end || $raw_top <= $value) {
                 continue;
             }
-            $top_location = new \Reli\Lib\Process\MemoryLocation($raw_top, 1);
+            $top_location = new \Phossil\Lib\Process\MemoryLocation($raw_top, 1);
             if (!$ctx->chunk_memory_locations->contains($top_location)) {
                 continue;
             }

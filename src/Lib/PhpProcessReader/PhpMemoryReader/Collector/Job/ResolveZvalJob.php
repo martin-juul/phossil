@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
+namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
-use Reli\Inspector\MemoryDump\FastPath\ZvalType;
-use Reli\Lib\PhpInternals\Types\Zend\Zval;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
-use Reli\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext;
-use Reli\Lib\Process\Pointer\Pointer;
+use Phossil\Inspector\MemoryDump\FastPath\ZvalType;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ScalarValueContext;
+use Phossil\Lib\Process\Pointer\Pointer;
 
 /**
  * Dispatch job that reads a zval's type and pushes the appropriate emit job.
@@ -58,7 +58,7 @@ final class ResolveZvalJob implements CollectorJob
     private function executeFastPath(
         int $type,
         int $addr,
-        \Reli\Inspector\MemoryDump\FastPath\FastPathReader $fp,
+        \Phossil\Inspector\MemoryDump\FastPath\FastPathReader $fp,
         CollectorContext $ctx,
         JobQueue $queue,
     ): void {
@@ -71,7 +71,7 @@ final class ResolveZvalJob implements CollectorJob
                 }
                 $queue->push(new EmitArrayJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendArray::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendArray::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_array'),
                     ),
@@ -87,7 +87,7 @@ final class ResolveZvalJob implements CollectorJob
                 }
                 $queue->push(new EmitObjectJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendObject::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendObject::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_object'),
                     ),
@@ -103,7 +103,7 @@ final class ResolveZvalJob implements CollectorJob
                 }
                 $queue->push(new EmitStringJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendString::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendString::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_string'),
                     ),
@@ -136,7 +136,7 @@ final class ResolveZvalJob implements CollectorJob
                 }
                 $queue->push(new EmitPhpReferenceJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendReference::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendReference::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_reference'),
                     ),
@@ -152,7 +152,7 @@ final class ResolveZvalJob implements CollectorJob
                 }
                 $queue->push(new EmitResourceJob(
                     new Pointer(
-                        \Reli\Lib\PhpInternals\Types\Zend\ZendResource::class,
+                        \Phossil\Lib\PhpInternals\Types\Zend\ZendResource::class,
                         $value_ptr,
                         $ctx->zend_type_reader->sizeOf('zend_resource'),
                     ),

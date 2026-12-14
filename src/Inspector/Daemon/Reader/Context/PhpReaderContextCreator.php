@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Daemon\Reader\Context;
+namespace Phossil\Inspector\Daemon\Reader\Context;
 
-use Reli\Inspector\Daemon\AutoContextRecovering;
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderController;
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
-use Reli\Inspector\Daemon\Reader\Controller\PhpReaderControllerProtocol;
-use Reli\Inspector\Daemon\Reader\Worker\PhpReaderWorkerProtocol;
-use Reli\Inspector\Daemon\Reader\Worker\PhpReaderEntryPoint;
-use Reli\Lib\Amphp\ContextCreatorInterface;
+use Phossil\Inspector\Daemon\AutoContextRecovering;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderController;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderControllerInterface;
+use Phossil\Inspector\Daemon\Reader\Controller\PhpReaderControllerProtocol;
+use Phossil\Inspector\Daemon\Reader\Worker\PhpReaderWorkerProtocol;
+use Phossil\Inspector\Daemon\Reader\Worker\PhpReaderEntryPoint;
+use Phossil\Lib\Amphp\ContextCreatorInterface;
 
 final class PhpReaderContextCreator implements PhpReaderContextCreatorInterface
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforp/reli-prof package.
+ * This file is part of the phossil/phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Reli\Inspector\Output\TraceFormatter\Compat;
+namespace Phossil\Inspector\Output\TraceFormatter\Compat;
 
-use Reli\Inspector\Output\TraceFormatter\CallTraceFormatter;
-use Reli\Lib\PhpProcessReader\CallTraceReader\CallTrace;
+use Phossil\Inspector\Output\TraceFormatter\CallTraceFormatter;
+use Phossil\Lib\PhpProcessReader\CallTraceReader\CallTrace;
 
 use function join;
 

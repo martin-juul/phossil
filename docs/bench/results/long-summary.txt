@@ -24,11 +24,11 @@ phpspy-1khz            mandelbrot-500            10    0.681s    0.786s    0.802
 phpspy-1khz            depth-30-2M               10    2.352s    2.475s    2.522s     6.9%    1.05x
 phpspy-1khz            depth-100-1M              10    1.996s    2.140s    2.191s     9.1%    1.25x
 
-reli-1khz              fib-37                    10    0.990s    1.107s    1.203s    19.3%    0.93x
-reli-1khz              sort-100k-x100            10    2.304s    2.321s    2.369s     2.8%    1.02x
-reli-1khz              mandelbrot-500            10    0.789s    0.793s    0.800s     1.4%    1.11x
-reli-1khz              depth-30-2M               10    1.986s    2.410s    2.465s    19.9%    1.02x
-reli-1khz              depth-100-1M              10    2.175s    2.186s    2.195s     0.9%    1.27x
+phossil-1khz              fib-37                    10    0.990s    1.107s    1.203s    19.3%    0.93x
+phossil-1khz              sort-100k-x100            10    2.304s    2.321s    2.369s     2.8%    1.02x
+phossil-1khz              mandelbrot-500            10    0.789s    0.793s    0.800s     1.4%    1.11x
+phossil-1khz              depth-30-2M               10    1.986s    2.410s    2.465s    19.9%    1.02x
+phossil-1khz              depth-100-1M              10    2.175s    2.186s    2.195s     0.9%    1.27x
 
 datadog-prof           fib-37                    10    1.198s    1.203s    1.212s     1.1%    1.01x
 datadog-prof           sort-100k-x100            10    2.417s    2.425s    2.444s     1.1%    1.07x

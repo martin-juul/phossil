@@ -4,7 +4,7 @@
 # - laravel-route: bootstrap a Laravel skeleton and dispatch 2000
 #   `/` requests via the HTTP kernel. Real framework code path:
 #   routing, middleware, view rendering. Much more diverse function
-#   names than the synthetic depth.php (so reli's cache won't be
+#   names than the synthetic depth.php (so phossil's cache won't be
 #   flattered as much).
 #
 # - composer-install: a single `composer install` of a Laravel-core
@@ -30,10 +30,10 @@ LARAVEL_DIR="${LARAVEL_DIR:-/tmp/bench-laravel}"
 COMPOSER_DIR="${COMPOSER_DIR:-/tmp/bench-composer-lv}"
 
 PHPSPY=/usr/local/bin/phpspy
-RELI_PHP=/usr/bin/php8.5
-RELI=/home/user/reli-prof/reli
+PHOSSIL_PHP=/usr/bin/php8.5
+PHOSSIL=/home/user/phossil/phossil
 PHPSPY_RATE_HZ=200
-RELI_SLEEP_NS=5000000   # 200 Hz
+PHOSSIL_SLEEP_NS=5000000   # 200 Hz
 
 # JIT + the extensions Laravel and Composer want.
 JIT_FLAGS="-dzend_extension=${EXTDIR}/opcache.so -dopcache.enable_cli=1 -dopcache.jit=tracing -dopcache.jit_buffer_size=64M"
@@ -107,9 +107,9 @@ run_composer_inproc() {
     done
 }
 
-# Prime reli cache.
-echo "# priming reli cache..." >&2
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 10000000 -f rbt -o /tmp/bench-reli-prime.rbt \
+# Prime phossil cache.
+echo "# priming phossil cache..." >&2
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 10000000 -f magband -o /tmp/bench-phossil-prime.magband \
     -- /usr/bin/php8.4 -n $JIT_FLAGS -r 'usleep(500000);' >/dev/null 2>&1 || true
 
 echo "config,bench,run,wall_seconds"
@@ -149,14 +149,14 @@ for ((i=1; i<=RUNS_LIGHT; i++)); do
     secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
     echo "phpspy-200hz,laravel-route-2000,${i},${secs:-NA}"
 
-    # reli
-    "$RELI_PHP" "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" \
-        -f rbt -o /tmp/bench-reli.rbt \
+    # phossil
+    "$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" \
+        -f magband -o /tmp/bench-phossil.magband \
         -- /usr/bin/php8.4 -n $JIT_FLAGS $LARAVEL_EXTS \
         "${SCRIPTS_DIR}/laravel-route.php" 2000 "$LARAVEL_DIR" >/dev/null 2>/tmp/bench-tgt.err \
-        || true   # reli can hit a transient FFI\ParserException on fast-moving targets; tolerate
+        || true   # phossil can hit a transient FFI\ParserException on fast-moving targets; tolerate
     secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
-    echo "reli-200hz,laravel-route-2000,${i},${secs:-NA}"
+    echo "phossil-200hz,laravel-route-2000,${i},${secs:-NA}"
 done
 
 # External samplers on composer install.
@@ -183,13 +183,13 @@ for ((i=1; i<=RUNS_LIGHT; i++)); do
     secs=$(/usr/bin/php8.4 -n -r "echo $t_end - $t_start;")
     echo "phpspy-200hz,composer-install,${i},${secs}"
 
-    # reli — launch composer via reli's `--`
+    # phossil — launch composer via phossil's `--`
     rm -rf "$COMPOSER_DIR/vendor"
     cd "$COMPOSER_DIR"
     t_start=$(/usr/bin/php8.4 -n -r 'echo microtime(true);')
     COMPOSER_ALLOW_SUPERUSER=1 \
-        "$RELI_PHP" "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" \
-        -f rbt -o /tmp/bench-reli.rbt \
+        "$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" \
+        -f magband -o /tmp/bench-phossil.magband \
         -- /usr/bin/php8.4 -n $JIT_FLAGS $COMPOSER_EXTS \
         /usr/local/bin/composer install \
         --no-interaction --prefer-dist --no-dev --no-scripts --quiet \
@@ -198,5 +198,5 @@ for ((i=1; i<=RUNS_LIGHT; i++)); do
     t_end=$(/usr/bin/php8.4 -n -r 'echo microtime(true);')
     cd - >/dev/null
     secs=$(/usr/bin/php8.4 -n -r "echo $t_end - $t_start;")
-    echo "reli-200hz,composer-install,${i},${secs}"
+    echo "phossil-200hz,composer-install,${i},${secs}"
 done

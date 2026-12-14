@@ -5,7 +5,7 @@
 #   - full instrumentation tools (xhprof, Xdebug, SPX default) run
 #     on the short targets, since each cell would take 5-10 minutes
 #     each at long-target sizes;
-#   - reli is also tested with its OWN PHP JIT enabled (PHP 8.5 has
+#   - phossil is also tested with its OWN PHP JIT enabled (PHP 8.5 has
 #     opcache built into the binary; no .so to load).
 #
 # Output: docs/bench/results/jit.csv
@@ -18,14 +18,14 @@ RUNS_LIGHT="${RUNS_LIGHT:-10}"
 RUNS_HEAVY="${RUNS_HEAVY:-3}"
 
 PHPSPY=/usr/local/bin/phpspy
-RELI_PHP=/usr/bin/php8.5
-RELI=/home/user/reli-prof/reli
+PHOSSIL_PHP=/usr/bin/php8.5
+PHOSSIL=/home/user/phossil/phossil
 PHPSPY_RATE_HZ=1000
-RELI_SLEEP_NS=1000000
+PHOSSIL_SLEEP_NS=1000000
 
 JIT_FLAGS="-dzend_extension=${EXTDIR}/opcache.so -dopcache.enable_cli=1 -dopcache.jit=tracing -dopcache.jit_buffer_size=64M"
 # PHP 8.5 has opcache built in; just enable.
-RELI_JIT_FLAGS="-dopcache.enable_cli=1 -dopcache.jit=tracing -dopcache.jit_buffer_size=64M"
+PHOSSIL_JIT_FLAGS="-dopcache.enable_cli=1 -dopcache.jit=tracing -dopcache.jit_buffer_size=64M"
 
 LIGHT_CONFIGS=(
     "baseline-jit||"
@@ -92,9 +92,9 @@ for cfg in "${HEAVY_CONFIGS[@]}"; do
     run_inproc "$cfg" SHORT_BENCHES "$RUNS_HEAVY"
 done
 
-# External samplers at long targets — target JIT-on, reli's PHP without JIT.
-echo "# priming reli cache (no own-JIT)..." >&2
-"$RELI_PHP" "$RELI" inspector:trace --sleep-ns 10000000 -f rbt -o /tmp/bench-reli-prime.rbt \
+# External samplers at long targets — target JIT-on, phossil's PHP without JIT.
+echo "# priming phossil cache (no own-JIT)..." >&2
+"$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns 10000000 -f magband -o /tmp/bench-phossil-prime.magband \
     -- /usr/bin/php8.4 -n $JIT_FLAGS -r 'usleep(500000);' >/dev/null 2>&1 || true
 
 for b in "${LONG_BENCHES[@]}"; do
@@ -114,18 +114,18 @@ for b in "${LONG_BENCHES[@]}"; do
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
         echo "phpspy-1khz-jit,${bname},${i},${secs:-NA}"
 
-        # reli — target JIT on; reli's own PHP runs default (no JIT for reli's process).
-        "$RELI_PHP" "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" -f rbt \
-            -o /tmp/bench-reli.rbt \
+        # phossil — target JIT on; phossil's own PHP runs default (no JIT for phossil's process).
+        "$PHOSSIL_PHP" "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" -f magband \
+            -o /tmp/bench-phossil.magband \
             -- /usr/bin/php8.4 -n $JIT_FLAGS "${SCRIPTS_DIR}/${script}" $args 2>/tmp/bench-tgt.err
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
-        echo "reli-1khz-jit,${bname},${i},${secs:-NA}"
+        echo "phossil-1khz-jit,${bname},${i},${secs:-NA}"
 
-        # reli with reli's *own* PHP JIT also on. PHP 8.5 has opcache built in.
-        "$RELI_PHP" $RELI_JIT_FLAGS "$RELI" inspector:trace --sleep-ns "$RELI_SLEEP_NS" \
-            -f rbt -o /tmp/bench-reli.rbt \
+        # phossil with phossil's *own* PHP JIT also on. PHP 8.5 has opcache built in.
+        "$PHOSSIL_PHP" $PHOSSIL_JIT_FLAGS "$PHOSSIL" inspector:trace --sleep-ns "$PHOSSIL_SLEEP_NS" \
+            -f magband -o /tmp/bench-phossil.magband \
             -- /usr/bin/php8.4 -n $JIT_FLAGS "${SCRIPTS_DIR}/${script}" $args 2>/tmp/bench-tgt.err
         secs=$(grep -oE 'in [0-9]+\.[0-9]+s' /tmp/bench-tgt.err | tail -1 | awk '{print $2}' | tr -d 's')
-        echo "reli-1khz-relijit,${bname},${i},${secs:-NA}"
+        echo "phossil-1khz-relijit,${bname},${i},${secs:-NA}"
     done
 done

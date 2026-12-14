@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the reliforpfinal /reli-prof package.
+ * This file is part of the phossilfinal /phossil package.
  *
  * (c) sji <sji@sj-i.dev>
  *
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Reli\Lib\Process\Pointer;
+namespace Phossil\Lib\Process\Pointer;
 
 use FFI\CData;
 use FFI\CInteger;
 use FFI\CPointer;
-use Reli\Lib\FFI\FFIHelper;
+use Phossil\Lib\FFI\FFIHelper;
 
 /** @template-covariant T of Dereferencable */
 final class Pointer
@@ -45,7 +45,7 @@ final class Pointer
     }
 
     /**
-     * @template TType of \Reli\Lib\Process\Pointer\Dereferencable
+     * @template TType of \Phossil\Lib\Process\Pointer\Dereferencable
      * @param class-string<TType> $type
      * @param CPointer $c_pointer
      * @return Pointer<TType>

@@ -3,6 +3,7 @@ name: build
 on:
   push:
     branches:
+      - master
       - '[0-9]+.[0-9]+.x'
     paths-ignore:
       - '**.md'
@@ -24,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.4', '8.5']
+        php-version: ['8.5']
     steps:
       - uses: actions/checkout@v6
 
@@ -262,14 +263,14 @@ jobs:
       - name: Pull dev image
         run: |
           docker pull ${{ needs.build-dev-image.outputs.image }}
-          docker tag ${{ needs.build-dev-image.outputs.image }} reli-dev
+          docker tag ${{ needs.build-dev-image.outputs.image }} phossil-dev
 
       - name: Pull PHP+pdo_mysql test image
         env:
           IMAGE: ghcr.io/${{ github.repository }}/test-php-mysql
         run: |
           docker pull "$IMAGE:php${{ matrix.php_minor }}" || true
-          docker tag "$IMAGE:php${{ matrix.php_minor }}" "reli-test-php-mysql:${{ matrix.php_minor }}" 2>/dev/null || true
+          docker tag "$IMAGE:php${{ matrix.php_minor }}" "phossil-test-php-mysql:${{ matrix.php_minor }}" 2>/dev/null || true
 
       - name: Restore target Docker image cache
         id: target-cache
@@ -283,49 +284,49 @@ jobs:
         run: docker load < /tmp/target-image.tar.gz
 
       - name: Install dependencies
-        run: docker run --rm -v ${{ github.workspace }}:/app -w /app reli-dev composer install --prefer-dist --no-progress --no-suggest
+        run: docker run --rm -v ${{ github.workspace }}:/app -w /app phossil-dev composer install --prefer-dist --no-progress --no-suggest
 
       - name: Pull MySQL image for pdo_mysql tests
         run: docker pull mysql:8.0
 
       - name: Enable core dumps
         run: |
-          sudo mkdir -p /tmp/reli-test
-          sudo chmod 1777 /tmp/reli-test
-          sudo sysctl -w kernel.core_pattern='/tmp/reli-test/core.%e.%p.%t'
+          sudo mkdir -p /tmp/phossil-test
+          sudo chmod 1777 /tmp/phossil-test
+          sudo sysctl -w kernel.core_pattern='/tmp/phossil-test/core.%e.%p.%t'
           # Disable apport so it doesn't swallow cores.
           sudo systemctl stop apport.service 2>/dev/null || true
 
       - name: Run target version tests
         env:
-          RELI_TEST_PHP_TARGETS: ${{ matrix.targets }}
+          PHOSSIL_TEST_PHP_TARGETS: ${{ matrix.targets }}
         run: |
           mkdir -p build/logs
-          docker compose run reli-test-for-ci vendor/bin/phpunit --group target-version --coverage-clover build/logs/clover.xml
+          docker compose run phossil-test-for-ci vendor/bin/phpunit --group target-version --coverage-clover build/logs/clover.xml
 
       - name: Upload test trace log on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: reli-test-trace-${{ matrix.targets }}
-          path: /tmp/reli-test/reli-test-trace.log
+          name: phossil-test-trace-${{ matrix.targets }}
+          path: /tmp/phossil-test/phossil-test-trace.log
           if-no-files-found: ignore
 
       - name: Collect crash diagnostics on failure
         if: failure()
         run: |
-          mkdir -p /tmp/reli-crash
-          sudo cp /tmp/reli-test/core.* /tmp/reli-crash/ 2>/dev/null || true
-          sudo chmod -R a+r /tmp/reli-crash || true
-          sudo dmesg -T > /tmp/reli-crash/dmesg.log 2>/dev/null || true
-          ls -la /tmp/reli-crash/ || true
+          mkdir -p /tmp/phossil-crash
+          sudo cp /tmp/phossil-test/core.* /tmp/phossil-crash/ 2>/dev/null || true
+          sudo chmod -R a+r /tmp/phossil-crash || true
+          sudo dmesg -T > /tmp/phossil-crash/dmesg.log 2>/dev/null || true
+          ls -la /tmp/phossil-crash/ || true
 
       - name: Upload crash diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: reli-crash-${{ matrix.targets }}
-          path: /tmp/reli-crash/
+          name: phossil-crash-${{ matrix.targets }}
+          path: /tmp/phossil-crash/
           if-no-files-found: ignore
 
       - name: Fix coverage paths from Docker container
@@ -366,18 +367,18 @@ jobs:
       - name: Pull dev image
         run: |
           docker pull ${{ needs.build-dev-image.outputs.image }}
-          docker tag ${{ needs.build-dev-image.outputs.image }} reli-dev
+          docker tag ${{ needs.build-dev-image.outputs.image }} phossil-dev
 
       - name: Pull FrankenPHP image
         run: docker pull dunglas/frankenphp:php8.4
 
       - name: Install dependencies
-        run: docker run --rm -v ${{ github.workspace }}:/app -w /app reli-dev composer install --prefer-dist --no-progress --no-suggest
+        run: docker run --rm -v ${{ github.workspace }}:/app -w /app phossil-dev composer install --prefer-dist --no-progress --no-suggest
 
       - name: Run FrankenPHP tests
         run: |
-          mkdir -p /tmp/reli-test
-          docker compose run reli-test-for-ci vendor/bin/phpunit --group frankenphp --no-coverage
+          mkdir -p /tmp/phossil-test
+          docker compose run phossil-test-for-ci vendor/bin/phpunit --group frankenphp --no-coverage
 
   build-dev-image-arm64:
     name: Build dev image (ARM64)
@@ -434,7 +435,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.4', '8.5']
+        php-version: ['8.5']
     steps:
       - uses: actions/checkout@v6
 
@@ -563,14 +564,14 @@ jobs:
       - name: Pull dev image
         run: |
           docker pull ${{ needs.build-dev-image-arm64.outputs.image }}
-          docker tag ${{ needs.build-dev-image-arm64.outputs.image }} reli-dev
+          docker tag ${{ needs.build-dev-image-arm64.outputs.image }} phossil-dev
 
       - name: Pull PHP+pdo_mysql test image
         env:
           IMAGE: ghcr.io/${{ github.repository }}/test-php-mysql
         run: |
           docker pull "$IMAGE:php${{ matrix.php_minor }}-arm64" || true
-          docker tag "$IMAGE:php${{ matrix.php_minor }}-arm64" "reli-test-php-mysql:${{ matrix.php_minor }}" 2>/dev/null || true
+          docker tag "$IMAGE:php${{ matrix.php_minor }}-arm64" "phossil-test-php-mysql:${{ matrix.php_minor }}" 2>/dev/null || true
 
       - name: Restore target Docker image cache
         id: target-cache
@@ -584,48 +585,48 @@ jobs:
         run: docker load < /tmp/target-image.tar.gz
 
       - name: Install dependencies
-        run: docker run --rm -v ${{ github.workspace }}:/app -w /app reli-dev composer install --prefer-dist --no-progress --no-suggest
+        run: docker run --rm -v ${{ github.workspace }}:/app -w /app phossil-dev composer install --prefer-dist --no-progress --no-suggest
 
       - name: Pull MySQL image for pdo_mysql tests
         run: docker pull mysql:8.0
 
       - name: Enable core dumps
         run: |
-          sudo mkdir -p /tmp/reli-test
-          sudo chmod 1777 /tmp/reli-test
-          sudo sysctl -w kernel.core_pattern='/tmp/reli-test/core.%e.%p.%t'
+          sudo mkdir -p /tmp/phossil-test
+          sudo chmod 1777 /tmp/phossil-test
+          sudo sysctl -w kernel.core_pattern='/tmp/phossil-test/core.%e.%p.%t'
           sudo systemctl stop apport.service 2>/dev/null || true
 
       - name: Run target version tests
         env:
-          RELI_TEST_PHP_TARGETS: ${{ matrix.targets }}
+          PHOSSIL_TEST_PHP_TARGETS: ${{ matrix.targets }}
         run: |
           mkdir -p build/logs
-          docker compose run reli-test-for-ci vendor/bin/phpunit --group target-version --coverage-clover build/logs/clover.xml
+          docker compose run phossil-test-for-ci vendor/bin/phpunit --group target-version --coverage-clover build/logs/clover.xml
 
       - name: Upload test trace log on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: reli-test-trace-${{ matrix.targets }}-arm64
-          path: /tmp/reli-test/reli-test-trace.log
+          name: phossil-test-trace-${{ matrix.targets }}-arm64
+          path: /tmp/phossil-test/phossil-test-trace.log
           if-no-files-found: ignore
 
       - name: Collect crash diagnostics on failure
         if: failure()
         run: |
-          mkdir -p /tmp/reli-crash
-          sudo cp /tmp/reli-test/core.* /tmp/reli-crash/ 2>/dev/null || true
-          sudo chmod -R a+r /tmp/reli-crash || true
-          sudo dmesg -T > /tmp/reli-crash/dmesg.log 2>/dev/null || true
-          ls -la /tmp/reli-crash/ || true
+          mkdir -p /tmp/phossil-crash
+          sudo cp /tmp/phossil-test/core.* /tmp/phossil-crash/ 2>/dev/null || true
+          sudo chmod -R a+r /tmp/phossil-crash || true
+          sudo dmesg -T > /tmp/phossil-crash/dmesg.log 2>/dev/null || true
+          ls -la /tmp/phossil-crash/ || true
 
       - name: Upload crash diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: reli-crash-${{ matrix.targets }}-arm64
-          path: /tmp/reli-crash/
+          name: phossil-crash-${{ matrix.targets }}-arm64
+          path: /tmp/phossil-crash/
           if-no-files-found: ignore
 
       - name: Fix coverage paths from Docker container
