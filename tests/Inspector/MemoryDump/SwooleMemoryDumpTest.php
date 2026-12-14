@@ -84,7 +84,8 @@ class SwooleMemoryDumpTest extends BaseTestCase
         $eg_address = $globals_finder->findExecutorGlobals($process, $target_php_settings);
         $cg_address = $globals_finder->findCompilerGlobals($process, $target_php_settings);
 
-        $this->output_path = tempnam(sys_get_temp_dir(), 'phossil_swoole_dump_') . '.rdump';
+        $this->output_path = sys_get_temp_dir()
+            . '/phossil_swoole_dump_' . uniqid('', true) . '.rdump';
         $memory_dumper->dump(
             $process,
             $target_php_settings,

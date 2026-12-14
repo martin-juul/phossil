@@ -12,6 +12,13 @@
 > `magband:recover`, or integrating with the binary format from another
 > language.
 
+> [!NOTE]
+> **Format rename:** this format was previously called "rbt" (extension
+> `.rbt`, segment magic `"RELI"`). Phossil intentionally broke the on-disk
+> format and now identifies segments with the 8-byte magic `"MAGBAND\0"`.
+> Old `.rbt` files are rejected with `Invalid magic`; recover/convert them
+> with an older tool if you still need them.
+
 ## Overview
 
 The phossil Binary Trace Format is an append-only binary stream format for efficient storage of PHP profiling traces. A `.magband` file consists of one or more **self-contained segments**, each carrying its own header and definition events.
