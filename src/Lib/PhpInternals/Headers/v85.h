@@ -556,6 +556,7 @@ typedef struct _phar_entry_info {
 	char     *fp;
 	char     *cfp;
 	int       fp_refcount;
+	unsigned int fileinfo_lock_count;
 	char     *tmp;
 	char     *phar;
 	char     *link;
@@ -979,6 +980,7 @@ struct _zend_compiler_globals {
 	bool multibyte;
 	bool detect_unicode;
 	bool encoding_declared;
+	bool interned_strings_fallible;
 
 	zend_ast *ast;
 	zend_arena *ast_arena;
@@ -1021,6 +1023,21 @@ typedef struct _zend_lazy_objects_store {
 	/* object handle -> *zend_lazy_object_info */
 	HashTable infos;
 } zend_lazy_objects_store;
+
+// zend_alloc.h (PHP 8.5.13+ OOM state, embedded in EG(delayed_oom))
+typedef enum _zend_oom_state {
+	ZEND_OOM_STATE_NONE = 0,
+	ZEND_OOM_STATE_PENDING,
+	ZEND_OOM_STATE_HANDLING,
+	ZEND_OOM_STATE_HANDLED
+} zend_oom_state;
+
+typedef struct _zend_oom_info {
+	zend_oom_state state;
+	uint32_t lineno;
+	zend_string *message;
+	zend_string *filename;
+} zend_oom_info;
 
 // zend_globals.h
 struct _zend_executor_globals {
@@ -1168,6 +1185,8 @@ struct _zend_executor_globals {
 	zend_strtod_state strtod_state;
 
 	void *reserved[6];
+
+	zend_oom_info delayed_oom;
 };
 
 // zend_fibers.h
@@ -1537,7 +1556,10 @@ struct _zend_mm_heap {
 	size_t             real_size;               /* current size of allocated pages */
 	size_t             real_peak;               /* peak size of allocated pages */
 	size_t             limit;                   /* memory limit */
+	size_t             hard_limit;
+	zend_long          hard_limit_percent;
 	int                overflow;                /* memory overflow flag */
+	bool               fallible;
 
 	zend_mm_huge_list *huge_list;               /* list of huge allocated blocks */
 
@@ -1569,6 +1591,7 @@ struct _zend_mm_heap {
 			bool    check_freelists_on_shutdown;
 		} debug;
 	};
+	uint64_t max_allocs;
 	/* pid_t pid; -- only present in ZEND_DEBUG builds */
 	zend_random_bytes_insecure_state rand_state;
 };

@@ -164,11 +164,22 @@ final class ZendStringDetector implements ShapeDetector
         $hash = 5381;
         $len = strlen($payload);
         for ($i = 0; $i < $len; $i++) {
-            // ((hash << 5) + hash) + byte, modulo 2^64. PHP's int is
-            // 64-bit signed; `&` with the low mask keeps the result
-            // positive and matching zend_ulong semantics.
-            $hash = (($hash << 5) + $hash + ord($payload[$i])) & self::HASH_LOW_MASK;
+            // hash = (hash * 33 + byte) mod 2^63. Compute the 63-bit wrap
+            // via 32-bit halves: shifting or multiplying a full 63-bit
+            // value overflows PHP's signed int into a float (and PHP 8.5
+            // warns on the subsequent float -> int bitwise cast).
+            $hash = self::djb2Step($hash, ord($payload[$i]));
         }
-        return ($stored_hash & self::HASH_LOW_MASK) === ($hash & self::HASH_LOW_MASK);
+        return ($stored_hash & self::HASH_LOW_MASK) === $hash;
+    }
+
+    private static function djb2Step(int $hash, int $byte): int
+    {
+        $lo = ($hash & 0xFFFFFFFF) * 33 + $byte;
+        $carry = $lo >> 32;
+        $hi_lo = ($hash >> 32) & 0x7FFFFFFF;
+        $hi = ($hi_lo * 33 + $carry) & 0x7FFFFFFF;
+
+        return ($hi << 32) | ($lo & 0xFFFFFFFF);
     }
 }
