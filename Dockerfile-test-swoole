@@ -1,23 +1,34 @@
 ARG PHP_VERSION=8.5
+ARG SWOOLE_VERSION=6.3.1
 FROM php:${PHP_VERSION}-zts-bookworm
+ARG SWOOLE_VERSION
 
-# PHP 8.5 ZTS + Swoole 6.2.x (thread support enabled) as a test target for
+# PHP 8.5/8.6 ZTS + Swoole 6.3.x (thread support enabled) as a test target for
 # the `swoole` PHPUnit group. ZTS is required for Swoole\Thread; the
 # single-process coroutine path used by the tests works either way.
+#
+# Swoole 6.3.1 does not compile against PHP 8.6 upstream, so a local
+# compatibility patch (removed Zend aliases, JSON/stream API changes) is
+# applied before building. The patch is conditional on PHP 8.6 where needed
+# and leaves PHP 8.5 builds unchanged.
+COPY patches/swoole-6.3.1-php86.patch /tmp/swoole-php86.patch
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
         $PHPIZE_DEPS \
+        curl \
         libffi-dev \
         libssl-dev \
         ca-certificates \
+        patch \
     && docker-php-ext-install ffi pcntl \
-    && pecl download swoole-6.2.4 \
+    && curl -fsSL -o /tmp/swoole.tgz "https://pecl.php.net/get/swoole-${SWOOLE_VERSION}.tgz" \
     && mkdir -p /tmp/swoole-build \
-    && tar -xzf swoole-6.2.4.tgz -C /tmp/swoole-build \
-    && cd /tmp/swoole-build/swoole-6.2.4 \
+    && tar -xzf /tmp/swoole.tgz -C /tmp/swoole-build --strip-components=1 \
+    && cd /tmp/swoole-build \
+    && patch -p1 < /tmp/swoole-php86.patch \
     && phpize \
     && ./configure --enable-swoole-thread \
     && make -j"$(nproc)" \
     && make install \
     && docker-php-ext-enable swoole \
-    && rm -rf /tmp/swoole-build /tmp/pear \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /tmp/swoole-build /tmp/swoole.tgz /tmp/swoole-php86.patch /var/lib/apt/lists/*

@@ -389,11 +389,19 @@ jobs:
 
 
   phpunit-swoole:
-    name: phpunit (Swoole)
+    name: phpunit (Swoole ${{ matrix.php_version }})
     needs: build-dev-image
     runs-on: ubuntu-latest
     permissions:
       packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php_version: "8.5"
+            target: "v85"
+          - php_version: "8.6"
+            target: "v86"
     steps:
       - uses: actions/checkout@v6
 
@@ -410,7 +418,7 @@ jobs:
           docker tag ${{ needs.build-dev-image.outputs.image }} phossil-dev
 
       - name: Build Swoole test target
-        run: docker build -f Dockerfile-test-swoole -t phossil-test-swoole:8.5 .
+        run: docker build --build-arg PHP_VERSION=${{ matrix.php_version }} -f Dockerfile-test-swoole -t phossil-test-swoole:${{ matrix.php_version }} .
 
       - name: Install dependencies
         run: docker run --rm -v ${{ github.workspace }}:/app -w /app phossil-dev composer install --prefer-dist --no-progress --no-suggest
@@ -418,7 +426,7 @@ jobs:
       - name: Run Swoole tests
         run: |
           mkdir -p /tmp/phossil-test
-          docker compose run phossil-test-for-ci vendor/bin/phpunit --group swoole --no-coverage
+          docker compose run -e PHOSSIL_TEST_PHP_TARGETS=${{ matrix.target }} phossil-test-for-ci vendor/bin/phpunit --group swoole --no-coverage
 
   build-dev-image-arm64:
     name: Build dev image (ARM64)

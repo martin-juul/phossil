@@ -173,14 +173,14 @@ off for measurements you intend to compare against a non-Swoole baseline.
   are built with `--enable-zts`, which is also what Swoole's thread mode
   needs; if you compile Swoole with `--enable-swoole-thread`, the PHP
   build must be ZTS.
-- **Swoole on PHP 8.6 is currently blocked upstream**: as of December 2026,
-  released Swoole (through 6.3.1) and Swoole `master` do not compile
-  against PHP 8.6 because removed Zend macros such as `ZVAL_IS_NULL` are
-  still used; the PHP 8.6 compatibility PRs were closed and upstream
-  deferred 8.6 support. Phossil's Swoole integration tests and CI therefore
-  remain pinned to PHP 8.5.13 + Swoole 6.2.4. Phossil's `v86` ZTS/TSRM
-  support itself is independent of Swoole and is exercised by the PHP 8.6
-  ZTS target tests.
+- **Swoole on PHP 8.6 uses a local compatibility patch**: released Swoole
+  (through 6.3.1) does not compile against PHP 8.6 upstream because removed
+  Zend aliases and JSON/stream API changes are still referenced, and the
+  upstream PHP 8.6 compatibility PRs were closed. `Dockerfile-test-swoole`
+  builds Swoole 6.3.1 after applying `patches/swoole-6.3.1-php86.patch`,
+  and the Swoole test suite / CI run against both PHP 8.5 and PHP 8.6 ZTS
+  targets. Once upstream ships PHP 8.6 support, bump the Swoole version and
+  drop the patch.
 - **TSRM in thread mode**: when attaching to a thread TID, phossil resolves
   `_tsrm_ls_cache` from that thread's TLS block (via ptrace) and caches the
   per-binary offset on disk for later attaches. An idle thread that has

@@ -14,12 +14,12 @@ declare(strict_types=1);
 namespace Phossil\Inspector\MemoryDump;
 
 use DI\ContainerBuilder;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Phossil\BaseTestCase;
 use Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings;
-use Phossil\Lib\PhpInternals\ZendTypeReader;
 use Phossil\Lib\PhpProcessReader\PhpGlobalsFinder;
 use Phossil\Lib\Process\ProcessSpecifier;
 use Phossil\TargetPhpVmProvider;
@@ -47,8 +47,11 @@ class SwooleMemoryDumpTest extends BaseTestCase
         }
     }
 
-    public function testMemoryDumpFromSwooleCoroutine(): void
-    {
+    #[DataProviderExternal(TargetPhpVmProvider::class, 'swooleSupported')]
+    public function testMemoryDumpFromSwooleCoroutine(
+        string $php_version,
+        string $docker_image_name,
+    ): void {
         $target_script = <<<'CODE'
         <?php
         $keep = [];
@@ -65,6 +68,7 @@ class SwooleMemoryDumpTest extends BaseTestCase
         [$this->child, $pid] = TargetPhpVmProvider::runScriptViaSwooleContainer(
             $target_script,
             $pipes,
+            $docker_image_name,
         );
         [$ready, $seen] = TargetPhpVmProvider::waitForMarkerLine($pipes[1], 'ready');
         $this->assertTrue($ready, "child did not print 'ready'. Got: " . var_export($seen, true));
@@ -78,7 +82,7 @@ class SwooleMemoryDumpTest extends BaseTestCase
         $memory_dumper = $container->get(MemoryDumper::class);
 
         $target_php_settings = new TargetPhpSettings(
-            php_version: ZendTypeReader::V85,
+            php_version: $php_version,
         );
         $process = new ProcessSpecifier($pid);
         $eg_address = $globals_finder->findExecutorGlobals($process, $target_php_settings);

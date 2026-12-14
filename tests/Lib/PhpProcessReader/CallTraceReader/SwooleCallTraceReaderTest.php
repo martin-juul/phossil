@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Phossil\Lib\PhpProcessReader\CallTraceReader;
 
 use DI\ContainerBuilder;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -45,8 +46,11 @@ class SwooleCallTraceReaderTest extends BaseTestCase
         }
     }
 
-    public function testReadCallTraceFromSwooleCoroutine(): void
-    {
+    #[DataProviderExternal(TargetPhpVmProvider::class, 'swooleSupported')]
+    public function testReadCallTraceFromSwooleCoroutine(
+        string $php_version,
+        string $docker_image_name,
+    ): void {
         $target_script = <<<'CODE'
         <?php
         function phossilSwooleHotInner(): void
@@ -75,6 +79,7 @@ class SwooleCallTraceReaderTest extends BaseTestCase
         [$this->child, $pid] = TargetPhpVmProvider::runScriptViaSwooleContainer(
             $target_script,
             $pipes,
+            $docker_image_name,
         );
         [$ready, $seen] = TargetPhpVmProvider::waitForMarkerLine($pipes[1], 'ready');
         $this->assertTrue($ready, "child did not print 'ready'. Got: " . var_export($seen, true));
@@ -88,7 +93,7 @@ class SwooleCallTraceReaderTest extends BaseTestCase
         $type_reader_creator = $container->get(ZendTypeReaderCreator::class);
 
         $target_php_settings = new TargetPhpSettings(
-            php_version: ZendTypeReader::V85,
+            php_version: $php_version,
         );
         $process = new ProcessSpecifier($pid);
         $eg_address = $globals_finder->findExecutorGlobals($process, $target_php_settings);
@@ -100,7 +105,7 @@ class SwooleCallTraceReaderTest extends BaseTestCase
             new OpcodeFactory(),
         ))->readCallTrace(
             $pid,
-            ZendTypeReader::V85,
+            $php_version,
             $eg_address,
             $sg_address,
             PHP_INT_MAX,

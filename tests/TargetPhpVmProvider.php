@@ -45,6 +45,11 @@ class TargetPhpVmProvider
         'v84_alpine_zts',
     ];
 
+    private const SWOOLE_TARGETS = [
+        ZendTypeReader::V85,
+        ZendTypeReader::V86,
+    ];
+
     private static function isZts(string $target): bool
     {
         return str_ends_with($target, '_zts');
@@ -137,6 +142,28 @@ class TargetPhpVmProvider
     public static function opcacheSupported()
     {
         return self::from(ZendTypeReader::V74);
+    }
+
+    public static function swooleSupported()
+    {
+        $targets = self::getFilteredVersions(self::SWOOLE_TARGETS);
+        foreach ($targets as $target) {
+            $phpVersion = self::phpVersionFromTarget($target);
+            yield $target => [$phpVersion, self::swooleDockerImageNameFromTarget($target)];
+        }
+    }
+
+    public static function swooleDockerImageNameFromTarget(string $target): string
+    {
+        $image = getenv('PHOSSIL_TEST_SWOOLE_IMAGE');
+        if (is_string($image) && $image !== '') {
+            return $image;
+        }
+        return match ($target) {
+            ZendTypeReader::V85 => 'phossil-test-swoole:8.5',
+            ZendTypeReader::V86 => 'phossil-test-swoole:8.6',
+            default => throw new \InvalidArgumentException("unsupported Swoole target: $target"),
+        };
     }
 
     /**
@@ -235,12 +262,15 @@ class TargetPhpVmProvider
     public static function runScriptViaSwooleContainer(
         string $script,
         array &$pipes,
+        ?string $docker_image_name = null,
     ) {
-        $image = getenv('PHOSSIL_TEST_SWOOLE_IMAGE');
-        if (!is_string($image) || $image === '') {
-            $image = 'phossil-test-swoole:8.5';
+        if ($docker_image_name === null) {
+            $docker_image_name = getenv('PHOSSIL_TEST_SWOOLE_IMAGE');
+            if (!is_string($docker_image_name) || $docker_image_name === '') {
+                $docker_image_name = 'phossil-test-swoole:8.5';
+            }
         }
-        return self::runScriptViaContainer($image, $script, $pipes);
+        return self::runScriptViaContainer($docker_image_name, $script, $pipes);
     }
 
     public static function runScriptViaFrankenPhpContainer(
