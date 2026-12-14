@@ -70,6 +70,7 @@ abstract class VersionAwareConstants
             ZendTypeReader::V83 => PhpInternalsConstantsV83::class,
             ZendTypeReader::V84 => PhpInternalsConstantsV84::class,
             ZendTypeReader::V85 => PhpInternalsConstantsV85::class,
+            ZendTypeReader::V86 => PhpInternalsConstantsV86::class,
         });
     }
 }

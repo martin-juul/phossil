@@ -49,7 +49,7 @@ final class MemoryDumper
     /**
      * Perform a memory dump and write to file.
      *
-     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'> $target_php_settings
+     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'> $target_php_settings
      * @param list<array{address: int, count: int}> $interned_string_arrays
      * @param ?int $bg_address `php_basic_globals` address resolved at
      *     dump time. Persisted in the v3 header so offline analysis can

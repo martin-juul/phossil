@@ -33,7 +33,7 @@ final class MemoryDumpAction implements ActionInterface
     public function __construct(
         private MemoryDumper $memory_dumper,
         private ProcessStopper $process_stopper,
-        /** @var TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'> */
+        /** @var TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'> */
         private TargetPhpSettings $target_php_settings,
         private int $eg_address,
         private int $cg_address,

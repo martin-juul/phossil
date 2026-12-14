@@ -977,7 +977,10 @@ final class MemoryLocationsCollector
         }
 
         $vm_stack_struct_size = $ctx->zend_type_reader->sizeOf(ZendVmStack::getCTypeName());
+        $is_delayed_oom_layout = !$ctx->zend_type_reader->isPhpVersionLowerThan(ZendTypeReader::V85);
         $first_stack = true;
+        /** @var list<ZendExecuteData>|null $fallback_frames */
+        $fallback_frames = null;
         foreach ($last_vm_stack->iterateStackChain($ctx->dereferencer) as $vm_stack) {
             // _zend_vm_stack::top is initialised to the arena base when the arena is
             // created and is later bumped UP to the high-water mark when a new arena
@@ -987,6 +990,14 @@ final class MemoryLocationsCollector
             // handler's frame, which can sit LOWER than struct->top in the same
             // arena. Either of struct->top or EG(vm_stack_top) can be the higher one,
             // so take the max and always scan from the arena's base.
+            //
+            // PHP 8.5.13+ delayed OOM (and PHP 8.6) can unwind the executor and
+            // reset EG(vm_stack_top) to the shutdown handler before the stack is
+            // examined. The recursive frames that were live at OOM time remain
+            // intact above EG(vm_stack_top) in the same page (only the lowest
+            // slots get overwritten by the shutdown frames), so on those layouts
+            // scan the whole arena up to its allocation boundary. Older PHP
+            // versions keep scanning only up to the high-water mark.
             $struct_top = $vm_stack->top?->address;
             if (is_null($struct_top)) {
                 if (!$first_stack) {
@@ -1007,7 +1018,10 @@ final class MemoryLocationsCollector
             // pointer array.
             $arena_end = $vm_stack->end?->address;
             if ($arena_end !== null) {
-                $hwm = min($hwm, $arena_end);
+                $hwm = $is_delayed_oom_layout ? $arena_end : min($hwm, $arena_end);
+            }
+            if ($hwm <= $arena_base) {
+                continue;
             }
             $materialized_vm_stack = $vm_stack->materializeRangeAsPointerArray(
                 $ctx->dereferencer,
@@ -1027,78 +1041,81 @@ final class MemoryLocationsCollector
                 );
                 try {
                     $execute_data_candidate = $ctx->dereferencer->deref($frame_candidate);
-                    $root_execute_data_candidate = $execute_data_candidate->getRootFrame(
-                        $ctx->dereferencer,
-                        $max_challenge_depth,
-                    );
-                    // A true chain root has prev_execute_data == NULL. getRootFrame()
-                    // may also return early when max_depth is reached, in which case
-                    // the returned frame still has a non-null prev — that's a false
-                    // candidate. Originally this was checked indirectly by comparing
-                    // the candidate root's address against root_vm_stack->top, but
+                    $execute_data_candidate_func = $execute_data_candidate->func;
+                    if (
+                        $execute_data_candidate_func === null
+                        || $execute_data_candidate_func->address !== $op_array_address
+                    ) {
+                        continue;
+                    }
+                    // Walk prev_execute_data defensively. In the old (pre-8.5.13)
+                    // path the chain reaches a true root; after delayed OOM the
+                    // bottom of the page may be overwritten by shutdown-handler
+                    // frames, so a valid truncation can stop before the root.
+                    $frames = [];
+                    $seen_addresses = [];
+                    $cursor = $execute_data_candidate;
+                    $depth = 0;
+                    while ($max_challenge_depth === -1 || $depth < $max_challenge_depth) {
+                        $cursor_address = $cursor->getPointer()->address;
+                        if (isset($seen_addresses[$cursor_address])) {
+                            break;
+                        }
+                        $seen_addresses[$cursor_address] = true;
+                        try {
+                            $func = $cursor->func;
+                            if ($func === null) {
+                                break;
+                            }
+                            $ctx->dereferencer->deref($func);
+                        } catch (\Throwable) {
+                            break;
+                        }
+                        $frames[] = $cursor;
+                        $depth++;
+                        try {
+                            $prev = $cursor->prev_execute_data;
+                        } catch (\Throwable) {
+                            break;
+                        }
+                        if ($prev === null) {
+                            break;
+                        }
+                        try {
+                            $cursor = $ctx->dereferencer->deref($prev);
+                        } catch (\Throwable) {
+                            break;
+                        }
+                    }
+                    if ($frames === []) {
+                        continue;
+                    }
+                    $last_frame = $frames[count($frames) - 1];
+                    // A true chain root has prev_execute_data == NULL. The chain
+                    // walker may also stop early when max_depth is reached or a
+                    // corrupted frame is hit, in which case the last frame still
+                    // has a non-null prev — that's a truncated chain, not a root.
+                    // Originally this was checked indirectly by comparing the
+                    // candidate root's address against root_vm_stack->top, but
                     // _zend_vm_stack::top gets bumped to the high-water-mark when a
                     // new arena is allocated above this one, so that comparison only
                     // works for the unextended single-arena case.
-                    $reached_true_root = is_null($root_execute_data_candidate->prev_execute_data);
-                    $legacy_top_match = $root_vm_stack->top->address === $root_execute_data_candidate->getPointer()->address;
-                    if (!$reached_true_root && !$legacy_top_match) {
-                        continue;
+                    $reached_true_root = is_null($last_frame->prev_execute_data);
+                    $legacy_top_match = $root_vm_stack->top->address === $last_frame->getPointer()->address;
+                    if ($reached_true_root || $legacy_top_match) {
+                        Log::debug('root candidate frame found', ['frame_address' => $last_frame->getPointer()->address]);
+                        $this->emitRecoveredMemoryLimitFrames($frames, $ctx);
+                        return;
                     }
-                    Log::debug('root candidate frame found', ['frame_address' => $root_execute_data_candidate->getPointer()->address]);
-
-                    // Emit call_frames_context as root node
-                    $call_frames_context = new CallFramesContext();
-                    $root_node_id = $ctx->emitNode($call_frames_context, null, 'memory_limit_call_frames');
-                    $parent = $root_node_id >= 0 ? $root_node_id : null;
-
-                    // Collect frames and push as jobs
-                    $frames = [];
-                    $chain = $execute_data_candidate->iterateStackChain($ctx->dereferencer);
-                    foreach ($chain as $frame_no => $execute_data) {
-                        $frames[] = [(string)$frame_no, $execute_data];
+                    if (
+                        $is_delayed_oom_layout
+                        && (
+                            $fallback_frames === null
+                            || count($frames) > count($fallback_frames)
+                        )
+                    ) {
+                        $fallback_frames = $frames;
                     }
-
-                    // Create a local job queue and push in reverse order
-                    // for DFS. The recovered chain is leaf-first
-                    // (frames[0] = innermost, frames[N-1] = root), so each
-                    // frame's "successor" (= what it called, sitting at
-                    // a higher VM stack address) is `frames[i-1]`. The
-                    // leaf has no successor here — we can't recover the
-                    // true post-recovery top so leave it null and fall
-                    // back to the formula-based size. The candidate
-                    // frame in this branch is the one whose op_array
-                    // matched the OOM file/line, which is typically
-                    // deep inside a hot loop, so the leaf undercount
-                    // (if the call to it used named args) stays small
-                    // relative to the chain total.
-                    $recovery_queue = new Collector\JobQueue();
-                    for ($i = count($frames) - 1; $i >= 0; $i--) {
-                        [$frame_key, $frame] = $frames[$i];
-                        $successor = $i === 0
-                            ? null
-                            : $frames[$i - 1][1]->getPointer()->address;
-                        $recovery_queue->push(
-                            new Collector\Job\EmitCallFrameJob(
-                                $frame,
-                                $parent,
-                                $frame_key,
-                                $successor,
-                            ),
-                        );
-                    }
-
-                    // Run the recovery queue
-                    while (!$recovery_queue->isEmpty()) {
-                        $job = $recovery_queue->pop();
-                        assert($job !== null);
-                        try {
-                            $job->execute($ctx, $recovery_queue);
-                        } catch (\Throwable) {
-                            // Skip failed jobs
-                        }
-                    }
-
-                    return;
                 } catch (\Throwable $e) {
                     Log::debug(
                         'failed to collect real call stack from this candidate',
@@ -1109,6 +1126,72 @@ final class MemoryLocationsCollector
                     );
                     continue;
                 }
+            }
+        }
+        // PHP 8.5.13+ delayed OOM resets the VM stack before the shutdown handler
+        // runs; the deepest frames survive above EG(vm_stack_top) but the chain
+        // can no longer reach a clean root because the bottom of the page was
+        // overwritten. Emit the longest valid prefix we could reconstruct.
+        if ($fallback_frames !== null) {
+            $this->emitRecoveredMemoryLimitFrames($fallback_frames, $ctx);
+        }
+    }
+
+    /**
+     * @param list<ZendExecuteData> $frames leaf-first (frames[0] = innermost,
+     *     frames[N-1] = outermost/root)
+     */
+    private function emitRecoveredMemoryLimitFrames(
+        array $frames,
+        Collector\CollectorContext $ctx,
+    ): void {
+        // Emit call_frames_context as root node
+        $call_frames_context = new CallFramesContext();
+        $root_node_id = $ctx->emitNode($call_frames_context, null, 'memory_limit_call_frames');
+        $parent = $root_node_id >= 0 ? $root_node_id : null;
+
+        $keyed_frames = [];
+        foreach ($frames as $frame_no => $execute_data) {
+            $keyed_frames[] = [(string)$frame_no, $execute_data];
+        }
+
+        // Create a local job queue and push in reverse order
+        // for DFS. The recovered chain is leaf-first
+        // (frames[0] = innermost, frames[N-1] = root), so each
+        // frame's "successor" (= what it called, sitting at
+        // a higher VM stack address) is `frames[i-1]`. The
+        // leaf has no successor here — we can't recover the
+        // true post-recovery top so leave it null and fall
+        // back to the formula-based size. The candidate
+        // frame in this branch is the one whose op_array
+        // matched the OOM file/line, which is typically
+        // deep inside a hot loop, so the leaf undercount
+        // (if the call to it used named args) stays small
+        // relative to the chain total.
+        $recovery_queue = new Collector\JobQueue();
+        for ($i = count($keyed_frames) - 1; $i >= 0; $i--) {
+            [$frame_key, $frame] = $keyed_frames[$i];
+            $successor = $i === 0
+                ? null
+                : $keyed_frames[$i - 1][1]->getPointer()->address;
+            $recovery_queue->push(
+                new Collector\Job\EmitCallFrameJob(
+                    $frame,
+                    $parent,
+                    $frame_key,
+                    $successor,
+                ),
+            );
+        }
+
+        // Run the recovery queue
+        while (!$recovery_queue->isEmpty()) {
+            $job = $recovery_queue->pop();
+            assert($job !== null);
+            try {
+                $job->execute($ctx, $recovery_queue);
+            } catch (\Throwable) {
+                // Skip failed jobs
             }
         }
     }

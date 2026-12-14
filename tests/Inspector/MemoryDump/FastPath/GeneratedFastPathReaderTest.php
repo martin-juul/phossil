@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Exercises every Generated FastPathReader version (v70-v85) to verify
+ * Exercises every Generated FastPathReader version (v70-v86) to verify
  * that each implementation correctly reads struct fields from byte
  * buffers via RegionByteProvider.
  */
@@ -29,7 +29,7 @@ final class GeneratedFastPathReaderTest extends TestCase
     /** All known generated versions */
     private const VERSIONS = [
         'v70', 'v71', 'v72', 'v73', 'v74',
-        'v80', 'v81', 'v82', 'v83', 'v84', 'v85',
+        'v80', 'v81', 'v82', 'v83', 'v84', 'v85', 'v86',
     ];
 
     /**
@@ -416,7 +416,7 @@ final class GeneratedFastPathReaderTest extends TestCase
         $size = $reader->packedElementSize();
         // PHP < 8.2: packed arrays use Bucket layout (32)
         // PHP >= 8.2: packed arrays use zval layout (16)
-        if (in_array($version, ['v82', 'v83', 'v84', 'v85'], true)) {
+        if (in_array($version, ['v82', 'v83', 'v84', 'v85', 'v86'], true)) {
             $this->assertSame(16, $size, "PHP >= 8.2 packed element size should be 16 (zval)");
         } else {
             $this->assertSame(32, $size, "PHP < 8.2 packed element size should be 32 (bucket)");
@@ -525,12 +525,14 @@ final class GeneratedFastPathReaderTest extends TestCase
         $className = 'MyClass';
         $dpc = 5;
 
+        $layoutClass = "Phossil\\Inspector\\MemoryDump\\FastPath\\Generated\\{$version}\\ZendClassEntryLayout";
+        $nameOffset = $layoutClass::OFFSET_NAME;
+        $dpcOffset = $layoutClass::OFFSET_DEFAULT_PROPERTIES_COUNT;
+
         // Build class entry buffer at ceAddr
         $ceBuf = str_repeat("\x00", 128);
-        // name pointer at +8
-        $ceBuf = substr_replace($ceBuf, pack('P', $strAddr), 8, 8);
-        // default_properties_count at +32
-        $ceBuf = substr_replace($ceBuf, pack('l', $dpc), 32, 4);
+        $ceBuf = substr_replace($ceBuf, pack('P', $strAddr), $nameOffset, 8);
+        $ceBuf = substr_replace($ceBuf, pack('l', $dpc), $dpcOffset, 4);
 
         // Build string buffer at strAddr
         $strBuf = str_repeat("\x00", 64);

@@ -46,7 +46,7 @@ final class HeapStatsReader
     }
 
     /**
-     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'> $target_php_settings
+     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'> $target_php_settings
      */
     public function read(
         ProcessSpecifier $process_specifier,
@@ -90,7 +90,7 @@ final class HeapStatsReader
     /**
      * Check if an exception is currently in flight (EG->exception != null).
      *
-     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'> $target_php_settings
+     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'> $target_php_settings
      */
     public function hasException(
         ProcessSpecifier $process_specifier,
@@ -120,7 +120,7 @@ final class HeapStatsReader
      * Get chunk address, cached per PID.
      * The main chunk address doesn't change while the process is alive.
      *
-     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'> $target_php_settings
+     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'> $target_php_settings
      */
     private function getChunkAddress(
         ProcessSpecifier $process_specifier,

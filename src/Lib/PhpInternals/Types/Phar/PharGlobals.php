@@ -28,7 +28,7 @@ use Phossil\Lib\Process\Pointer\Pointer;
  * the truncated C declaration so the offsets line up; we just don't
  * expose accessors for them. The backing C type is the
  * `phar_globals_truncated` declared in each per-version header
- * (v70.h … v85.h); the reader is handed the one for the target.
+ * (v70.h … v86.h); the reader is handed the one for the target.
  */
 final class PharGlobals implements PointedTypeResolverAware
 {
@@ -124,7 +124,7 @@ final class PharGlobals implements PointedTypeResolverAware
                 $this->casted_cdata->casted->last_phar_name
             ),
             'last_phar_name_len' => $this->last_phar_name_len
-                = $this->casted_cdata->casted->last_phar_name_len,
+                = $this->readOptionalU32('last_phar_name_len'),
             'last_alias_address' => $this->last_alias_address = FFIHelper::castPointerToInt(
                 $this->casted_cdata->casted->last_alias
             ),
@@ -157,5 +157,14 @@ final class PharGlobals implements PointedTypeResolverAware
     public function getPointer(): Pointer
     {
         return $this->pointer;
+    }
+
+    private function readOptionalU32(string $field_name): int
+    {
+        $ctype = \FFI::typeof($this->casted_cdata->casted);
+        if (!in_array($field_name, $ctype->getStructFieldNames(), true)) {
+            return 0;
+        }
+        return (int)$this->casted_cdata->casted->$field_name;
     }
 }

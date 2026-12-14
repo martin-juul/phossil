@@ -84,4 +84,36 @@ class PharGlobalsTest extends TestCase
         $this->assertSame(0, $globals->last_phar_name_address);
         $this->assertSame(0, $globals->cache_list_address);
     }
+
+    public function testV86GlobalsWithoutLastPharNameLen(): void
+    {
+        $version = ZendTypeReader::V86;
+        $reader = new ZendTypeReader($version);
+        $size = $reader->sizeOf('phar_globals_truncated');
+        $raw = \FFI::cdef()->new("unsigned char[{$size}]");
+
+        $fields = [
+            'last_phar_name' => 0x7f0000020000,
+            'last_alias_len' => 5,
+            'last_alias' => 0x7f0000030000,
+            'cache_list' => 0x7f0000040000,
+        ];
+        foreach ($fields as $member => $value) {
+            [$off, $msize] = $reader->getOffsetAndSizeOfMember('phar_globals_truncated', $member);
+            $this->poke($raw, $off, $msize, $value);
+        }
+
+        $casted = $reader->readAs('phar_globals_truncated', $raw);
+        $globals = PharGlobals::fromCastedCDataWithResolver(
+            $casted,
+            new Pointer(PharGlobals::class, 0x1000, $size),
+            new VersionedPointedTypeResolver($version),
+        );
+
+        $this->assertSame(0x7f0000020000, $globals->last_phar_name_address);
+        $this->assertSame(0, $globals->last_phar_name_len);
+        $this->assertSame(0x7f0000030000, $globals->last_alias_address);
+        $this->assertSame(5, $globals->last_alias_len);
+        $this->assertSame(0x7f0000040000, $globals->cache_list_address);
+    }
 }

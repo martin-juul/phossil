@@ -23,9 +23,10 @@ use Phossil\Lib\Process\Pointer\Pointer;
  * View of ext/phar's per-entry struct (`phar_entry_info`). The whole
  * struct is one emalloc per file in the manifest; the fields modelled
  * here are the ones that drive heap attribution:
- *  - `filename` / `filename_len`: the entry's path, usually a separate
- *    char* allocation (but may point into a cached manifest buffer, so
- *    the caller dedups against already-attributed locations);
+ *  - `filename` / `filename_len`: the entry's path. Up to PHP 8.5 this
+ *    is a char* + length pair (may point into a cached manifest buffer,
+ *    so callers dedup); in PHP 8.6 it is a zend_string* and the length
+ *    field is gone (exposed as 0);
  *  - `metadata_str`: the serialized-metadata zend_string (8.0+ only —
  *    the field does not exist in the pre-8.0 layout, so its read is
  *    guarded by a field-existence check).
@@ -62,7 +63,7 @@ final class PharEntryInfo implements CDataDereferencable
             'filename_address' => $this->filename_address = FFIHelper::castPointerToInt(
                 $this->casted_cdata->casted->filename
             ),
-            'filename_len' => $this->filename_len = $this->casted_cdata->casted->filename_len,
+            'filename_len' => $this->filename_len = $this->readFilenameLen(),
             'metadata_str_address' => $this->metadata_str_address = $this->readMetadataStr(),
         };
     }
@@ -72,6 +73,15 @@ final class PharEntryInfo implements CDataDereferencable
         $ctype = \FFI::typeof($this->casted_cdata->casted);
         if (in_array('metadata_str', $ctype->getStructFieldNames(), true)) {
             return FFIHelper::castPointerToInt($this->casted_cdata->casted->metadata_str);
+        }
+        return 0;
+    }
+
+    private function readFilenameLen(): int
+    {
+        $ctype = \FFI::typeof($this->casted_cdata->casted);
+        if (in_array('filename_len', $ctype->getStructFieldNames(), true)) {
+            return (int)$this->casted_cdata->casted->filename_len;
         }
         return 0;
     }

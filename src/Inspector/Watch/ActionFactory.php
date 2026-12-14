@@ -43,7 +43,7 @@ final class ActionFactory
      * @param value-of<\Phossil\Lib\PhpInternals\ZendTypeReader::ALL_SUPPORTED_VERSIONS> $php_version
      * @param \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings $target_php_settings
      * @phpstan-param \Phossil\Inspector\Settings\TargetPhpSettings\TargetPhpSettings<
-     *     'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'
+     *     'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'
      * > $target_php_settings
      * @return list<ActionInterface>
      */

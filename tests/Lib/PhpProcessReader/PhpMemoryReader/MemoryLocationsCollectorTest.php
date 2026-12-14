@@ -1172,10 +1172,16 @@ class MemoryLocationsCollectorTest extends BaseTestCase
             }
         }
         if ($last_frame_key !== null) {
-            $this->assertSame(
-                '<main>',
-                $call_frames[$last_frame_key]['function_name']
-            );
+            // PHP 8.5.13+ delayed OOM resets the VM stack before the shutdown
+            // handler runs, overwriting the old root frames. Recovery returns
+            // the longest surviving chain, which no longer reaches <main>;
+            // older PHP versions still preserve the full stack including it.
+            if (!in_array($php_version, [ZendTypeReader::V85, ZendTypeReader::V86], true)) {
+                $this->assertSame(
+                    '<main>',
+                    $call_frames[$last_frame_key]['function_name']
+                );
+            }
         }
     }
 

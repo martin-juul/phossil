@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Exercises every auto-generated namespace function (not class methods)
- * across all 11 PHP version variants (v70-v85).
+ * across all 12 PHP version variants (v70-v86).
  *
  * Each reader file defines free functions like zval_value_ptr($buf, $off),
  * bucket_key($buf, $off), etc. This test builds byte buffers with known
@@ -29,7 +29,7 @@ final class GeneratedReaderFunctionsTest extends TestCase
 {
     private const VERSIONS = [
         'v70', 'v71', 'v72', 'v73', 'v74',
-        'v80', 'v81', 'v82', 'v83', 'v84', 'v85',
+        'v80', 'v81', 'v82', 'v83', 'v84', 'v85', 'v86',
     ];
 
     /**

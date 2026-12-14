@@ -75,4 +75,27 @@ class PharEntryInfoTest extends TestCase
         $this->assertSame(0, $entry->metadata_str_address);
         unset($reader);
     }
+
+    public function testV86EntryHasZendStringFilenameWithoutFilenameLen(): void
+    {
+        $reader = new ZendTypeReader(ZendTypeReader::V86);
+        $size = $reader->sizeOf('phar_entry_info');
+        $raw = \FFI::cdef()->new("unsigned char[{$size}]");
+
+        $filename = 0x7f0000aa0000;
+        $metadata = 0x7f0000bb0000;
+        [$fn_off, $fn_size] = $reader->getOffsetAndSizeOfMember('phar_entry_info', 'filename');
+        [$md_off, $md_size] = $reader->getOffsetAndSizeOfMember('phar_entry_info', 'metadata_str');
+        $this->poke($raw, $fn_off, $fn_size, $filename);
+        $this->poke($raw, $md_off, $md_size, $metadata);
+
+        $casted = $reader->readAs('phar_entry_info', $raw);
+        $entry = PharEntryInfo::fromCastedCData(
+            $casted,
+            new Pointer(PharEntryInfo::class, 0x1000, $size),
+        );
+        $this->assertSame($filename, $entry->filename_address);
+        $this->assertSame(0, $entry->filename_len);
+        $this->assertSame($metadata, $entry->metadata_str_address);
+    }
 }

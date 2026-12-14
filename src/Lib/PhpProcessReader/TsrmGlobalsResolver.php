@@ -98,6 +98,7 @@ final class TsrmGlobalsResolver
             case ZendTypeReader::V83:
             case ZendTypeReader::V84:
             case ZendTypeReader::V85:
+            case ZendTypeReader::V86:
                 $offset_symbol = $symbol_name . '_offset';
                 $globals_offset_cdata = $this->getZtsGlobalsSymbolReader(
                     $process_specifier,

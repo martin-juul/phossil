@@ -35,7 +35,7 @@ class ZendClosure implements PointedTypeResolverAware
     public ZendFunction $func;
 
     /** @psalm-suppress PropertyNotSetInConstructor */
-    public Zval $this_ptr;
+    public Zval|Pointer|null $this_ptr;
 
     /** @var Pointer<ZendClassEntry>|null */
     public ?Pointer $called_scope;
@@ -75,7 +75,7 @@ class ZendClosure implements PointedTypeResolverAware
                     FFI::typeof($this->casted_cdata->casted->func)->getSize(),
                 ),
             ),
-            'this_ptr' => $this->this_ptr = $this->createInlineDereferencable('this_ptr', Zval::class),
+            'this_ptr' => $this->this_ptr = $this->readThisPtr(),
             'called_scope' => $this->called_scope = $this->casted_cdata->casted->called_scope !== null
                 ? Pointer::fromCData(
                     ZendClassEntry::class,
@@ -84,6 +84,23 @@ class ZendClosure implements PointedTypeResolverAware
                 : null
             ,
         };
+    }
+
+    /**
+     * PHP <= 8.5 stores the bound object as an inline zval; PHP 8.6
+     * changed it to a plain zend_object pointer. Use the FFI field size
+     * to tell the two layouts apart (16-byte zval vs 8-byte pointer).
+     */
+    private function readThisPtr(): Zval|Pointer|null
+    {
+        $field_type = \FFI::typeof($this->casted_cdata->casted)->getStructFieldType('this_ptr');
+        if ($field_type->getSize() === 8) {
+            $pointer = $this->casted_cdata->casted->this_ptr;
+            return $pointer !== null
+                ? Pointer::fromCData(ZendObject::class, $pointer)
+                : null;
+        }
+        return $this->createInlineDereferencable('this_ptr', Zval::class);
     }
 
     #[\Override]

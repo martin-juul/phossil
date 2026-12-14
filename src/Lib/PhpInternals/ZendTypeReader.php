@@ -39,6 +39,7 @@ final class ZendTypeReader
     public const V83 = 'v83';
     public const V84 = 'v84';
     public const V85 = 'v85';
+    public const V86 = 'v86';
 
     public const ALL_SUPPORTED_VERSIONS = [
         self::V70,
@@ -52,6 +53,7 @@ final class ZendTypeReader
         self::V83,
         self::V84,
         self::V85,
+        self::V86,
     ];
 
     public VersionAwareConstants $constants;

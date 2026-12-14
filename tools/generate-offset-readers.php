@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$all_versions = ['v70', 'v71', 'v72', 'v73', 'v74', 'v80', 'v81', 'v82', 'v83', 'v84', 'v85'];
+$all_versions = ['v70', 'v71', 'v72', 'v73', 'v74', 'v80', 'v81', 'v82', 'v83', 'v84', 'v85', 'v86'];
 $versions = $argc > 1 ? array_slice($argv, 1) : $all_versions;
 
 $output_base = __DIR__ . '/../src/Inspector/MemoryDump/FastPath/Generated';
@@ -622,7 +622,7 @@ function generateFastPathReaderClass(string $version, array $all_offsets): strin
     // Size methods (PSR-12 wants multi-line braces even for one-line bodies).
     $str_val_off = $str['OFFSET_VAL_OFFSET'] ?? 24;
     // Packed array element size: v82+ uses zval (arPacked), older uses Bucket
-    $has_ar_packed = in_array($version, ['v82', 'v83', 'v84', 'v85'], true);
+    $has_ar_packed = in_array($version, ['v82', 'v83', 'v84', 'v85', 'v86'], true);
     $packed_elem_size = $has_ar_packed ? $zval_size : $bucket_size;
 
     $size_methods = [

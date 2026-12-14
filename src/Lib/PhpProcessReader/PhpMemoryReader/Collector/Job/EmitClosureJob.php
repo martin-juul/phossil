@@ -15,6 +15,9 @@ namespace Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\Job;
 
 use Phossil\Lib\PhpInternals\Types\Zend\ZendClosure;
 use Phossil\Lib\PhpInternals\Types\Zend\ZendObject;
+use Phossil\Lib\PhpInternals\Types\Zend\Zval;
+use Phossil\Lib\PhpInternals\ZendTypeReader;
+use Phossil\Lib\Process\Pointer\Pointer;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
@@ -72,11 +75,28 @@ final class EmitClosureJob implements CollectorJob
             $queue->push(new EmitArrayJob($arr_pointer, $parent_id, $arr_link));
         }
 
-        // Push job for this_ptr (may reference objects = recursive)
-        $queue->push(new ResolveZvalJob(
-            $this->zend_closure->this_ptr,
-            $closure_node_id >= 0 ? $closure_node_id : null,
-            'this_ptr',
-        ));
+        // Push job for this_ptr (may reference objects = recursive).
+        // PHP 8.6 stores this_ptr as a direct zend_object* instead of an
+        // inline zval.
+        if ($ctx->zend_type_reader->isPhpVersionLowerThan(ZendTypeReader::V86)) {
+            $this_ptr = $this->zend_closure->this_ptr;
+            if ($this_ptr instanceof Zval) {
+                /** @psalm-suppress ArgumentTypeCoercion */
+                $queue->push(new ResolveZvalJob(
+                    $this_ptr,
+                    $closure_node_id >= 0 ? $closure_node_id : null,
+                    'this_ptr',
+                ));
+            }
+        } else {
+            $this_ptr = $this->zend_closure->this_ptr;
+            if ($this_ptr instanceof Pointer) {
+                $queue->push(new EmitObjectJob(
+                    $this_ptr,
+                    $closure_node_id >= 0 ? $closure_node_id : null,
+                    'this_ptr',
+                ));
+            }
+        }
     }
 }

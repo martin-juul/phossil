@@ -162,14 +162,17 @@ reads through those handlers like any other ZendMM heap, but memory
 attribution will reflect the tracer's bookkeeping; turn the Swoole tracer
 off for measurements you intend to compare against a non-Swoole baseline.
 
-## PHP 8.5 and ZTS notes
+## PHP 8.5 / 8.6 and ZTS notes
 
 - **PHP 8.5** target support is `v85` and requires **PHP 8.5.13+**; the
   target and phossil should be in sync on PHP 8.5.x. PHP 8.5.13 changed the
   `zend_mm_heap` layout (`hard_limit`, `hard_limit_percent`, `fallible`,
   `max_allocs`); phossil's `v85.h` tracks that layout and does not support
-  earlier 8.5 patch releases. If you compile Swoole with
-  `--enable-swoole-thread`, the PHP build must be ZTS.
+  earlier 8.5 patch releases.
+- **PHP 8.6** target support is `v86`. The official PHP 8.6 Docker images
+  are built with `--enable-zts`, which is also what Swoole's thread mode
+  needs; if you compile Swoole with `--enable-swoole-thread`, the PHP
+  build must be ZTS.
 - **TSRM in thread mode**: when attaching to a thread TID, phossil resolves
   `_tsrm_ls_cache` from that thread's TLS block (via ptrace) and caches the
   per-binary offset on disk for later attaches. An idle thread that has

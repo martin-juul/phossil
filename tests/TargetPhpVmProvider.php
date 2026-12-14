@@ -29,6 +29,7 @@ class TargetPhpVmProvider
         ZendTypeReader::V83,
         ZendTypeReader::V84,
         ZendTypeReader::V85,
+        ZendTypeReader::V86,
         // ZTS variants (PHP 7.3+)
         'v73_zts',
         'v74_zts',
@@ -38,6 +39,7 @@ class TargetPhpVmProvider
         'v83_zts',
         'v84_zts',
         'v85_zts',
+        'v86_zts',
         // Alpine (musl libc) variants
         'v84_alpine',
         'v84_alpine_zts',
@@ -124,6 +126,10 @@ class TargetPhpVmProvider
             ZendTypeReader::V83 => 'php:8.3' . $suffix,
             ZendTypeReader::V84 => 'php:8.4' . $suffix,
             ZendTypeReader::V85 => 'php:8.5' . $suffix,
+            // Official PHP 8.6 images are built with --enable-zts even
+            // without the -zts suffix; point v86 at the explicit ZTS tag so
+            // image-name based ZTS checks in tests stay correct.
+            ZendTypeReader::V86 => $suffix === '-cli' ? 'php:8.6-zts' : 'php:8.6' . $suffix,
             default => throw new \InvalidArgumentException("unsupported php version: $phpVersion"),
         };
     }

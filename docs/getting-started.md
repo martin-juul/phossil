@@ -47,7 +47,7 @@ For the full catalogue of tasks-and-commands, see the
 
 ### Target PHP process
 
-- PHP 7.0+ (NTS / ZTS); PHP 8.5 targets must be 8.5.13 or newer
+- PHP 7.0+ (NTS / ZTS). PHP 8.5 targets must be 8.5.13+; PHP 8.6 targets are supported
 - 64bit Linux x86_64 (or AArch64, experimental)
 
 ### Platform notes

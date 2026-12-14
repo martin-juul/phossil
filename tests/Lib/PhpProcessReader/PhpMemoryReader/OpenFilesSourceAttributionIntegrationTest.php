@@ -96,7 +96,7 @@ class OpenFilesSourceAttributionIntegrationTest extends BaseTestCase
         // is nothing for CG(open_files) attribution to find (the phar case,
         // which feeds compilation from a memory stream, is covered separately
         // by the ext/phar walker). Version strings are 'vNN', so the lexical
-        // compare is safe across v70..v85.
+        // compare is safe across v70..v86.
         if ($php_version < 'v81') {
             $this->markTestSkipped(
                 'CG(open_files) source buffer is retained for plain scripts'

@@ -28,6 +28,7 @@ final class OpcodeFactory
         'v83' => OpcodeV83::class,
         'v84' => OpcodeV84::class,
         'v85' => OpcodeV85::class,
+        'v86' => OpcodeV86::class,
     ];
 
     /**
@@ -44,7 +45,8 @@ final class OpcodeFactory
      *   TVersion is 'v82' ? OpcodeV82 :
      *   TVersion is 'v83' ? OpcodeV83 :
      *   TVersion is 'v84' ? OpcodeV84 :
-     *   OpcodeV85
+     *   TVersion is 'v85' ? OpcodeV85 :
+     *   OpcodeV86
      * )
      */
     public function create(string $version, int $opcode): Opcode
@@ -61,6 +63,7 @@ final class OpcodeFactory
             'v83' => new OpcodeV83($opcode),
             'v84' => new OpcodeV84($opcode),
             'v85' => new OpcodeV85($opcode),
+            'v86' => new OpcodeV86($opcode),
         };
     }
 }

@@ -18,11 +18,13 @@ use Phossil\Lib\PhpInternals\Types\Phar\PharEntryInfo;
 use Phossil\Lib\PhpInternals\Types\Phar\PharGlobals;
 use Phossil\Lib\PhpInternals\Types\Zend\ZendArray;
 use Phossil\Lib\PhpInternals\Types\Zend\ZendModuleEntry;
+use Phossil\Lib\PhpInternals\Types\Zend\ZendString;
 use Phossil\Lib\PhpInternals\ZendTypeReader;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorContext;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\CollectorJob;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\Collector\JobQueue;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\MallocBufferMemoryLocation;
+use Phossil\Lib\PhpProcessReader\PhpMemoryReader\MemoryLocation\ZendStringMemoryLocation;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\PhpStream\PhpStreamWalker;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\EdgeStrength;
 use Phossil\Lib\PhpProcessReader\PhpMemoryReader\ReferenceContext\ModulesContext;
@@ -368,13 +370,22 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
             $ctx,
             $globals_buf_ctx,
         );
-        $this->buildAndAttach(
-            $globals->last_phar_name_address,
-            $globals->last_phar_name_len,
-            'phar.last_phar_name',
-            $ctx,
-            $globals_buf_ctx,
-        );
+        if ($ctx->zend_type_reader->isPhpVersionLowerThan(ZendTypeReader::V86)) {
+            $this->buildAndAttach(
+                $globals->last_phar_name_address,
+                $globals->last_phar_name_len,
+                'phar.last_phar_name',
+                $ctx,
+                $globals_buf_ctx,
+            );
+        } else {
+            // PHP 8.6 stores last_phar_name as a zend_string pointer.
+            $this->emitZendStringBuffer(
+                $globals->last_phar_name_address,
+                $ctx,
+                $globals_buf_ctx,
+            );
+        }
         $this->buildAndAttach(
             $globals->last_alias_address,
             $globals->last_alias_len,
@@ -412,6 +423,40 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
         if ($loc !== null) {
             $host->addLocation($loc);
         }
+    }
+
+    /**
+     * PHP 8.6 turned a few phar identifier buffers from char* + length
+     * pairs into zend_string pointers (archive fname, entry filename,
+     * phar globals last_phar_name). Dereference the zend_string header
+     * and attach a proper ZendStringMemoryLocation.
+     */
+    private function emitZendStringBuffer(
+        int $str_address,
+        CollectorContext $ctx,
+        StandardModuleContext $host,
+    ): void {
+        if ($str_address === 0 || $ctx->memory_locations->has($str_address)) {
+            return;
+        }
+        try {
+            $str = $ctx->dereferencer->deref(new Pointer(
+                ZendString::class,
+                $str_address,
+                $ctx->zend_type_reader->sizeOf('zend_string'),
+            ));
+        } catch (\Throwable) {
+            return;
+        }
+        if ($str->len < 0 || $str->len > PhpStreamWalker::MAX_PLAUSIBLE_STREAM_STRING_LEN) {
+            return;
+        }
+        $loc = ZendStringMemoryLocation::fromZendString($str, $ctx->dereferencer);
+        if ($ctx->memory_locations->getContainingMemoryLocation($loc) !== null) {
+            return;
+        }
+        $ctx->memory_locations->add($loc);
+        $host->addLocation($loc);
     }
 
     /** Cap for phar's cache_list NUL-terminated buffer when we
@@ -574,8 +619,30 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
                 // the archive identifiers (small but counted), and
                 // signature is the phar's cryptographic signature
                 // (can be a few KB for OpenSSL).
-                $this->buildAndAttach($archive->fname->address, $archive->fname_len, 'phar.archive.fname', $ctx, $archive_buf_ctx);
-                $this->buildAndAttach($archive->ext_address, $archive->ext_len, 'phar.archive.ext', $ctx, $archive_buf_ctx);
+                if ($ctx->zend_type_reader->isPhpVersionLowerThan(ZendTypeReader::V86)) {
+                    $this->buildAndAttach(
+                        $archive->fname->address,
+                        $archive->fname_len,
+                        'phar.archive.fname',
+                        $ctx,
+                        $archive_buf_ctx,
+                    );
+                    $this->buildAndAttach(
+                        $archive->ext_address,
+                        $archive->ext_len,
+                        'phar.archive.ext',
+                        $ctx,
+                        $archive_buf_ctx,
+                    );
+                } else {
+                    // 8.6: fname is a zend_string* and ext points into
+                    // its payload, so the string location covers both.
+                    $this->emitZendStringBuffer(
+                        $archive->fname->address,
+                        $ctx,
+                        $archive_buf_ctx,
+                    );
+                }
                 $this->buildAndAttach($archive->alias_address, $archive->alias_len, 'phar.archive.alias', $ctx, $archive_buf_ctx);
                 $this->buildAndAttach(
                     $archive->signature_address,
@@ -661,22 +728,31 @@ final class EmitModuleGlobalsHashTablesJob implements CollectorJob
                 // walker already attributed (e.g. the phar image). Count
                 // it only when no existing location contains it, so the
                 // bytes aren't double-counted.
-                $fn_addr = $entry->filename_address;
-                $fn_len = $entry->filename_len;
-                if (
-                    $fn_addr !== 0
-                    && $fn_len > 0 && $fn_len <= self::MAX_ENTRY_FILENAME_LEN
-                    && !$ctx->memory_locations->has($fn_addr)
-                ) {
-                    $fn_loc = new MallocBufferMemoryLocation(
-                        $fn_addr,
-                        $fn_len,
-                        'phar.entry.filename',
-                    );
-                    if ($ctx->memory_locations->getContainingMemoryLocation($fn_loc) === null) {
-                        $ctx->memory_locations->add($fn_loc);
-                        $archive_buf_ctx->addLocation($fn_loc);
+                if ($ctx->zend_type_reader->isPhpVersionLowerThan(ZendTypeReader::V86)) {
+                    $fn_addr = $entry->filename_address;
+                    $fn_len = $entry->filename_len;
+                    if (
+                        $fn_addr !== 0
+                        && $fn_len > 0 && $fn_len <= self::MAX_ENTRY_FILENAME_LEN
+                        && !$ctx->memory_locations->has($fn_addr)
+                    ) {
+                        $fn_loc = new MallocBufferMemoryLocation(
+                            $fn_addr,
+                            $fn_len,
+                            'phar.entry.filename',
+                        );
+                        if ($ctx->memory_locations->getContainingMemoryLocation($fn_loc) === null) {
+                            $ctx->memory_locations->add($fn_loc);
+                            $archive_buf_ctx->addLocation($fn_loc);
+                        }
                     }
+                } else {
+                    // PHP 8.6: filename is a zend_string*.
+                    $this->emitZendStringBuffer(
+                        $entry->filename_address,
+                        $ctx,
+                        $archive_buf_ctx,
+                    );
                 }
 
                 if (!$walk_metadata) {

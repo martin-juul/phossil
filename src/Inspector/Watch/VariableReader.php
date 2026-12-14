@@ -53,7 +53,7 @@ final class VariableReader implements VariableReaderInterface
 
     /**
      * @param list<VariableSpec> $specs
-     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'> $target_php_settings
+     * @param TargetPhpSettings<'v70'|'v71'|'v72'|'v73'|'v74'|'v80'|'v81'|'v82'|'v83'|'v84'|'v85'|'v86'> $target_php_settings
      * @return array<string, VariableValue>
      */
     #[\Override]

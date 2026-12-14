@@ -33,7 +33,7 @@ use Phossil\Lib\Process\Pointer\Pointer;
  * tracer otherwise misses live exclusively in `manifest`.
  *
  * The backing C type is the `phar_archive_data_truncated` declared in
- * each per-version header (v70.h … v85.h); the reader is handed the one
+ * each per-version header (v70.h … v86.h); the reader is handed the one
  * for the target. The pre-8.4 headers keep `internal_file_start` before
  * the halt offset (manifest at +72), 8.4+ dropped it (manifest at +64).
  */
@@ -42,6 +42,8 @@ final class PharArchiveData implements PointedTypeResolverAware
     use InlineCDataCreatorTrait;
 
     /**
+     * PHP <= 8.5: char* fname + fname_len. PHP 8.6: zend_string* fname
+     * (fname_len is exposed as 0).
      * @psalm-suppress PropertyNotSetInConstructor
      * @var Pointer<RawString>
      */
@@ -138,7 +140,7 @@ final class PharArchiveData implements PointedTypeResolverAware
             'ufp_address' => $this->ufp_address = FFIHelper::castPointerToInt(
                 $this->casted_cdata->casted->ufp
             ),
-            'fname_len' => $this->fname_len = $this->casted_cdata->casted->fname_len,
+            'fname_len' => $this->fname_len = $this->readOptionalU32('fname_len'),
             'ext_address' => $this->ext_address = FFIHelper::castPointerToInt(
                 $this->casted_cdata->casted->ext
             ),
@@ -179,5 +181,14 @@ final class PharArchiveData implements PointedTypeResolverAware
     public function getPointer(): Pointer
     {
         return $this->pointer;
+    }
+
+    private function readOptionalU32(string $field_name): int
+    {
+        $ctype = \FFI::typeof($this->casted_cdata->casted);
+        if (!in_array($field_name, $ctype->getStructFieldNames(), true)) {
+            return 0;
+        }
+        return (int)$this->casted_cdata->casted->$field_name;
     }
 }
