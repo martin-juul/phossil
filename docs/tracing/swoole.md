@@ -164,10 +164,11 @@ off for measurements you intend to compare against a non-Swoole baseline.
 
 ## PHP 8.5 and ZTS notes
 
-- **PHP 8.5** target support is `v85`; make sure the target and phossil are
-  in sync on PHP 8.5.x. PHP 8.5.13 changed the `zend_mm_heap` layout
-  (`hard_limit`, `hard_limit_percent`, `fallible`, `max_allocs`); phossil's
-  `v85.h` tracks that layout. If you compile Swoole with
+- **PHP 8.5** target support is `v85` and requires **PHP 8.5.13+**; the
+  target and phossil should be in sync on PHP 8.5.x. PHP 8.5.13 changed the
+  `zend_mm_heap` layout (`hard_limit`, `hard_limit_percent`, `fallible`,
+  `max_allocs`); phossil's `v85.h` tracks that layout and does not support
+  earlier 8.5 patch releases. If you compile Swoole with
   `--enable-swoole-thread`, the PHP build must be ZTS.
 - **TSRM in thread mode**: when attaching to a thread TID, phossil resolves
   `_tsrm_ls_cache` from that thread's TLS block (via ptrace) and caches the

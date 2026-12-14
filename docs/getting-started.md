@@ -39,7 +39,7 @@ For the full catalogue of tasks-and-commands, see the
 
 ### Runtime
 
-- PHP 8.4+ (NTS / ZTS)
+- PHP 8.5+ (NTS / ZTS)
 - 64bit Linux x86_64 (or AArch64, experimental)
 - `FFI` extension enabled
 - `PCNTL` extension enabled
@@ -47,7 +47,7 @@ For the full catalogue of tasks-and-commands, see the
 
 ### Target PHP process
 
-- PHP 7.0+ (NTS / ZTS)
+- PHP 7.0+ (NTS / ZTS); PHP 8.5 targets must be 8.5.13 or newer
 - 64bit Linux x86_64 (or AArch64, experimental)
 
 ### Platform notes
@@ -61,8 +61,7 @@ For the full catalogue of tasks-and-commands, see the
 ## 1. Install
 
 The Docker image is the easiest starting point — PHP 8.5, FFI, and
-PCNTL pre-built, no host toolchain needed (the published image runs
-on PHP 8.5 even though the supported runner floor is 8.4). A one-line command
+PCNTL pre-built, no host toolchain needed. A one-line command
 installs a shell function `phossil` so the rest of this doc works
 exactly as written, with no docker flag incantations to remember:
 
