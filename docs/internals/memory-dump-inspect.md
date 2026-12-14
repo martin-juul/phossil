@@ -1,4 +1,4 @@
-# `inspector:memory:dump:inspect` — RDUMP dump introspection
+# `inspector:memory:dump:inspect` — PDUMP dump introspection
 
 Developer / debugging tool. Reads a `.rdump` file produced by
 `inspector:memory:dump` (or by `inspector:sidecar`) and prints its
@@ -10,7 +10,7 @@ saved memory regions.
 > itself — verifying what got into a dump, comparing two dumps,
 > investigating analyzer failures. Both the CLI shape and the
 > printed layout are **not a stable interface**: they may change
-> without notice as the RDUMP container format evolves.
+> without notice as the PDUMP container format evolves.
 > Production / scripting consumers should go through
 > `inspector:memory:analyze` (which produces `.rmem` / `.sqlite` /
 > `.json` with versioned schemas) instead of parsing this output.
@@ -30,7 +30,7 @@ Three sections, in order: `Header`, `Memory Map`, `Regions`.
 
 ```
 === Header ===
-  Magic:            RDUMP
+  Magic:            PDUMP
   Format Version:   3
   PHP Version:      v85
   PID:              23388
@@ -61,7 +61,7 @@ The fixed-layout prefix of every `.rdump` file:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `Magic` | `RDUMP\0\0\0` | Container marker; readers reject anything else. |
+| `Magic` | `PDUMP\0\0\0` | Container marker; readers reject anything else. |
 | `Format Version` | uint32 | `1` for early dumps, `2` adds `RSS at dump`, `3` adds the `Module Globals` map. The inspect command reads any version; older formats print `(unavailable)` / `(none)` for newer fields. |
 | `PHP Version` | string | Resolved target version (`v74`, `v85`, …). Used by `inspector:memory:analyze` to pick struct layouts. |
 | `PID` | int64 | Target PID at capture time. Cosmetic only — the analyzer doesn't re-attach. |
@@ -108,7 +108,7 @@ Useful sanity checks against this section:
 Implementation: `src/Command/Inspector/MemoryDumpInspectCommand.php`.
 The on-disk container is read with raw `unpack()` — there's no
 typed parser today, so this file is also the closest thing to a
-RDUMP v2 schema reference. When you change the dump writer,
+PDUMP v2 schema reference. When you change the dump writer,
 update both that command and this page.
 
 ## See also
@@ -116,4 +116,4 @@ update both that command and this page.
 - [../memory/memory-dump.md](../memory/memory-dump.md) — user-facing
   capture flow and `--include-binary` / `--exclude-heap` semantics.
 - [memory-dump-vs-gcore.md](memory-dump-vs-gcore.md) — why a
-  RDUMP dump and an ELF core file diverge.
+  PDUMP dump and an ELF core file diverge.

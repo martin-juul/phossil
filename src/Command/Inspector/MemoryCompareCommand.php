@@ -363,6 +363,6 @@ final class MemoryCompareCommand extends PhossilCommand
         }
         $magic = fread($fp, 4);
         fclose($fp);
-        return $magic === 'RMEM';
+        return $magic === 'PMEM';
     }
 }

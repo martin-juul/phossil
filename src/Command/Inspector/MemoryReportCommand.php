@@ -321,7 +321,7 @@ final class MemoryReportCommand extends PhossilCommand
     }
 
     /**
-     * Detect rmem format by extension (.rmem) or magic bytes ("RMEM").
+     * Detect rmem format by extension (.rmem) or magic bytes ("PMEM").
      */
     private function isRmemFile(string $path): bool
     {
@@ -335,6 +335,6 @@ final class MemoryReportCommand extends PhossilCommand
         }
         $magic = fread($fh, 4);
         fclose($fh);
-        return $magic === 'RMEM';
+        return $magic === 'PMEM';
     }
 }

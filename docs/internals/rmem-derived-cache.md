@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented. The sidecar format (`.rmem.derived`, magic `RMDC`)
+Implemented. The sidecar format (`.rmem.derived`, magic `PMDC`)
 and the `subtree_by_idx`, `scc_by_idx`, `scc_profiles`, and
 `srcloc_refs` sections are in production use. `canonical_map` is
 still proposed.
@@ -54,12 +54,12 @@ any change to the rmem file changes mtime+size.
 
 Little-endian, section-based with a TOC. Uses the same TOC
 conventions as the rmem format but with a dedicated reader/writer
-(the rmem `Reader` is RMEM-specific with hardcoded magic, version,
+(the rmem `Reader` is PMEM-specific with hardcoded magic, version,
 and string dictionary loading).
 
 ```
 Header (32 bytes):
-  magic:        "RMDC"          (4 bytes)
+  magic:        "PMDC"          (4 bytes)
   version:      uint32          (4 bytes)
   rmem_mtime:   uint64          (8 bytes, unix timestamp × 1e6)
   rmem_size:    uint64          (8 bytes)
@@ -288,7 +288,7 @@ is overkill.
 
 Following the review recommendation:
 
-1. Implement sidecar reader/writer and validation (RMDC format).
+1. Implement sidecar reader/writer and validation (PMDC format).
 2. Cache `subtree_by_idx` first — simplest, no axis complexity,
    validates the machinery.
 3. Add `scc_by_idx` and `scc_profiles`.
