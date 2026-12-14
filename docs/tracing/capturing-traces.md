@@ -197,4 +197,5 @@ the EG lookup and the phpspy launch into one command.
 - [advanced-capture.md](advanced-capture.md) — opcodes, native traces, JIT
 - [phpspy-hybrid.md](phpspy-hybrid.md) — phpspy as the tracer backend, ZTS-aware
 - [frankenphp.md](frankenphp.md) — profiling FrankenPHP (embedded PHP in Caddy)
+- [swoole.md](swoole.md) — profiling Swoole (coroutines, server workers, threads)
 - [../inspection/trace-var-command.md](../inspection/trace-var-command.md) — attach variable values to each sample

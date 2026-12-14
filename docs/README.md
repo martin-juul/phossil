@@ -92,6 +92,7 @@ Tip: **`-f rmem` (`.rmem`) is the fastest format** and what the analysers below 
 - Alpine / musl libc — [internals/alpine-investigation.md](internals/alpine-investigation.md)
 - AArch64 (ARM64, experimental) — [internals/aarch64-support.md](internals/aarch64-support.md)
 - FrankenPHP (PHP embedded in Caddy) — [tracing/frankenphp.md](tracing/frankenphp.md)
+- Swoole (coroutines, classic server workers, `Swoole\Thread` threads) — [tracing/swoole.md](tracing/swoole.md)
 
 ## Internals / design notes
 

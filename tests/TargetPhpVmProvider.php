@@ -226,6 +226,17 @@ class TargetPhpVmProvider
         return [$proc_handle, $pid];
     }
 
+    public static function runScriptViaSwooleContainer(
+        string $script,
+        array &$pipes,
+    ) {
+        $image = getenv('PHOSSIL_TEST_SWOOLE_IMAGE');
+        if (!is_string($image) || $image === '') {
+            $image = 'phossil-test-swoole:8.5';
+        }
+        return self::runScriptViaContainer($image, $script, $pipes);
+    }
+
     public static function runScriptViaFrankenPhpContainer(
         string $docker_image_name,
         string $script,

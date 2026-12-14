@@ -132,4 +132,16 @@ class ZendStringDetectorTest extends BaseTestCase
         $this->assertNotNull($hit);
         $this->assertSame(ShapeDetection::CONFIDENCE_MEDIUM, $hit->confidence);
     }
+
+    public function testPromotesToHighOnLongPayloadHashAcross63BitBoundary(): void
+    {
+        $detector = new ZendStringDetector();
+        $payload = str_repeat('a', 100);
+        // DJB2(payload) mod 2^63, computed without float overflow.
+        $hash = 0x29377ba0fb3f3429;
+        $bin = $this->full(1, $hash, $payload, 256);
+        $hit = $detector->detect($bin, 256);
+        $this->assertNotNull($hit);
+        $this->assertSame(ShapeDetection::CONFIDENCE_HIGH, $hit->confidence);
+    }
 }

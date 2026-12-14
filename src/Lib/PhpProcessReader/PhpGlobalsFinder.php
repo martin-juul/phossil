@@ -378,7 +378,8 @@ class PhpGlobalsFinder
                     sprintf(
                         '%s not found via TSRM on TID %d. The binary is ZTS '
                         . '(PT_TLS present) but this thread\'s _tsrm_ls_cache slot '
-                        . 'is uninitialized -- typical of an idle FrankenPHP worker. '
+                        . 'is uninitialized -- typical of an idle worker thread '
+                        . '(e.g. an idle FrankenPHP or Swoole worker). '
                         . 'Try a different worker TID, push a request through the '
                         . 'server first, or run inspector:trace / inspector:daemon '
                         . 'briefly to populate the TLS-offset cache.',

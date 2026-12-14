@@ -155,3 +155,28 @@ phossil inspector:trace -p 12345 \
 ```
 
 Reference: [tracing/frankenphp.md](tracing/frankenphp.md).
+
+## Profile Swoole workers
+
+Swoole needs no special flags — it runs from the normal `php` binary, so the
+default regex already matches it. The only question is which PID/TID to
+target:
+
+```bash
+# Single-process coroutine runtime (or a classic Swoole server worker PID)
+phossil inspector:trace -p <pid> -o trace.magband
+phossil inspector:memory:dump -p <pid> -o dump.rdump
+
+# Swoole\Thread (ZTS thread mode): pass the worker thread TID
+ps -L -p <pid> -o tid,comm
+phossil inspector:trace -p <tid> -o trace.magband
+phossil inspector:memory:dump -p <tid> -o dump.rdump
+
+# Many workers: name them in onWorkerStart / onStart, then filter by title
+phossil inspector:daemon -P 'my-app-worker' -f magband -o ./traces/
+```
+
+Idle coroutine time shows up under `Swoole\Coroutine\Scheduler::start` (or
+`Swoole\Server::start` for classic server workers) — treat that as waiting
+time, not real work. Master/manager processes have no request scope, so
+attach to workers. Full guide: [tracing/swoole.md](tracing/swoole.md).

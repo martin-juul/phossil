@@ -1,0 +1,23 @@
+ARG PHP_VERSION=8.5
+FROM php:${PHP_VERSION}-zts-bookworm
+
+# PHP 8.5 ZTS + Swoole 6.2.x (thread support enabled) as a test target for
+# the `swoole` PHPUnit group. ZTS is required for Swoole\Thread; the
+# single-process coroutine path used by the tests works either way.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        $PHPIZE_DEPS \
+        libffi-dev \
+        libssl-dev \
+        ca-certificates \
+    && docker-php-ext-install ffi pcntl \
+    && pecl download swoole-6.2.4 \
+    && mkdir -p /tmp/swoole-build \
+    && tar -xzf swoole-6.2.4.tgz -C /tmp/swoole-build \
+    && cd /tmp/swoole-build/swoole-6.2.4 \
+    && phpize \
+    && ./configure --enable-swoole-thread \
+    && make -j"$(nproc)" \
+    && make install \
+    && docker-php-ext-enable swoole \
+    && rm -rf /tmp/swoole-build /tmp/pear \
+    && rm -rf /var/lib/apt/lists/*

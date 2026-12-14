@@ -47,7 +47,8 @@ final class DaemonSettingsFromConsoleInput
                 null,
                 InputOption::VALUE_REQUIRED,
                 'regex matched against /proc/<tid>/comm to restrict which threads of a matching'
-                . ' process get traced (e.g. "^php-[0-9a-f]+$" for FrankenPHP worker threads)'
+                . ' process get traced (e.g. "^php-[0-9a-f]+$" for FrankenPHP worker threads;'
+                . ' Swoole threads are named "php" unless renamed with Swoole\\Thread::setName())'
             )
         ;
     }

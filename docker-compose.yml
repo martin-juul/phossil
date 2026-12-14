@@ -48,7 +48,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /tmp/phossil-test:/tmp/phossil-test
     container_name: phossil-test-parallel
-    command: ["vendor/bin/paratest", "--colors", "--exclude-group", "target-version,frankenphp,mod_php"]
+    command: ["vendor/bin/paratest", "--colors", "--exclude-group", "target-version,frankenphp,mod_php,swoole"]
   phossil-test-for-ci:
     image: phossil-dev
     build:

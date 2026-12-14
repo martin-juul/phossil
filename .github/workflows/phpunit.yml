@@ -66,6 +66,7 @@ jobs:
             --exclude-group target-version \
             --exclude-group frankenphp \
             --exclude-group mod_php \
+            --exclude-group swoole \
             --coverage-clover build/logs/clover.xml
 
       - name: Send to coveralls
@@ -380,6 +381,39 @@ jobs:
           mkdir -p /tmp/phossil-test
           docker compose run phossil-test-for-ci vendor/bin/phpunit --group frankenphp --no-coverage
 
+
+  phpunit-swoole:
+    name: phpunit (Swoole)
+    needs: build-dev-image
+    runs-on: ubuntu-latest
+    permissions:
+      packages: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull dev image
+        run: |
+          docker pull ${{ needs.build-dev-image.outputs.image }}
+          docker tag ${{ needs.build-dev-image.outputs.image }} reli-dev
+
+      - name: Build Swoole test target
+        run: docker build -f Dockerfile-test-swoole -t phossil-test-swoole:8.5 .
+
+      - name: Install dependencies
+        run: docker run --rm -v ${{ github.workspace }}:/app -w /app reli-dev composer install --prefer-dist --no-progress --no-suggest
+
+      - name: Run Swoole tests
+        run: |
+          mkdir -p /tmp/reli-test
+          docker compose run reli-test-for-ci vendor/bin/phpunit --group swoole --no-coverage
+
   build-dev-image-arm64:
     name: Build dev image (ARM64)
     runs-on: ubuntu-24.04-arm
@@ -467,6 +501,7 @@ jobs:
             --exclude-group target-version \
             --exclude-group frankenphp \
             --exclude-group mod_php \
+            --exclude-group swoole \
             --coverage-clover build/logs/clover.xml
 
       - name: Send to coveralls
