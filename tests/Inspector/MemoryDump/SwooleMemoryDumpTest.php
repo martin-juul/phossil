@@ -52,6 +52,9 @@ class SwooleMemoryDumpTest extends BaseTestCase
         string $php_version,
         string $docker_image_name,
     ): void {
+        if ($php_version === 'skip') {
+            $this->markTestSkipped('no Swoole PHP target selected');
+        }
         $target_script = <<<'CODE'
         <?php
         $keep = [];

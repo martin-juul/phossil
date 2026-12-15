@@ -147,6 +147,10 @@ class TargetPhpVmProvider
     public static function swooleSupported()
     {
         $targets = self::getFilteredVersions(self::SWOOLE_TARGETS);
+        if ($targets === []) {
+            yield 'skip' => ['skip', 'skip'];
+            return;
+        }
         foreach ($targets as $target) {
             $phpVersion = self::phpVersionFromTarget($target);
             yield $target => [$phpVersion, self::swooleDockerImageNameFromTarget($target)];

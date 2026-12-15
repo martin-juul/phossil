@@ -52,7 +52,7 @@ class zend_closure extends CData
 {
     public zend_object $std;
     public zend_function $func;
-    public zval $this_ptr;
+    public zval|CPointer|null $this_ptr;
     public ?CPointer $called_scope;
 }
 

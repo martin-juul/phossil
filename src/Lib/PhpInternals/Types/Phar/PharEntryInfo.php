@@ -81,7 +81,7 @@ final class PharEntryInfo implements CDataDereferencable
     {
         $ctype = \FFI::typeof($this->casted_cdata->casted);
         if (in_array('filename_len', $ctype->getStructFieldNames(), true)) {
-            return (int)$this->casted_cdata->casted->filename_len;
+            return $this->casted_cdata->casted->filename_len;
         }
         return 0;
     }
